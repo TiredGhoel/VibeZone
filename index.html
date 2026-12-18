@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>VibeZone 5v5</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#05050f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#fff;user-select:none}
+canvas{display:block;position:fixed;top:0;left:0;z-index:1}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 20% 30%,rgba(0,255,136,.12),transparent 45%),radial-gradient(circle at 80% 70%,rgba(255,0,100,.1),transparent 45%),linear-gradient(135deg,#05050f,#0a0a20)}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;background:rgba(5,5,15,.75);backdrop-filter:blur(10px)}
+.hidden{display:none!important}
+.panel{background:linear-gradient(160deg,rgba(22,22,42,.92),rgba(10,10,26,.95));border:1px solid rgba(0,255,136,.35);border-radius:20px;padding:22px;width:92%;max-width:440px;text-align:center;box-shadow:0 0 50px rgba(0,255,136,.2);max-height:94vh;overflow-y:auto}
+.logo{font-size:24px;margin-bottom:14px;color:#00ff88;text-shadow:0 0 20px #00ff88;letter-spacing:4px;font-weight:800}
+.greet{margin-bottom:8px;font-size:14px;color:#aab}
+.greet span{color:#00ff88;font-weight:bold;font-size:17px}
+input{width:100%;padding:12px 14px;margin:6px 0;border-radius:12px;border:1px solid #2a2a44;background:rgba(8,8,20,.8);color:#fff;font-size:16px;outline:none;font-family:inherit}
+input:focus{border-color:#00ff88}
+button{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:none;font-size:14px;font-weight:bold;cursor:pointer;letter-spacing:1.2px;font-family:inherit}
+.btn-neon{background:linear-gradient(135deg,#00ff88,#00dd77);color:#001a0d;box-shadow:0 0 20px rgba(0,255,136,.4)}
+.btn-ghost{background:rgba(42,42,68,.6);color:#dde;border:1px solid rgba(120,120,160,.3)}
+.btn-ranked{background:linear-gradient(135deg,#ff8800,#ff0044);color:#fff;box-shadow:0 0 20px rgba(255,68,68,.5)}
+button:active{transform:scale(.97)}
+.hint{color:#778;margin-top:8px;font-size:12px}
+.error{color:#ff3366;margin-top:8px;font-size:13px;min-height:16px;font-weight:bold}
+.rank-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:12px;background:rgba(20,20,40,.8);border:1px solid rgba(0,255,136,.2);font-weight:bold;font-size:14px;margin:8px 0}
+.rank-progress{width:100%;height:8px;background:#1a1a2e;border-radius:4px;overflow:hidden;margin-top:6px}
+.rank-progress>div{height:100%;background:linear-gradient(90deg,#00ff88,#00ddff);border-radius:4px;transition:width .5s}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.stat-card{background:rgba(0,0,0,.4);border:1px solid rgba(0,255,136,.2);border-radius:12px;padding:10px}
+.stat-card .val{font-size:20px;font-weight:800;color:#00ff88}
+.stat-card .lbl{font-size:10px;color:#889;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.stat-card.red .val{color:#ff3366}
+.stat-card.gold .val{color:#ffdd00}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+#hud .top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px}
+#hud .left,#hud .right{display:flex;flex-direction:column;gap:6px}
+#hud .right{align-items:flex-end}
+.box{background:rgba(0,0,0,.6);padding:8px 14px;border-radius:10px;font-size:14px;border:1px solid rgba(0,255,136,.25)}
+.scoreboard{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;padding:8px 16px}
+#blueScore{color:#00ff88}
+#redScore{color:#ff3366}
+.dash{color:#556;font-size:14px}
+.mode-tag{font-size:10px;padding:4px 10px;border-radius:6px;letter-spacing:1px;font-weight:bold;width:fit-content}
+.mode-tag.T{background:linear-gradient(90deg,#ff8800,#ffdd00);color:#001a0d}
+.mode-tag.CT{background:linear-gradient(90deg,#00aaff,#00ff88);color:#001a0d}
+.mode-tag.pistol{background:linear-gradient(90deg,#ff00aa,#aa00ff);color:#fff}
+#killCount{color:#00ff88;font-weight:bold}
+#crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px}
+#crosshair::before,#crosshair::after{content:'';position:absolute;background:#00ff88;box-shadow:0 0 6px #00ff88}
+#crosshair::before{left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%)}
+#crosshair::after{top:50%;left:0;right:0;height:2px;transform:translateY(-50%)}
+#healthBar{position:absolute;bottom:20px;left:20px;width:200px;height:22px;background:rgba(0,0,0,.6);border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+#healthFill{height:100%;background:linear-gradient(90deg,#ff0044,#ff6699);width:100%;transition:width .25s}
+#ammo{position:absolute;bottom:20px;right:20px;font-size:28px;font-weight:800;text-shadow:0 0 14px rgba(0,255,136,.6);text-align:right}
+#ammo.low{color:#ff3366}
+#weaponName{position:absolute;bottom:56px;right:20px;font-size:12px;color:#00ff88;font-weight:bold}
+#money{position:absolute;bottom:90px;left:20px;font-size:18px;color:#ffdd00;font-weight:800}
+#deadMsg{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:800;color:#ff3366;text-shadow:0 0 20px #ff3366;display:none;text-align:center}
+#roundInfo{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);border:1px solid rgba(0,255,136,.3);border-radius:10px;padding:6px 14px;font-size:13px;font-weight:bold;color:#00ff88;letter-spacing:1px}
+#bombHud{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:rgba(255,0,68,.25);border:1px solid #ff3366;border-radius:10px;padding:8px 18px;font-size:18px;font-weight:800;color:#ff3366;display:none}
+#actionBar{position:absolute;bottom:120px;left:50%;transform:translateX(-50%);width:220px;height:26px;background:rgba(0,0,0,.7);border:1px solid #ff8800;border-radius:6px;overflow:hidden;display:none}
+#actionFill{height:100%;background:linear-gradient(90deg,#ff8800,#ffdd00);width:0%}
+#actionLabel{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);font-size:14px;color:#ff8800;font-weight:bold;display:none}
+#roundBanner{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);font-size:32px;font-weight:800;color:#00ff88;text-align:center;display:none;z-index:7;padding:20px 40px;background:rgba(0,0,0,.6);border-radius:16px;border:2px solid #00ff88}
+#roundBanner.defeat{color:#ff3366;border-color:#ff3366}
+#roundBanner.halftime{color:#00aaff;border-color:#00aaff}
+#roundBanner.pistol{color:#ff00aa;border-color:#ff00aa}
+#buyMenu{position:fixed;inset:0;background:rgba(5,5,15,.9);z-index:20;display:none;align-items:center;justify-content:center}
+#buyMenu.open{display:flex}
+.buy-panel{background:linear-gradient(160deg,rgba(22,22,42,.98),rgba(10,10,26,.98));border:1px solid rgba(0,255,136,.5);border-radius:20px;padding:20px;max-width:460px;width:92%;max-height:92vh;overflow-y:auto}
+.buy-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.buy-header h2{font-size:20px;color:#00ff88}
+.buy-money{font-size:20px;color:#ffdd00;font-weight:800}
+.weapon-item{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:6px 0;background:rgba(0,0,0,.4);border:1px solid rgba(0,255,136,.15);border-radius:10px;cursor:pointer}
+.weapon-item.current{border-color:#00ff88;background:rgba(0,255,136,.15)}
+.weapon-item.cant{opacity:.5}
+.weapon-num{width:26px;height:26px;border-radius:6px;background:rgba(0,255,136,.15);display:flex;align-items:center;justify-content:center;font-weight:bold;color:#00ff88;font-size:12px}
+.weapon-name{font-size:14px;font-weight:bold}
+.weapon-stats{font-size:10px;color:#889;margin-top:2px}
+.weapon-price{font-size:14px;font-weight:bold;color:#ffdd00;margin-left:auto}
+.weapon-price.cant{color:#ff3366}
+.buy-close{margin-top:12px}
+#chatBox{position:fixed;bottom:80px;left:12px;width:280px;max-height:200px;z-index:6;overflow:hidden;display:flex;flex-direction:column-reverse;gap:4px;pointer-events:none}
+.chat-msg{background:rgba(0,0,0,.65);border-left:3px solid #00ff88;padding:4px 10px;border-radius:6px;font-size:12px;pointer-events:none}
+.chat-msg .who{color:#00ff88;font-weight:bold;margin-right:6px}
+#chatInput{position:fixed;bottom:20px;left:12px;width:280px;z-index:7;padding:10px 14px;border-radius:10px;border:2px solid #00ff88;background:rgba(0,0,0,.85);color:#fff;font-size:14px;outline:none;display:none;font-family:inherit}
+#chatInput.open{display:block}
+.touch-controls{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
+.touch-controls.active{display:block}
+#joystick{position:absolute;left:22px;bottom:90px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.06);border:2px solid rgba(0,255,136,.4);pointer-events:auto;touch-action:none}
+#joystickKnob{position:absolute;left:50%;top:50%;width:55px;height:55px;border-radius:50%;background:radial-gradient(circle,#00ff88,#00aa55);transform:translate(-50%,-50%)}
+#fireBtn{position:absolute;right:22px;bottom:100px;width:95px;height:95px;border-radius:50%;background:rgba(255,0,68,.5);border:2px solid #ff0044;pointer-events:auto;display:flex;align-items:center;justify-content:center;font-size:30px;touch-action:none}
+#reloadBtn{position:absolute;right:32px;bottom:215px;width:75px;height:75px;border-radius:50%;background:rgba(0,150,255,.5);border:2px solid #0096ff;pointer-events:auto;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;touch-action:none}
+#buyBtn{position:absolute;right:22px;top:100px;width:56px;height:56px;border-radius:50%;background:rgba(255,221,0,.4);border:2px solid #ffdd00;pointer-events:auto;display:flex;align-items:center;justify-content:center;font-size:20px;touch-action:none}
+#useBtn{position:absolute;right:110px;bottom:140px;width:70px;height:70px;border-radius:50%;background:rgba(0,170,255,.4);border:2px solid #00aaff;pointer-events:auto;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold;touch-action:none;display:none}
+#useBtn.active{display:flex}
+#flash{position:fixed;inset:0;background:radial-gradient(circle,transparent 40%,#ff0044 130%);opacity:0;pointer-events:none;z-index:4;transition:opacity .15s}
+#debugBox{position:fixed;bottom:4px;right:4px;z-index:99;background:rgba(0,0,0,.7);color:#0f8;font-size:10px;padding:4px 8px;border-radius:4px;font-family:monospace;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="debugBox">loading...</div>
+
+<div id="loginScreen" class="overlay">
+  <div class="panel">
+    <h1 class="logo">VIBEZONE</h1>
+    <input id="username" placeholder="Никнейм (3+)" maxlength="16" autocomplete="off">
+    <input id="password" type="password" placeholder="Пароль (4+)" maxlength="32">
+    <button id="loginBtn" class="btn-neon">ВОЙТИ</button>
+    <button id="registerBtn" class="btn-ghost">СОЗДАТЬ АККАУНТ</button>
+    <button id="guestBtn" class="btn-ghost" style="background:rgba(255,136,0,.2);border-color:rgba(255,136,0,.5);color:#ffaa44">▶ ИГРАТЬ КАК ГОСТЬ</button>
+    <div id="authError" class="error"></div>
+  </div>
+</div>
+
+<div id="menuScreen" class="overlay hidden">
+  <div class="panel">
+    <h1 class="logo">VIBEZONE</h1>
+    <div class="greet">Привет, <span id="playerName"></span></div>
+    <div id="menuRank" class="rank-badge"></div>
+    <div class="rank-progress"><div id="rankBar"></div></div>
+    <div id="rankProgressText" class="hint"></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="val" id="menuMatches">0</div><div class="lbl">Матчей</div></div>
+      <div class="stat-card gold"><div class="val" id="menuWins">0</div><div class="lbl">Побед</div></div>
+      <div class="stat-card red"><div class="val" id="menuLosses">0</div><div class="lbl">Поражений</div></div>
+      <div class="stat-card"><div class="val" id="menuKD">0.0</div><div class="lbl">K/D</div></div>
+    </div>
+    <button id="playRankedBtn" class="btn-ranked">💣 СОРЕВНОВАТЕЛЬНЫЙ (16 раундов)</button>
+    <button id="playCasualBtn" class="btn-ghost">🎯 ТРЕНИРОВКА</button>
+    <button id="logoutBtn" class="btn-ghost">ВЫЙТИ</button>
+  </div>
+</div>
+
+<div id="gameOverScreen" class="overlay hidden">
+  <div class="panel">
+    <h1 id="gameOverTitle" class="logo">ПОБЕДА</h1>
+    <div id="gameOverStats"></div>
+    <button id="playAgainBtn" class="btn-neon">ИГРАТЬ СНОВА</button>
+    <button id="menuBtn" class="btn-ghost">В МЕНЮ</button>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div class="top">
+    <div class="left">
+      <div class="box scoreboard"><span id="blueScore">0</span><span class="dash">—</span><span id="redScore">0</span></div>
+      <span id="modeTag" class="mode-tag T">АТАКА</span>
+    </div>
+    <div class="right">
+      <div id="hudRank" class="rank-badge"></div>
+      <div class="box">Убийств: <span id="killCount">0</span></div>
+    </div>
+  </div>
+  <div id="roundInfo">РАУНД 1 / 16</div>
+  <div id="bombHud"></div>
+  <div id="roundBanner"></div>
+  <div id="crosshair"></div>
+  <div id="deadMsg">ВЫ УБИТЫ</div>
+  <div id="healthBar"><div id="healthFill"></div></div>
+  <div id="ammo"><span id="ammoCount">20</span> / <span id="ammoMax">20</span></div>
+  <div id="weaponName">Glock-18</div>
+  <div id="money">$800</div>
+  <div id="actionLabel">ЗАКЛАДКА...</div>
+  <div id="actionBar"><div id="actionFill"></div></div>
+</div>
+
+<div id="chatBox"></div>
+<input id="chatInput" placeholder="Сообщение... (Enter отправить)">
+
+<div id="buyMenu">
+  <div class="buy-panel">
+    <div class="buy-header">
+      <h2>🛒 ЗАКУП</h2>
+      <div class="buy-money" id="buyMoney">$0</div>
+    </div>
+    <div id="buyList"></div>
+    <button id="buyCloseBtn" class="btn-ghost buy-close">ЗАКРЫТЬ (B)</button>
+  </div>
+</div>
+
+<div class="touch-controls" id="touchControls">
+  <div id="joystick"><div id="joystickKnob"></div></div>
+  <div id="reloadBtn">RLD</div>
+  <div id="fireBtn">🔥</div>
+  <div id="buyBtn">🛒</div>
+  <div id="useBtn">E</div>
+</div>
+<div id="flash"></div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+const $=id=>document.getElementById(id);
+const dbg=(msg)=>{$('debugBox').textContent=msg;};
+window.addEventListener('error',e=>{dbg('ERR: '+e.message);console.error('[VZ ERR]',e.message,e.filename+':'+e.lineno)});
+window.addEventListener('unhandledrejection',e=>{dbg('REJ: '+(e.reason?.message||e.reason));console.error('[VZ REJ]',e.reason)});
+
+dbg('loading LS...');
+const LS=(()=>{try{const t='__ls';localStorage.setItem(t,'1');localStorage.removeItem(t);return localStorage}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>m[k]=String(v),removeItem:k=>delete m[k]}}})();
+
+dbg('loading Three...');
+let THREE;
+try{THREE=await import('three');dbg('Three OK r'+THREE.REVISION)}
+catch(e){dbg('Three FAIL');document.body.innerHTML='<div style="padding:40px;color:#fff;background:#200;height:100%;font-family:monospace"><b style="color:#ff3366">ОШИБКА 3D</b><br><br>'+e.message+'</div>';throw e}
+
+const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||('ontouchstart'in window&&window.innerWidth<1200);
+const PLAYER_SPAWN=[0,15];
+const BLUE_SPAWNS=[[4,12],[-4,12],[8,14],[-8,14],[0,15]];
+const RED_SPAWNS=[[0,-15],[5,-12],[-5,-12],[10,-10],[-10,-10]];
+const SITES=[{name:'A',x:-12,z:-5},{name:'B',x:12,z:-5}];
+const MAX_ROUNDS=16, WIN_SCORE=9, HALFTIME_AFTER=8;
+
+// ========== RANKS ==========
+const STAR='M12 2l3 7h7l-5.5 4.5 2 7L12 16.5 5.5 20.5l2-7L2 9h7z';
+const RANK_ICONS={
+  chevron1:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 16l6-6 6 6"/></svg>',
+  chevron2:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18l6-6 6 6"/><path d="M6 12l6-6 6 6"/></svg>',
+  chevron3:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 20l6-5 6 5"/><path d="M6 15l6-5 6 5"/><path d="M6 10l6-5 6 5"/></svg>',
+  star1:`<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="${STAR}"/></svg>`,
+  star2:`<svg viewBox="0 0 24
