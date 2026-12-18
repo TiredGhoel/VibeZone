@@ -1284,7 +1284,8 @@ $('playCasual').onclick=()=>startGame('casual');
 $('againBtn').onclick=()=>startGame(gm);
 $('menuBtn').onclick=()=>{act=0;roundAct=0;if(document.pointerLockElement)document.exitPointerLock();$('h').classList.add('H');$('tc').classList.remove('a');cleanNet();enterMenu()};
 
-sS('loginScreen');
+window.startGame = startGame;
+  sS('loginScreen');
 checkRot();
 console.log('[VZ] OK — игра загружена');
 </script>
