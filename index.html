@@ -544,7 +544,7 @@ let selMap='dust2';
 $('playRanked').onclick=()=>{
   $('mapBody').innerHTML=MAPS.map(m=>`<div class="inv-item" data-m="${m.id}"><div class="inv-icon">🗺️</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${m.name}</div><div style="font-size:10px;color:#889">${m.desc}</div></div></div>`).join('');
   sS('mapScreen');
-  setTimeout(()=>{document.querySelectorAll('#mapBody .inv-item').forEach(el=>{el.onclick=()=>{selMap=el.dataset.m;startGame('rank')}})},10);
+  setTimeout(()=>{document.querySelectorAll('#mapBody .inv-item').forEach(el=>{el.onclick=()=>{selMap=el.dataset.m;startGame('rank')}})},10);};
 
 // ===== WEAPONS =====
 const W={
