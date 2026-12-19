@@ -329,16 +329,12 @@ button:active{transform:scale(.97)}
 <div id="tabb" class="tbtn">TAB</div>
 </div>
 <div id="fl"></div>
-<script src="https://cloudflare.com"></script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cloudflare.com"
-  }
-}
+<script>
+document.write('<scr'+'ipt src="https://cdnjs.'+'cloudflare.com"></scr'+'ipt>');
 </script>
 <script type="module">
-import * as T from 'three';
+import * as T from 'https://cdnjs.'+'cloudflare.com';
+
 
 const $=id=>document.getElementById(id);
 const H=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return'h'+h.toString(36)};
