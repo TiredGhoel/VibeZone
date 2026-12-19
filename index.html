@@ -168,7 +168,7 @@ button:active,.file-lbl:active{transform:scale(.97)}
 
 <div id="rot"><div class="ic">📱</div><div style="margin-top:20px">ПОВЕРНИ ТЕЛЕФОН</div><div style="font-size:14px;color:#889;margin-top:8px">Игра работает в горизонтальном режиме</div><button id="fsRotBtn" style="max-width:240px;margin-top:16px">⛶ НА ВЕСЬ ЭКРАН</button></div>
 
-<div id="loginScreen" class="O"><div class="P"><h1>VIBEZONE</h1>
+<div id="loginScreen" class="O"><div class="P"><h1>VIBEZONE 1.2</h1>
 <input id="u" type="text" placeholder="Ник (3+)" maxlength="16" autocomplete="off">
 <input id="p" type="password" placeholder="Пароль (4+)" maxlength="32">
 <button id="loginBtn">ВОЙТИ</button>
@@ -183,7 +183,7 @@ button:active,.file-lbl:active{transform:scale(.97)}
 <div id="menuScreen" class="O H">
   <div class="cs">
     <div class="cs-top">
-      <div class="cs-logo">VIBEZONE<small>CS2 FULL 3D · DUST 2 · MIRAGE · NEW YEAR MIRAGE</small></div>
+      <div class="cs-logo">VIBEZONE 1.2</div>
       <div class="cs-user">
         <button id="fsMenuBtn" class="g" style="width:auto;padding:5px 10px;font-size:11px">⛶ ЭКРАН</button>
         <span id="pnn">—</span>
@@ -202,13 +202,13 @@ button:active,.file-lbl:active{transform:scale(.97)}
       </div>
       <div class="cs-main">
         <div class="cs-title">Выбери режим</div>
-        <button class="cs-mode ranked" id="playRanked"><div class="cs-mode-ic">💣</div><div class="cs-mode-info"><div class="cs-mode-name">СОРЕВНОВАТЕЛЬНЫЙ 5v5</div><div class="cs-mode-desc">Dust 2 · Mirage · Новогодний Mirage 🎄 · 3D-высоты и ступеньки</div></div><div class="cs-mode-arrow">▶</div></button>
+        <button class="cs-mode ranked" id="playRanked"><div class="cs-mode-ic">💣</div><div class="cs-mode-info"><div class="cs-mode-name">СОРЕВНОВАТЕЛЬНЫЙ 5v5</div><div class="cs-mode-desc">Dust 2 · Mirage · Новогодний Mirage 🎄 · 3D-руки и перчатки</div></div><div class="cs-mode-arrow">▶</div></button>
         <button class="cs-mode online" id="playOnline"><div class="cs-mode-ic">🌐</div><div class="cs-mode-info"><div class="cs-mode-name">С ДРУЗЬЯМИ (5v5 / 1v1 AWP LEGO)</div><div class="cs-mode-desc">Создай комнату · код · дуэль 1на1 AWP+Deagle</div></div><div class="cs-mode-arrow">▶</div></button>
-        <button class="cs-mode casual" id="playCasual"><div class="cs-mode-ic">🎯</div><div class="cs-mode-info"><div class="cs-mode-name">АИМБОТНЯ</div><div class="cs-mode-desc">Тренировка на картах CS2 · боты с Deagle · всё оружие</div></div><div class="cs-mode-arrow">▶</div></button>
+        <button class="cs-mode casual" id="playCasual"><div class="cs-mode-ic">🎯</div><div class="cs-mode-info"><div class="cs-mode-name">АИМБОТНЯ</div><div class="cs-mode-desc">Тренировка · активные боты с Glock-18 · 1000px Ultra скины</div></div><div class="cs-mode-arrow">▶</div></button>
       </div>
       <div class="cs-right">
         <div class="cs-card"><div class="cs-card-title">📱 TELEGRAM</div><a href="https://t.me" target="_blank" rel="noopener" class="cs-tg"><span class="ic">✈️</span><span>@VaebZone</span></a></div>
-        <div class="cs-card"><div class="cs-card-title">📢 ОБНОВЛЕНИЕ 4.0</div><div class="cs-news"><b>Full 3D Dust 2, Mirage и Новогодний Mirage 🎄</b> со снегом и ёлками, балконы, Яма, Шорт, Окно мида, <b>💀 в киллфиде</b> и HD-скины!</div></div>
+        <div class="cs-card"><div class="cs-card-title">📢 VIBEZONE 1.2 ULTRA</div><div class="cs-news"><b>3D-руки и перчатки со скинами</b>, 1024px Ultra текстуры, <b>CS2 осмотр на [F]</b> для ножей и пушек, <b>боты с Glock-18</b> бегут по точкам!</div></div>
       </div>
     </div>
     <div class="cs-bot">
@@ -224,7 +224,7 @@ button:active,.file-lbl:active{transform:scale(.97)}
 <button id="infoBack" class="g" style="margin-top:10px">НАЗАД</button>
 </div></div>
 
-<div id="invScreen" class="O H"><div class="P" style="max-width:480px"><h1>🎒 НОЖИ И HD ПИКСЕЛЬ-СКИНЫ</h1>
+<div id="invScreen" class="O H"><div class="P" style="max-width:480px"><h1>🎒 ПЕРЧАТКИ, НОЖИ И ULTRA СКИНЫ</h1>
 <div id="invBody" style="max-height:66vh;overflow-y:auto;text-align:left"></div>
 <button id="invBack" class="g" style="margin-top:10px">НАЗАД</button>
 </div></div>
@@ -382,7 +382,7 @@ function playSnd(type){
       osc.connect(gain);gain.connect(AC.destination);osc.start(now);osc.stop(now+.24);
     }else if(type==='glock'){
       osc.type='triangle';osc.frequency.setValueAtTime(340,now);osc.frequency.exponentialRampToValueAtTime(70,now+.1);
-      gain.gain.setValueAtTime(.28,now);gain.gain.exponentialRampToValueAtTime(.001,now+.11);
+      gain.gain.setValueAtTime(.25,now);gain.gain.exponentialRampToValueAtTime(.001,now+.11);
       osc.connect(gain);gain.connect(AC.destination);osc.start(now);osc.stop(now+.11);
     }else if(type==='knife_draw'){
       osc.type='sine';osc.frequency.setValueAtTime(1500,now);osc.frequency.exponentialRampToValueAtTime(3000,now+.13);
@@ -464,7 +464,7 @@ const getR=k=>RK.reduce((r,x)=>k>=x.min?x:r,RK[0]);
 
 function newUF(u){
   return{
-    k:u.k||0,knife:u.knife||'karambit',
+    k:u.k||0,knife:u.knife||'karambit',glove:u.glove||'pandora',
     skins:u.skins||{ak:'asiimov',awp:'hyper',deag:'fade',glock:'doppler',knife:'fade'},
     bg:u.bg||'',avatar:u.avatar||'',kills:u.kills||0,deaths:u.deaths||0,
     matches:u.matches||0,wins:u.wins||0,timeInGame:u.timeInGame||0,friends:u.friends||[]
@@ -505,7 +505,7 @@ $('syncImportBtn').onclick=()=>{
 function saveCu(){
   if(!cu||cu.g)return;
   if(users[cu.n]){
-    Object.assign(users[cu.n],{k:cu.k,knife:cu.knife,skins:cu.skins,bg:cu.bg,avatar:cu.avatar,kills:cu.kills,deaths:cu.deaths,matches:cu.matches,wins:cu.wins,timeInGame:cu.timeInGame,friends:cu.friends});
+    Object.assign(users[cu.n],{k:cu.k,knife:cu.knife,glove:cu.glove,skins:cu.skins,bg:cu.bg,avatar:cu.avatar,kills:cu.kills,deaths:cu.deaths,matches:cu.matches,wins:cu.wins,timeInGame:cu.timeInGame,friends:cu.friends});
     try{LS.setItem('vzu',JSON.stringify(users));syncCloudPush()}catch(e){alert('Память браузера заполнена, очистите старые фоны')}
   }
 }
@@ -522,56 +522,107 @@ function enterMenu(){
   sS('menuScreen');checkRot();
 }
 
-// ===== HIGH-RES PIXEL ART SKINS (128x128 PIXEL MATRIX) =====
+// ===== 1024x1024 ULTRA RESOLUTION SKIN & GLOVE TEXTURE ENGINE =====
 const SKINS={
-  default:{n:'Воронёная сталь',cols:['#3a3f47','#22252a','#525864','#6e7582']},
-  asiimov:{n:'Азимов HD (Пиксель)',cols:['#f8f9fa','#ff6600','#18181b','#ff9e00']},
-  hyper:{n:'Скоростной зверь HD',cols:['#00f0ff','#ff007f','#7000ff','#ffea00']},
-  fade:{n:'Градиент Fade HD',cols:['#ffb703','#fb5607','#ff006e','#8338ec']},
-  doppler:{n:'Допплер Сапфир HD',cols:['#03045e','#0077b6','#00b4d8','#90e0ef']},
-  crimson:{n:'Кровавая паутина HD',cols:['#d90429','#111114','#8d0801','#ef233c']},
-  emerald:{n:'Изумруд Гамма HD',cols:['#00ff87','#00b86b','#004b23','#70e000']}
+  default:{n:'Воронёная сталь',cols:['#3a3f47','#22252a','#525864','#767e8c']},
+  asiimov:{n:'Азимов Ultra (1024px)',cols:['#f8f9fa','#ff6600','#18181b','#ff9e00']},
+  hyper:{n:'Скоростной зверь Ultra',cols:['#00f0ff','#ff007f','#7000ff','#ffea00']},
+  fade:{n:'Градиент Fade Ultra',cols:['#ffb703','#fb5607','#ff006e','#8338ec']},
+  doppler:{n:'Допплер Сапфир Ultra',cols:['#03045e','#0077b6','#00b4d8','#90e0ef']},
+  crimson:{n:'Кровавая паутина Ultra',cols:['#d90429','#111114','#8d0801','#ef233c']},
+  emerald:{n:'Изумруд Гамма Ultra',cols:['#00ff87','#00b86b','#004b23','#70e000']}
 };
-function makePixelSkinTex(skinKey){
-  const sk=SKINS[skinKey]||SKINS.default;
-  const size=128,pxSize=4;
+
+const GLOVES={
+  pandora:{n:'Спортивные «Ящик Пандоры»',cols:['#5b21b6','#1e1b4b','#8b5cf6','#0f172a']},
+  vice:{n:'Спортивные «Порок» (Vice)',cols:['#ff007f','#00e5ff','#f8fafc','#1e293b']},
+  hedge:{n:'Спортивные «Живая изгородь»',cols:['#16a34a','#f8fafc','#14532d','#86efac']},
+  kimono:{n:'Перчатки «Кровавое кимоно»',cols:['#dc2626','#111827','#7f1d1d','#f87171']},
+  omega:{n:'Спортивные «Омега»',cols:['#f59e0b','#18181b','#fbbf24','#3f3f46']},
+  default:{n:'Стандартные тактические',cols:['#27272a','#3f3f46','#18181b','#52525b']}
+};
+
+const texCache={};
+function makeUltraSkinTex(skinKey,isGlove=false){
+  const cacheId=(isGlove?'G_':'W_')+skinKey;
+  if(texCache[cacheId])return texCache[cacheId];
+
+  const palette=isGlove?(GLOVES[skinKey]||GLOVES.pandora):(SKINS[skinKey]||SKINS.default);
+  const size=1024;
   const c=document.createElement('canvas');c.width=c.height=size;
   const x=c.getContext('2d');
 
-  for(let gy=0;gy<size/pxSize;gy++){
-    for(let gx=0;gx<size/pxSize;gx++){
-      let col=sk.cols[0];
-      if(skinKey==='asiimov'){
-        const diag=gx+gy;
-        if(diag%16<6)col=sk.cols[0];
-        else if(diag%16<11)col=sk.cols[1];
-        else if(diag%16<14)col=sk.cols[2];
-        else col=sk.cols[3];
-        if((gx===10||gy===20)&&diag%4===0)col=sk.cols[2];
-      }else if(skinKey==='fade'||skinKey==='emerald'){
-        const t=(gx*0.6+gy*0.4)/(size/pxSize);
-        const idx=Math.min(sk.cols.length-1,Math.floor(t*sk.cols.length));
-        col=sk.cols[idx];
-        if((gx+gy)%5===0&&idx>0)col=sk.cols[idx-1];
-      }else if(skinKey==='crimson'){
-        col=sk.cols[0];
-        if((gx*3+gy*2)%11===0||(gx*2-gy*3+64)%13===0)col=sk.cols[1];
-        else if((gx+gy)%7===0)col=sk.cols[2];
-      }else if(skinKey==='hyper'||skinKey==='doppler'){
-        const wave=Math.sin(gx*0.35)*3+Math.cos(gy*0.35)*3+gx*0.25;
-        const idx=Math.abs(Math.floor(wave))%sk.cols.length;
-        col=sk.cols[idx];
-      }else{
-        const idx=(gx*7+gy*3)%sk.cols.length;
-        col=sk.cols[idx];
+  // Rich high-res gradient base
+  const grad=x.createLinearGradient(0,0,size,size);
+  grad.addColorStop(0,palette.cols[0]);
+  grad.addColorStop(0.35,palette.cols[1]);
+  grad.addColorStop(0.7,palette.cols[2]);
+  grad.addColorStop(1,palette.cols[3]||palette.cols[0]);
+  x.fillStyle=grad;
+  x.fillRect(0,0,size,size);
+
+  if(isGlove){
+    // Tactical carbon weave & honeycomb grip pattern at 1024px
+    x.strokeStyle='rgba(0,0,0,0.35)';
+    x.lineWidth=3;
+    for(let y=0;y<size;y+=16){
+      for(let px=0;px<size;px+=16){
+        x.strokeRect(px+(y%32===0?0:8),y,14,14);
       }
-      x.fillStyle=col;
-      x.fillRect(gx*pxSize,gy*pxSize,pxSize,pxSize);
     }
+    // Racing / Sport stripe accents
+    x.fillStyle=palette.cols[0];
+    x.fillRect(0,180,size,90);
+    x.fillStyle=palette.cols[2];
+    x.fillRect(0,285,size,35);
+    x.fillStyle='rgba(255,255,255,0.22)';
+    x.fillRect(0,180,size,8);
+  }else if(skinKey==='asiimov'){
+    // Crisp high-res sci-fi geometric panels
+    x.fillStyle='#f8f9fa';x.fillRect(0,0,size,size);
+    x.fillStyle='#ff6600';
+    x.beginPath();x.moveTo(0,120);x.lineTo(size,480);x.lineTo(size,760);x.lineTo(0,400);x.fill();
+    x.fillStyle='#18181b';
+    x.beginPath();x.moveTo(0,420);x.lineTo(size,780);x.lineTo(size,920);x.lineTo(0,560);x.fill();
+    x.strokeStyle='#ff9e00';x.lineWidth=14;
+    x.beginPath();x.moveTo(0,100);x.lineTo(size,460);x.stroke();
+    // Technical micro-lines & vents
+    x.fillStyle='#18181b';
+    for(let i=0;i<14;i++)x.fillRect(80+i*58,140,34,12);
+  }else if(skinKey==='crimson'){
+    // High-res metallic crimson base + intricate spiderweb network
+    x.strokeStyle='#0d0d10';x.lineWidth=6;
+    const hubs=[[240,260],[720,310],[480,680],[820,790]];
+    hubs.forEach(([hx,hy])=>{
+      for(let r=40;r<420;r+=55){
+        x.beginPath();x.arc(hx,hy,r,0,Math.PI*2);x.stroke();
+      }
+      for(let a=0;a<12;a++){
+        const ang=(a/12)*Math.PI*2;
+        x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+Math.cos(ang)*440,hy+Math.sin(ang)*440);x.stroke();
+      }
+    });
+  }else if(skinKey==='hyper'||skinKey==='doppler'){
+    // Fluid neon waves & crystal facets
+    for(let i=0;i<24;i++){
+      x.fillStyle=palette.cols[i%palette.cols.length];
+      x.globalAlpha=0.35;
+      x.beginPath();
+      x.moveTo(0,i*48);
+      x.bezierCurveTo(340,i*48+180,680,i*48-180,size,i*48+60);
+      x.lineTo(size,size);x.lineTo(0,size);x.fill();
+    }
+    x.globalAlpha=1;
   }
+
+  // Brushed metallic specular micro-grain across all 1024px textures
+  x.fillStyle='rgba(255,255,255,0.06)';
+  for(let y=0;y<size;y+=4)x.fillRect(0,y,size,1);
+
   const tex=new T.CanvasTexture(c);
-  tex.magFilter=T.NearestFilter;
-  tex.minFilter=T.NearestFilter;
+  tex.anisotropy=8;
+  tex.needsUpdate=true;
+  texCache[cacheId]=tex;
   return tex;
 }
 
@@ -587,14 +638,19 @@ const KNIVES={
 
 $('navInv').onclick=()=>{
   if(!cu.skins)cu.skins={ak:'asiimov',awp:'hyper',deag:'fade',glock:'doppler',knife:'fade'};
+  if(!cu.glove)cu.glove='pandora';
   const wList=[['knife','🔪 Нож'],['awp','🎯 AWP'],['ak','🔫 AK-47'],['deag','💥 Deagle'],['glock','🔫 Glock-18']];
   $('invBody').innerHTML=`
-    <div style="color:#0f8;font-weight:bold;margin-bottom:4px">1. ВЫБЕРИ МОДЕЛЬ НОЖА:</div>
+    <div style="color:#0f8;font-weight:bold;margin-bottom:4px">1. ВЫБЕРИ ПЕРЧАТКИ (3D РУКИ):</div>
+    <div style="background:rgba(0,0,0,.4);padding:8px;border-radius:8px;margin-bottom:10px;border:1px solid #223">
+      ${Object.entries(GLOVES).map(([gk,gv])=>`<span class="skin-chip ${cu.glove===gk?'sel':''}" data-g="${gk}">🧤 ${gv.n}</span>`).join('')}
+    </div>
+    <div style="color:#0f8;font-weight:bold;margin-bottom:4px">2. ВЫБЕРИ МОДЕЛЬ НОЖА:</div>
     ${Object.entries(KNIVES).map(([k,v])=>{
       const sel=cu.knife===k;
-      return `<div class="inv-item ${sel?'sel':''}" data-k="${k}"><div class="inv-icon">${v.icon}</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${v.n}</div><div style="font-size:10px;color:#889">Урон ${v.d} · Трюк на [F]</div></div><div style="color:${sel?'#0f8':'#fd0'};font-weight:bold">${sel?'✓':'ВЫБРАТЬ'}</div></div>`;
+      return `<div class="inv-item ${sel?'sel':''}" data-k="${k}"><div class="inv-icon">${v.icon}</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${v.n}</div><div style="font-size:10px;color:#889">Урон ${v.d} · CS2 Осмотр на [F]</div></div><div style="color:${sel?'#0f8':'#fd0'};font-weight:bold">${sel?'✓':'ВЫБРАТЬ'}</div></div>`;
     }).join('')}
-    <div style="color:#0f8;font-weight:bold;margin:12px 0 6px">2. HD ПИКСЕЛЬНЫЕ СКИНЫ (128x128):</div>
+    <div style="color:#0f8;font-weight:bold;margin:12px 0 6px">3. ULTRA СКИНЫ (1024x1024):</div>
     ${wList.map(([wk,wn])=>`
       <div style="background:rgba(0,0,0,.4);padding:8px;border-radius:8px;margin-bottom:6px;border:1px solid #223">
         <div style="font-weight:bold;font-size:12px;margin-bottom:4px">${wn}</div>
@@ -604,8 +660,9 @@ $('navInv').onclick=()=>{
   `;
   sS('invScreen');
   setTimeout(()=>{
+    document.querySelectorAll('#invBody [data-g]').forEach(el=>{el.onclick=()=>{cu.glove=el.dataset.g;saveCu();$('navInv').click()}});
     document.querySelectorAll('#invBody .inv-item').forEach(el=>{el.onclick=()=>{cu.knife=el.dataset.k;saveCu();$('navInv').click()}});
-    document.querySelectorAll('#invBody .skin-chip').forEach(el=>{el.onclick=()=>{cu.skins[el.dataset.w]=el.dataset.s;saveCu();$('navInv').click()}});
+    document.querySelectorAll('#invBody [data-w]').forEach(el=>{el.onclick=()=>{cu.skins[el.dataset.w]=el.dataset.s;saveCu();$('navInv').click()}});
   },10);
 };
 
@@ -766,76 +823,69 @@ $('onlineBack').onclick=()=>{if(window.cleanNet)cleanNet();enterMenu()};
 $('mapBack').onclick=()=>enterMenu();
 $('logoutBtn').onclick=()=>{cu=null;$('menuScreen').style.backgroundImage='linear-gradient(135deg,#0a0a1a,#1a1a2e,#0a0a1a)';sS('loginScreen')};
 
-// ===== FULL 3D MULTI-LEVEL MAPS (DUST 2, MIRAGE, NEW YEAR MIRAGE, AWP LEGO) =====
-// addBox(x, z, w, d, h, col, yBase=0) -> solid floor/wall block with full height collision & walking on top!
-let sites=[{n:'A',x:38,z:-38,r:8.5},{n:'B',x:-38,z:-38,r:8.5}];
+// ===== FULL 3D CS2 MAPS + BOT WAYPOINTS =====
+let sites=[{n:'A',x:44,z:-44,r:9},{n:'B',x:-44,z:-44,r:9}];
+let mapWaypoints=[];
 
 function buildMirageLayout(addBox,addDeco,isWinter){
   const wallCol=isWinter?0xddeeff:0xe0c8a0;
   const trimCol=isWinter?0x88bbee:0xb88b58;
   const boxCol=isWinter?0x4488cc:0x8b5a2b;
 
-  // Outer Perimeter (70x70 half-size -> 140x140 arena)
   addBox(0,-66,136,3,11,wallCol);addBox(0,66,136,3,11,wallCol);
   addBox(-66,0,3,136,11,wallCol);addBox(66,0,3,136,11,wallCol);
 
-  // --- T SPAWN (South, +56) ---
+  // T Spawn & Terrace
   addBox(-22,52,26,3,6,wallCol);addBox(22,52,26,3,6,wallCol);
-  addBox(0,60,18,4,1.2,trimCol); // T Spawn elevated terrace
-  addBox(-8,56,4,4,0.6,trimCol);addBox(8,56,4,4,0.6,trimCol); // Steps
+  addBox(0,60,18,4,1.2,trimCol);
+  addBox(-8,56,4,4,0.6,trimCol);addBox(8,56,4,4,0.6,trimCol);
 
-  // --- A SITE: PALACE (HIGH BALCONY y=3.2), RAMP, TETRIS, FIREBOX, JUNGLE ---
-  addBox(56,10,3,62,9,wallCol); // Palace outer wall
-  addBox(40,16,3,44,9,wallCol); // Palace inner wall
-  // Palace elevated floor + ramp up from T side + balcony overhang on A
-  addBox(48,4,13,44,3.2,trimCol,0); // Palace high floor (y=3.2)
-  addBox(48,30,13,6,2.2,trimCol,0);addBox(48,36,13,6,1.1,trimCol,0); // Palace stairs
-  addBox(48,-21,13,6,0.4,boxCol,3.2); // Palace A-Balcony
-  addBox(48,-18,13,1,1.1,trimCol,3.2); // Balcony railing
-  addBox(48,6,15,0.6,4.5,wallCol,4.5); // Palace roof
+  // A Site: Palace (High Balcony), Ramp, Tetris, Firebox, Jungle, Stairs
+  addBox(56,10,3,62,9,wallCol);
+  addBox(40,16,3,44,9,wallCol);
+  addBox(48,4,13,44,3.2,trimCol,0);
+  addBox(48,30,13,6,2.2,trimCol,0);addBox(48,36,13,6,1.1,trimCol,0);
+  addBox(48,-21,13,6,0.4,boxCol,3.2);
+  addBox(48,-18,13,1,1.1,trimCol,3.2);
+  addBox(48,6,15,0.6,4.5,wallCol,4.5);
 
-  // A Ramp, Tetris & A Site
-  addBox(26,28,16,3,6,wallCol); // T Ramp entrance
-  addBox(34,-20,3.2,3.2,1.3,boxCol);addBox(37,-20,3.2,3.2,2.4,boxCol);addBox(34,-17,3.2,3.2,0.7,boxCol); // Tetris climbable!
-  addBox(42,-42,3.4,3.4,2.8,boxCol);addBox(45.5,-42,3.4,3.4,1.5,boxCol); // Triple & Firebox
-  addBox(28,-38,2.6,2.6,6.5,wallCol);addBox(34,-50,2.6,2.6,6.5,wallCol); // A Pillars
-  addBox(20,-32,3,22,6.5,wallCol); // Jungle / Stairs wall
-  addBox(23,-30,4,10,1.4,trimCol);addBox(23,-23,4,4,0.7,trimCol); // A Stairs!
+  addBox(26,28,16,3,6,wallCol);
+  addBox(34,-20,3.2,3.2,1.3,boxCol);addBox(37,-20,3.2,3.2,2.4,boxCol);addBox(34,-17,3.2,3.2,0.7,boxCol);
+  addBox(42,-42,3.4,3.4,2.8,boxCol);addBox(45.5,-42,3.4,3.4,1.5,boxCol);
+  addBox(28,-38,2.6,2.6,6.5,wallCol);addBox(34,-50,2.6,2.6,6.5,wallCol);
+  addBox(20,-32,3,22,6.5,wallCol);
+  addBox(23,-30,4,10,1.4,trimCol);addBox(23,-23,4,4,0.7,trimCol);
   addDeco('sign',50,-52,'A');
+  addDeco('palm',20,44);addDeco('palm',-20,44);
 
-  // --- MID: TOP MID BOXES, CONNECTOR, SNIPERS NEST (WINDOW y=2.6), CATWALK ---
-  addBox(12,18,3,30,7,wallCol); // Top Mid right wall
-  addBox(-12,16,3,32,7,wallCol); // Underpass / Mid left wall
-  addBox(2,22,3.5,3.5,1.6,boxCol);addBox(5.5,22,3.5,3.5,2.6,boxCol); // Top Mid climbable boxes
-  addBox(14,-12,3,22,6.5,wallCol); // Connector wall
-  addBox(17,-14,5,6,1.3,trimCol);addBox(17,-9,5,4,0.65,trimCol); // Connector stairs
+  // Mid: Top Mid Boxes, Connector, Snipers Nest (Window), Catwalk
+  addBox(12,18,3,30,7,wallCol);
+  addBox(-12,16,3,32,7,wallCol);
+  addBox(2,22,3.5,3.5,1.6,boxCol);addBox(5.5,22,3.5,3.5,2.6,boxCol);
+  addBox(14,-12,3,22,6.5,wallCol);
+  addBox(17,-14,5,6,1.3,trimCol);addBox(17,-9,5,4,0.65,trimCol);
 
-  // Snipers Nest (Window) elevated room
-  addBox(0,-34,18,12,2.6,trimCol,0); // Window elevated floor (y=2.6)
-  addBox(0,-28,18,1.2,1.0,wallCol,2.6); // Window sill (crouch/jump through!)
+  addBox(0,-34,18,12,2.6,trimCol,0);
+  addBox(0,-28,18,1.2,1.0,wallCol,2.6);
   addBox(-9,-34,2,12,5,wallCol,2.6);addBox(9,-34,2,12,5,wallCol,2.6);
-  addBox(0,-34,20,14,0.6,wallCol,7.6); // Window roof
-  addBox(-11,-34,4,6,1.3,trimCol); // Ladder/steps into Window from CT
-
-  // Catwalk / Short to B
+  addBox(0,-34,20,14,0.6,wallCol,7.6);
+  addBox(-11,-34,4,6,1.3,trimCol);
   addBox(-16,-18,3,24,6.5,wallCol);
 
-  // --- B SITE: B APARTMENTS (HIGH y=2.8), VAN, BENCH, MARKET ---
-  addBox(-56,8,3,64,9,wallCol); // B Apps outer wall
-  addBox(-36,10,3,52,9,wallCol); // B Apps inner wall
-  addBox(-46,4,17,48,2.8,trimCol,0); // B Apps elevated floor (y=2.8)
-  addBox(-46,32,17,6,1.8,trimCol,0);addBox(-46,38,17,6,0.9,trimCol,0); // B Apps stairs
-  addBox(-46,6,19,0.6,4.5,wallCol,4.5); // B Apps roof
-  addBox(-36,-14,2,12,1.0,wallCol,2.8); // B Apps Window sill overlooking B Site!
+  // B Site: B Apartments, Van, Market
+  addBox(-56,8,3,64,9,wallCol);
+  addBox(-36,10,3,52,9,wallCol);
+  addBox(-46,4,17,48,2.8,trimCol,0);
+  addBox(-46,32,17,6,1.8,trimCol,0);addBox(-46,38,17,6,0.9,trimCol,0);
+  addBox(-46,6,19,0.6,4.5,wallCol,4.5);
+  addBox(-36,-14,2,12,1.0,wallCol,2.8);
 
-  // B Van (climbable!) & B Site
-  addBox(-48,-26,4.5,7.5,1.8,0x225588);addBox(-48,-24,4.2,3.5,0.9,0x336699,1.8); // B Van
-  addBox(-42,-42,3.5,3.5,2.6,boxCol);addBox(-38.5,-45,3.5,3.5,1.4,boxCol); // B Site default boxes
-  addBox(-24,-48,18,3,6.5,wallCol); // Market / Kitchen wall
+  addBox(-48,-26,4.5,7.5,1.8,0x225588);addBox(-48,-24,4.2,3.5,0.9,0x336699,1.8);
+  addBox(-42,-42,3.5,3.5,2.6,boxCol);addBox(-38.5,-45,3.5,3.5,1.4,boxCol);
+  addBox(-24,-48,18,3,6.5,wallCol);
   addDeco('sign',-50,-52,'B');
 
   if(isWinter){
-    // Festive Christmas Trees with glowing ornaments & star!
     addDeco('tree',0,4);
     addDeco('tree',36,-36);
     addDeco('tree',-36,-36);
@@ -847,69 +897,73 @@ function buildMirageLayout(addBox,addDeco,isWinter){
 const MAPS=[
   {id:'dust2',name:'DUST 2 (CS2 FULL 3D)',desc:'Яма · Шорт со ступеньками · Двери Мида и Xbox · Крытая Тёмка Б · Плент А/Б',
    sites:[{n:'A',x:44,z:-44,r:9},{n:'B',x:-44,z:-44,r:9}],
+   waypoints:[{x:0,z:25},{x:0,z:0},{x:0,z:-28},{x:38,z:20},{x:42,z:-15},{x:44,z:-44},{x:-38,z:18},{x:-42,z:-20},{x:-44,z:-44},{x:18,z:-14}],
    build:(addBox,addDeco)=>{
      const sand=0xd8b886,stone=0xb89664,wood=0x6e472b,crate=0x8b5a2b;
-     // Outer Perimeter
      addBox(0,-66,136,3,11,sand);addBox(0,66,136,3,11,sand);
      addBox(-66,0,3,136,11,sand);addBox(66,0,3,136,11,sand);
 
-     // --- T SPAWN & SUICIDE ---
+     // T Spawn & Suicide
      addBox(-22,52,28,3,6,sand);addBox(22,52,28,3,6,sand);
-     addBox(0,58,24,8,1.5,stone);addBox(0,52,16,4,0.75,stone); // Elevated T Spawn
-     addBox(-8,40,3,16,5,sand);addBox(8,40,3,16,5,sand); // Suicide corridor
+     addBox(0,58,24,8,1.5,stone);addBox(0,52,16,4,0.75,stone);
+     addBox(-8,40,3,16,5,sand);addBox(8,40,3,16,5,sand);
+     addDeco('palm',-25,45);addDeco('palm',25,45);
 
-     // --- LONG A, DOUBLE DOORS & PIT ---
-     addBox(28,22,3,32,7,sand); // Long house left wall
-     addBox(54,18,3,44,7,sand); // Long outer wall
-     addBox(35,36,10,2.5,6.5,wood);addBox(49,36,8,2.5,6.5,wood); // Long Double Doors
-     addBox(46,-2,14,14,0.8,stone); // Pit rim step
-     addBox(50,-14,3.5,5,1.8,0x2266aa); // Blue dumpster / A Car
-     addBox(30,-20,3,34,7,sand); // A Long corner wall
+     // Long A, Double Doors & Pit
+     addBox(28,22,3,32,7,sand);
+     addBox(54,18,3,44,7,sand);
+     addBox(35,36,10,2.5,6.5,wood);addBox(49,36,8,2.5,6.5,wood);
+     addBox(46,-2,14,14,0.8,stone);
+     addBox(50,-14,3.5,5,1.8,0x2266aa);
+     addBox(30,-20,3,34,7,sand);
 
-     // --- A SITE (ELEVATED y=1.8), RAMP, SHORT (CATWALK y=2.6) & GOOSE ---
-     addBox(44,-44,24,22,1.8,stone); // A Site elevated platform (y=1.8)!
-     addBox(46,-31,12,4,1.2,stone);addBox(46,-27,12,4,0.6,stone); // A Ramp stairs up to A Site!
-     addBox(55,-54,14,3,7,sand); // Goose corner
-     addBox(42,-42,3.2,3.2,2.2,crate,1.8);addBox(45.5,-42,3.2,3.2,1.3,crate,1.8); // A Site boxes on platform
+     // A Site, Ramp, Short & Goose
+     addBox(44,-44,24,22,1.8,stone);
+     addBox(46,-31,12,4,1.2,stone);addBox(46,-27,12,4,0.6,stone);
+     addBox(55,-54,14,3,7,sand);
+     addBox(42,-42,3.2,3.2,2.2,crate,1.8);addBox(45.5,-42,3.2,3.2,1.3,crate,1.8);
      addDeco('sign',50,-56,'A');
 
-     // Short / Catwalk elevated walkway (y=2.6) + stairs from Mid
-     addBox(18,-22,8,28,2.6,stone); // Catwalk high floor (y=2.6)
-     addBox(18,-6,8,4,1.8,stone);addBox(18,-2,8,4,0.9,stone); // Short stairs from Mid!
-     addBox(28,-36,12,6,2.2,stone); // Short-to-A bridge
-     addBox(13,-20,2,32,5.5,sand); // Catwalk guard wall
+     // Short / Catwalk
+     addBox(18,-22,8,28,2.6,stone);
+     addBox(18,-6,8,4,1.8,stone);addBox(18,-2,8,4,0.9,stone);
+     addBox(28,-36,12,6,2.2,stone);
+     addBox(13,-20,2,32,5.5,sand);
 
-     // --- MID, XBOX, MID DOORS & CT SPAWN ---
-     addBox(-14,8,3,40,7,sand); // Top Mid left wall
-     addBox(14,10,3,34,7,sand); // Top Mid right wall
-     addBox(-4,-10,3.6,3.6,2.5,crate); // XBOX (climbable onto Catwalk!)
-     addBox(-9,-20,9,2.5,7,wood);addBox(8,-20,9,2.5,7,wood); // Mid Double Doors
-     addBox(16,-46,28,3,6.5,sand); // CT Spawn arch wall
+     // Mid, Xbox, Mid Doors & CT Spawn
+     addBox(-14,8,3,40,7,sand);
+     addBox(14,10,3,34,7,sand);
+     addBox(-4,-10,3.6,3.6,2.5,crate);
+     addBox(-9,-20,9,2.5,7,wood);addBox(8,-20,9,2.5,7,wood);
+     addBox(16,-46,28,3,6.5,sand);
 
-     // --- B TUNNELS (ROOFED) & B SITE ---
-     addBox(-30,20,3,38,7,sand); // Outside Tunnels wall
-     addBox(-54,14,3,52,7,sand); // Upper B Tunnels outer wall
-     addBox(-42,14,22,48,0.6,stone,5.5); // B Tunnels Roof!
-     addBox(-40,4,16,3,5.5,sand); // Upper B tunnel choke
-     addBox(-22,-10,16,3,5.5,sand); // Lower B tunnel to Mid
-     addBox(-30,-32,3,26,7,sand); // B Window / B Doors wall
-     addBox(-44,-44,20,20,1.2,stone); // B Site platform
-     addBox(-44,-32,10,4,0.6,stone); // B Site step
-     addBox(-44,-42,3.4,3.4,2.4,crate,1.2);addBox(-48,-46,3.4,3.4,1.5,crate,1.2); // B Site boxes
+     // B Tunnels & B Site
+     addBox(-30,20,3,38,7,sand);
+     addBox(-54,14,3,52,7,sand);
+     addBox(-42,14,22,48,0.6,stone,5.5);
+     addBox(-40,4,16,3,5.5,sand);
+     addBox(-22,-10,16,3,5.5,sand);
+     addBox(-30,-32,3,26,7,sand);
+     addBox(-44,-44,20,20,1.2,stone);
+     addBox(-44,-32,10,4,0.6,stone);
+     addBox(-44,-42,3.4,3.4,2.4,crate,1.2);addBox(-48,-46,3.4,3.4,1.5,crate,1.2);
      addDeco('sign',-50,-56,'B');
    }
   },
   {id:'mirage',name:'MIRAGE (CS2 FULL 3D)',desc:'Высокие Ковры А · Яма и Тетрис · Ступеньки Джангл/Коннектор · Окно Мида · Апартаменты Б',
    sites:[{n:'A',x:42,z:-42,r:9},{n:'B',x:-44,z:-42,r:9}],
+   waypoints:[{x:0,z:30},{x:0,z:0},{x:0,z:-20},{x:34,z:18},{x:42,z:-42},{x:17,z:-12},{x:-24,z:10},{x:-44,z:-42}],
    build:(addBox,addDeco)=>buildMirageLayout(addBox,addDeco,false)
   },
   {id:'mirage_ny',name:'🎄 НОВОГОДНИЙ MIRAGE',desc:'Заснеженный Mirage · Падающий 3D-снег · Новогодние ёлки с гирляндами на плентах и миду',
    sites:[{n:'A',x:42,z:-42,r:9},{n:'B',x:-44,z:-42,r:9}],
+   waypoints:[{x:0,z:30},{x:0,z:0},{x:0,z:-20},{x:34,z:18},{x:42,z:-42},{x:17,z:-12},{x:-24,z:10},{x:-44,z:-42}],
    winter:true,
    build:(addBox,addDeco)=>buildMirageLayout(addBox,addDeco,true)
   },
   {id:'awp_lego',name:'AWP LEGO 1v1',desc:'Симметричная арена Lego · Башни и укрытия · AWP + Deagle',
    sites:[],
+   waypoints:[{x:0,z:0},{x:-20,z:0},{x:20,z:0}],
    build:(addBox)=>{
      addBox(0,-42,88,3,9,0x2266ee);addBox(0,42,88,3,9,0xee2222);
      addBox(-42,0,3,88,9,0x22bb44);addBox(42,0,3,88,9,0xffcc00);
@@ -945,7 +999,7 @@ let roundTime=120,buyTime=20,bombPlanted=false,bombPos=null,bombTimer=40,plantPr
 let hp=100,money=800,crouching=false,scoped=false;
 let inv={1:null,2:'glock',3:true},curSlot=2;
 let ammo={glock:{c:20,r:120},deag:{c:7,r:35},ak:{c:30,r:90},awp:{c:5,r:30}};
-let reloading=false,reloadTimer=0,fireCd=0,inspectAnim=0,inspectMax=1.8,drawAnim=0,swingAnim=0,lastFlipPhase=-1;
+let reloading=false,reloadTimer=0,fireCd=0,inspectAnim=0,inspectMax=2.0,drawAnim=0,swingAnim=0,lastFlipPhase=-1;
 let pPos=new T.Vector3(0,1.7,40),pVel=new T.Vector3(),yaw=0,pitch=0,onGround=true;
 let keys={},joyVec={x:0,y:0},firing=false;
 let matchStats=[];
@@ -954,8 +1008,8 @@ function init3D(){
   if(Rn)return;
   Sc=new T.Scene();
   Sc.background=new T.Color(0x101828);
-  Sc.fog=new T.FogExp2(0x101828,0.006);
-  Cm=new T.PerspectiveCamera(fov,innerWidth/innerHeight,0.1,320);
+  Sc.fog=new T.FogExp2(0x101828,0.0055);
+  Cm=new T.PerspectiveCamera(fov,innerWidth/innerHeight,0.05,320);
   window.Cm=Cm;
   Rn=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   Rn.setSize(innerWidth,innerHeight);
@@ -965,7 +1019,7 @@ function init3D(){
 
   const hemi=new T.HemisphereLight(0xddeeff,0x334455,0.95);
   Sc.add(hemi);
-  const dir=new T.DirectionalLight(0xfff5e0,1.05);
+  const dir=new T.DirectionalLight(0xfff5e0,1.1);
   dir.position.set(45,80,35);
   dir.castShadow=true;
   Sc.add(dir);
@@ -988,14 +1042,14 @@ function init3D(){
 
   // 3D Snowfall Particle System for Winter Mirage
   const snowGeo=new T.BufferGeometry();
-  const snowPos=new Float32Array(1200*3);
-  for(let i=0;i<1200;i++){
+  const snowPos=new Float32Array(1400*3);
+  for(let i=0;i<1400;i++){
     snowPos[i*3]=(Math.random()-0.5)*140;
     snowPos[i*3+1]=Math.random()*28;
     snowPos[i*3+2]=(Math.random()-0.5)*140;
   }
   snowGeo.setAttribute('position',new T.BufferAttribute(snowPos,3));
-  snowPts=new T.Points(snowGeo,new T.PointsMaterial({color:0xffffff,size:0.28,transparent:true,opacity:0.85}));
+  snowPts=new T.Points(snowGeo,new T.PointsMaterial({color:0xffffff,size:0.28,transparent:true,opacity:0.88}));
   snowPts.visible=false;
   Sc.add(snowPts);
 
@@ -1006,7 +1060,43 @@ function init3D(){
   });
 }
 
-// ===== REALISTIC 3D KNIFE & WEAPON VIEWMODELS =====
+// ===== CS2 FIRST-PERSON ARMS & GLOVES BUILDER =====
+function createArmWithGlove(isRight,gripPos,elbowPos){
+  const armGrp=new T.Group();
+  const gloveTex=makeUltraSkinTex(cu?.glove||'pandora',true);
+  const sleeveMat=new T.MeshStandardMaterial({color:myTeam==='ct'?0x1b365d:0x4a3b2c,roughness:0.8});
+  const gloveMat=new T.MeshStandardMaterial({map:gloveTex,roughness:0.45,metalness:0.2});
+  const knuckleMat=new T.MeshStandardMaterial({color:0x18181c,roughness:0.35,metalness:0.6});
+
+  // Forearm sleeve
+  const forearm=new T.Mesh(new T.CylinderGeometry(0.042,0.052,0.34,12),sleeveMat);
+  forearm.rotation.x=Math.PI/2;
+  forearm.position.set(elbowPos.x,elbowPos.y,elbowPos.z);
+  forearm.lookAt(gripPos);
+  armGrp.add(forearm);
+
+  // Wrist cuff
+  const cuff=new T.Mesh(new T.CylinderGeometry(0.044,0.044,0.04,12),knuckleMat);
+  cuff.position.copy(gripPos).lerp(elbowPos,0.22);
+  cuff.lookAt(gripPos);cuff.rotateX(Math.PI/2);
+  armGrp.add(cuff);
+
+  // Gloved hand & palm
+  const hand=new T.Mesh(new T.BoxGeometry(0.068,0.048,0.088),gloveMat);
+  hand.position.copy(gripPos);
+  armGrp.add(hand);
+
+  // Knuckle protector & fingers wrapping grip
+  const knuckles=new T.Mesh(new T.BoxGeometry(0.072,0.016,0.026),knuckleMat);
+  knuckles.position.set(gripPos.x,gripPos.y+0.022,gripPos.z-0.015);
+  const fingers=new T.Mesh(new T.BoxGeometry(0.064,0.045,0.042),gloveMat);
+  fingers.position.set(gripPos.x+(isRight?-0.015:0.015),gripPos.y-0.015,gripPos.z-0.025);
+  armGrp.add(knuckles,fingers);
+
+  return armGrp;
+}
+
+// ===== HIGH-DETAIL 3D KNIVES, WEAPONS & HANDS VIEWMODELS =====
 function buildViewModel(){
   while(gunGrp.children.length)gunGrp.remove(gunGrp.children[0]);
   knifeParts={};
@@ -1014,87 +1104,113 @@ function buildViewModel(){
 
   if(curSlot===3){
     const kType=cu?.knife||'karambit';
-    const tex=makePixelSkinTex(skins.knife||'fade');
-    const bladeMat=new T.MeshStandardMaterial({map:tex,metalness:0.82,roughness:0.18});
-    const edgeMat=new T.MeshStandardMaterial({color:0xe8eef5,metalness:0.9,roughness:0.12});
-    const gripMat=new T.MeshStandardMaterial({color:0x18191e,roughness:0.55,metalness:0.2});
-    const bolsterMat=new T.MeshStandardMaterial({color:0x383c46,metalness:0.75,roughness:0.3});
+    const tex=makeUltraSkinTex(skins.knife||'fade',false);
+    const bladeMat=new T.MeshStandardMaterial({map:tex,metalness:0.85,roughness:0.15});
+    const edgeMat=new T.MeshStandardMaterial({color:0xf1f5f9,metalness:0.95,roughness:0.08});
+    const gripMat=new T.MeshStandardMaterial({color:0x14151a,roughness:0.5,metalness:0.25});
+    const bolsterMat=new T.MeshStandardMaterial({color:0x3f4451,metalness:0.8,roughness:0.25});
+
     const root=new T.Group();
     const pivot=new T.Group();
     root.add(pivot);
 
     if(kType==='karambit'){
-      const ring=new T.Mesh(new T.TorusGeometry(0.034,0.0085,12,24),bolsterMat);
-      ring.position.set(0,0,0);
-      const grip1=new T.Mesh(new T.BoxGeometry(0.024,0.075,0.032),gripMat);
-      grip1.position.set(0,0.045,-0.03);grip1.rotation.x=0.38;
-      const grip2=new T.Mesh(new T.BoxGeometry(0.026,0.065,0.035),gripMat);
-      grip2.position.set(0,0.10,-0.06);grip2.rotation.x=0.12;
-      const bolster=new T.Mesh(new T.BoxGeometry(0.028,0.025,0.04),bolsterMat);
-      bolster.position.set(0,0.135,-0.075);
-      const b1=new T.Mesh(new T.BoxGeometry(0.008,0.075,0.036),bladeMat);
-      b1.position.set(0,0.17,-0.10);b1.rotation.x=-0.55;
-      const b2=new T.Mesh(new T.BoxGeometry(0.007,0.07,0.028),bladeMat);
-      b2.position.set(0,0.21,-0.147);b2.rotation.x=-1.05;
-      const b3=new T.Mesh(new T.ConeGeometry(0.016,0.065,4),edgeMat);
-      b3.position.set(0,0.227,-0.20);b3.rotation.x=-1.55;b3.scale.set(0.28,1,1);
-      pivot.add(ring,grip1,grip2,bolster,b1,b2,b3);
+      // Detailed curved Karambit with beveled spine & finger ring
+      const ring=new T.Mesh(new T.TorusGeometry(0.036,0.009,16,32),bolsterMat);
+      const innerRing=new T.Mesh(new T.TorusGeometry(0.028,0.004,12,24),edgeMat);
+      const grip1=new T.Mesh(new T.BoxGeometry(0.024,0.08,0.034),gripMat);
+      grip1.position.set(0,0.048,-0.03);grip1.rotation.x=0.38;
+      const grip2=new T.Mesh(new T.BoxGeometry(0.026,0.07,0.036),gripMat);
+      grip2.position.set(0,0.105,-0.06);grip2.rotation.x=0.12;
+      const bolster=new T.Mesh(new T.BoxGeometry(0.03,0.026,0.042),bolsterMat);
+      bolster.position.set(0,0.14,-0.075);
+
+      const b1=new T.Mesh(new T.BoxGeometry(0.008,0.08,0.038),bladeMat);
+      b1.position.set(0,0.178,-0.102);b1.rotation.x=-0.55;
+      const b2=new T.Mesh(new T.BoxGeometry(0.007,0.075,0.03),bladeMat);
+      b2.position.set(0,0.22,-0.152);b2.rotation.x=-1.05;
+      const b3=new T.Mesh(new T.ConeGeometry(0.017,0.07,4),edgeMat);
+      b3.position.set(0,0.238,-0.208);b3.rotation.x=-1.55;b3.scale.set(0.25,1,1);
+      pivot.add(ring,innerRing,grip1,grip2,bolster,b1,b2,b3);
       knifeParts.type='karambit';knifeParts.pivot=pivot;
     }else if(kType==='butterfly'){
-      const blade=new T.Mesh(new T.BoxGeometry(0.008,0.19,0.026),bladeMat);
-      blade.position.set(0,0.105,0);
-      const tip=new T.Mesh(new T.ConeGeometry(0.015,0.045,4),edgeMat);
-      tip.position.set(0,0.22,0);tip.scale.set(0.3,1,1);
-      const pin1=new T.Mesh(new T.CylinderGeometry(0.007,0.007,0.024,10),bolsterMat);
-      pin1.rotation.z=Math.PI/2;pin1.position.set(0,0.01,-0.012);
-      const pin2=pin1.clone();pin2.position.set(0,0.01,0.012);
+      // Detailed Butterfly Knife (Balisong) with tanto blade, tang pins & skeleton handles
+      const blade=new T.Mesh(new T.BoxGeometry(0.008,0.2,0.028),bladeMat);
+      blade.position.set(0,0.11,0);
+      const spine=new T.Mesh(new T.BoxGeometry(0.009,0.18,0.007),edgeMat);
+      spine.position.set(0,0.105,0.012);
+      const tip=new T.Mesh(new T.ConeGeometry(0.016,0.048,4),edgeMat);
+      tip.position.set(0,0.23,0);tip.scale.set(0.28,1,1);
+
+      const pin1=new T.Mesh(new T.CylinderGeometry(0.008,0.008,0.026,12),bolsterMat);
+      pin1.rotation.z=Math.PI/2;pin1.position.set(0,0.01,-0.013);
+      const pin2=pin1.clone();pin2.position.set(0,0.01,0.013);
+
       const h1=new T.Group();
-      const h1Bar=new T.Mesh(new T.BoxGeometry(0.012,0.16,0.016),gripMat);
-      h1Bar.position.set(0,-0.08,0);h1.add(h1Bar);h1.position.set(0,0.01,-0.012);
+      const h1Bar=new T.Mesh(new T.BoxGeometry(0.013,0.17,0.017),gripMat);
+      const h1Inlay=new T.Mesh(new T.BoxGeometry(0.015,0.12,0.007),bladeMat);
+      h1Bar.position.set(0,-0.085,0);h1Inlay.position.set(0,-0.085,0);
+      h1.add(h1Bar,h1Inlay);h1.position.set(0,0.01,-0.013);
+
       const h2=new T.Group();
-      const h2Bar=new T.Mesh(new T.BoxGeometry(0.012,0.16,0.016),gripMat);
-      h2Bar.position.set(0,-0.08,0);h2.add(h2Bar);h2.position.set(0,0.01,0.012);
-      pivot.add(blade,tip,pin1,pin2,h1,h2);
+      const h2Bar=new T.Mesh(new T.BoxGeometry(0.013,0.17,0.017),gripMat);
+      const h2Inlay=new T.Mesh(new T.BoxGeometry(0.015,0.12,0.007),bladeMat);
+      h2Bar.position.set(0,-0.085,0);h2Inlay.position.set(0,-0.085,0);
+      h2.add(h2Bar,h2Inlay);h2.position.set(0,0.01,0.013);
+
+      pivot.add(blade,spine,tip,pin1,pin2,h1,h2);
       knifeParts.type='butterfly';knifeParts.pivot=pivot;knifeParts.h1=h1;knifeParts.h2=h2;
     }else if(kType==='m9'){
-      const pommel=new T.Mesh(new T.CylinderGeometry(0.022,0.022,0.02,12),bolsterMat);
-      pommel.position.y=-0.08;
-      const handle=new T.Mesh(new T.CylinderGeometry(0.018,0.02,0.14,12),gripMat);
-      const guard=new T.Mesh(new T.BoxGeometry(0.018,0.014,0.082),bolsterMat);
-      guard.position.y=0.075;
-      const muzzleRing=new T.Mesh(new T.TorusGeometry(0.013,0.003,8,16),bolsterMat);
-      muzzleRing.rotation.x=Math.PI/2;muzzleRing.position.set(0,0.075,-0.036);
-      const blade=new T.Mesh(new T.BoxGeometry(0.008,0.23,0.038),bladeMat);
-      blade.position.y=0.195;
-      const fuller=new T.Mesh(new T.BoxGeometry(0.01,0.16,0.01),bolsterMat);
-      fuller.position.set(0,0.18,0);
-      const tip=new T.Mesh(new T.ConeGeometry(0.022,0.055,4),edgeMat);
-      tip.position.y=0.335;tip.scale.set(0.22,1,1);
+      // Detailed M9 Bayonet with sawtooth spine, blood groove (fuller), crossguard & barrel ring
+      const pommel=new T.Mesh(new T.CylinderGeometry(0.023,0.023,0.022,14),bolsterMat);
+      pommel.position.y=-0.085;
+      const handle=new T.Mesh(new T.CylinderGeometry(0.019,0.021,0.15,14),gripMat);
+      const guard=new T.Mesh(new T.BoxGeometry(0.02,0.016,0.088),bolsterMat);
+      guard.position.y=0.078;
+      const muzzleRing=new T.Mesh(new T.TorusGeometry(0.014,0.0035,10,18),bolsterMat);
+      muzzleRing.rotation.x=Math.PI/2;muzzleRing.position.set(0,0.078,-0.038);
+      const blade=new T.Mesh(new T.BoxGeometry(0.008,0.24,0.04),bladeMat);
+      blade.position.y=0.20;
+      const fuller=new T.Mesh(new T.BoxGeometry(0.011,0.17,0.01),bolsterMat);
+      fuller.position.set(0,0.185,0);
+      const tip=new T.Mesh(new T.ConeGeometry(0.023,0.06,4),edgeMat);
+      tip.position.y=0.348;tip.scale.set(0.22,1,1);
+      // Sawteeth on back edge
+      for(let s=0;s<7;s++){
+        const tooth=new T.Mesh(new T.ConeGeometry(0.005,0.012,3),edgeMat);
+        tooth.rotation.x=Math.PI/2;tooth.position.set(0,0.11+s*0.022,0.022);
+        pivot.add(tooth);
+      }
       pivot.add(pommel,handle,guard,muzzleRing,blade,fuller,tip);
       knifeParts.type='toss';knifeParts.pivot=pivot;
     }else{
-      const handle=new T.Mesh(new T.BoxGeometry(0.025,0.145,0.034),gripMat);
-      const guard=new T.Mesh(new T.BoxGeometry(0.026,0.018,0.052),bolsterMat);
-      guard.position.y=0.075;
-      const blade=new T.Mesh(new T.BoxGeometry(0.009,0.2,0.044),bladeMat);
-      blade.position.y=0.18;
-      const tip=new T.Mesh(new T.ConeGeometry(0.024,0.05,4),edgeMat);
-      tip.position.y=0.305;tip.scale.set(0.22,1,1);
+      const handle=new T.Mesh(new T.BoxGeometry(0.026,0.15,0.036),gripMat);
+      const guard=new T.Mesh(new T.BoxGeometry(0.028,0.02,0.056),bolsterMat);
+      guard.position.y=0.078;
+      const blade=new T.Mesh(new T.BoxGeometry(0.009,0.21,0.046),bladeMat);
+      blade.position.y=0.185;
+      const tip=new T.Mesh(new T.ConeGeometry(0.025,0.055,4),edgeMat);
+      tip.position.y=0.315;tip.scale.set(0.22,1,1);
       pivot.add(handle,guard,blade,tip);
       knifeParts.type='toss';knifeParts.pivot=pivot;
     }
+
     root.position.set(0.28,-0.25,-0.45);
     root.rotation.set(0.4,-0.3,0.2);
     gunGrp.add(root);
     knifeParts.root=root;
+
+    // Right & Left Gloved Hands for Knife stance
+    gunGrp.add(createArmWithGlove(true,new T.Vector3(0.27,-0.27,-0.41),new T.Vector3(0.45,-0.45,-0.12)));
+    gunGrp.add(createArmWithGlove(false,new T.Vector3(-0.24,-0.30,-0.46),new T.Vector3(-0.46,-0.48,-0.14)));
   }else{
     const wKey=inv[curSlot];
     if(!wKey)return;
-    const tex=makePixelSkinTex(skins[wKey]||'default');
-    const bodyMat=new T.MeshStandardMaterial({map:tex,roughness:0.3,metalness:0.55});
-    const darkMat=new T.MeshStandardMaterial({color:0x16181d,roughness:0.45,metalness:0.7});
+    const tex=makeUltraSkinTex(skins[wKey]||'default',false);
+    const bodyMat=new T.MeshStandardMaterial({map:tex,roughness:0.28,metalness:0.6});
+    const darkMat=new T.MeshStandardMaterial({color:0x16181d,roughness:0.42,metalness:0.75});
     const woodMat=new T.MeshStandardMaterial({color:0x5c3317,roughness:0.65});
-    const lensMat=new T.MeshStandardMaterial({color:0x00aaff,emissive:0x002244,roughness:0.1,metalness:0.9});
+    const lensMat=new T.MeshStandardMaterial({color:0x00aaff,emissive:0x002244,roughness:0.1,metalness:0.95});
     const g=new T.Group();
 
     if(wKey==='awp'){
@@ -1102,43 +1218,51 @@ function buildViewModel(){
       stock.position.set(0,-0.02,0.22);
       const receiver=new T.Mesh(new T.BoxGeometry(0.052,0.085,0.38),bodyMat);
       receiver.position.set(0,0.01,-0.14);
-      const barrel=new T.Mesh(new T.CylinderGeometry(0.013,0.017,0.68,12),darkMat);
+      const barrel=new T.Mesh(new T.CylinderGeometry(0.013,0.017,0.68,14),darkMat);
       barrel.rotation.x=Math.PI/2;barrel.position.set(0,0.032,-0.62);
       const muzzle=new T.Mesh(new T.BoxGeometry(0.028,0.028,0.065),darkMat);
       muzzle.position.set(0,0.032,-0.96);
-      const scopeTube=new T.Mesh(new T.CylinderGeometry(0.022,0.022,0.34,14),darkMat);
+      const scopeTube=new T.Mesh(new T.CylinderGeometry(0.022,0.022,0.34,16),darkMat);
       scopeTube.rotation.x=Math.PI/2;scopeTube.position.set(0,0.095,-0.12);
-      const scopeBell=new T.Mesh(new T.CylinderGeometry(0.032,0.024,0.08,14),darkMat);
+      const scopeBell=new T.Mesh(new T.CylinderGeometry(0.032,0.024,0.08,16),darkMat);
       scopeBell.rotation.x=Math.PI/2;scopeBell.position.set(0,0.095,-0.31);
-      const lens=new T.Mesh(new T.CylinderGeometry(0.028,0.028,0.01,14),lensMat);
+      const lens=new T.Mesh(new T.CylinderGeometry(0.028,0.028,0.01,16),lensMat);
       lens.rotation.x=Math.PI/2;lens.position.set(0,0.095,-0.352);
       const mag=new T.Mesh(new T.BoxGeometry(0.04,0.09,0.11),darkMat);
       mag.position.set(0,-0.07,-0.12);
       g.add(stock,receiver,barrel,muzzle,scopeTube,scopeBell,lens,mag);
+      // Two-handed rifle grip
+      gunGrp.add(createArmWithGlove(true,new T.Vector3(0.25,-0.28,-0.32),new T.Vector3(0.45,-0.45,-0.08)));
+      gunGrp.add(createArmWithGlove(false,new T.Vector3(0.21,-0.23,-0.62),new T.Vector3(-0.22,-0.44,-0.25)));
     }else if(wKey==='ak'){
       const stock=new T.Mesh(new T.BoxGeometry(0.045,0.09,0.28),woodMat);
       stock.position.set(0,-0.025,0.28);stock.rotation.x=-0.12;
       const body=new T.Mesh(new T.BoxGeometry(0.052,0.085,0.36),bodyMat);
       const handguard=new T.Mesh(new T.BoxGeometry(0.048,0.065,0.22),woodMat);
       handguard.position.set(0,0.005,-0.28);
-      const barrel=new T.Mesh(new T.CylinderGeometry(0.011,0.012,0.36,10),darkMat);
+      const barrel=new T.Mesh(new T.CylinderGeometry(0.011,0.012,0.36,12),darkMat);
       barrel.rotation.x=Math.PI/2;barrel.position.set(0,0.022,-0.52);
-      const gasTube=new T.Mesh(new T.CylinderGeometry(0.009,0.009,0.22,10),darkMat);
+      const gasTube=new T.Mesh(new T.CylinderGeometry(0.009,0.009,0.22,12),darkMat);
       gasTube.rotation.x=Math.PI/2;gasTube.position.set(0,0.045,-0.28);
       const mag=new T.Mesh(new T.BoxGeometry(0.038,0.19,0.072),darkMat);
       mag.position.set(0,-0.11,-0.08);mag.rotation.x=0.35;
       const grip=new T.Mesh(new T.BoxGeometry(0.036,0.11,0.048),woodMat);
       grip.position.set(0,-0.08,0.09);grip.rotation.x=-0.28;
       g.add(stock,body,handguard,barrel,gasTube,mag,grip);
+      gunGrp.add(createArmWithGlove(true,new T.Vector3(0.25,-0.28,-0.32),new T.Vector3(0.45,-0.45,-0.08)));
+      gunGrp.add(createArmWithGlove(false,new T.Vector3(0.22,-0.22,-0.64),new T.Vector3(-0.22,-0.44,-0.25)));
     }else if(wKey==='deag'){
       const slide=new T.Mesh(new T.BoxGeometry(0.046,0.062,0.31),bodyMat);
-      const barrelTip=new T.Mesh(new T.CylinderGeometry(0.014,0.014,0.03,10),darkMat);
+      const barrelTip=new T.Mesh(new T.CylinderGeometry(0.014,0.014,0.03,12),darkMat);
       barrelTip.rotation.x=Math.PI/2;barrelTip.position.set(0,0.01,-0.16);
       const rail=new T.Mesh(new T.BoxGeometry(0.032,0.012,0.24),darkMat);
       rail.position.set(0,0.035,-0.02);
       const grip=new T.Mesh(new T.BoxGeometry(0.042,0.13,0.06),darkMat);
       grip.position.set(0,-0.075,0.08);grip.rotation.x=-0.26;
       g.add(slide,barrelTip,rail,grip);
+      // Two-handed pistol Weaver/Isosceles grip like CS2
+      gunGrp.add(createArmWithGlove(true,new T.Vector3(0.25,-0.28,-0.34),new T.Vector3(0.42,-0.45,-0.10)));
+      gunGrp.add(createArmWithGlove(false,new T.Vector3(0.21,-0.29,-0.36),new T.Vector3(-0.18,-0.46,-0.12)));
     }else{
       const slide=new T.Mesh(new T.BoxGeometry(0.038,0.048,0.24),bodyMat);
       const frame=new T.Mesh(new T.BoxGeometry(0.036,0.022,0.23),darkMat);
@@ -1146,19 +1270,21 @@ function buildViewModel(){
       const grip=new T.Mesh(new T.BoxGeometry(0.035,0.115,0.052),darkMat);
       grip.position.set(0,-0.075,0.065);grip.rotation.x=-0.24;
       g.add(slide,frame,grip);
+      gunGrp.add(createArmWithGlove(true,new T.Vector3(0.25,-0.28,-0.34),new T.Vector3(0.42,-0.45,-0.10)));
+      gunGrp.add(createArmWithGlove(false,new T.Vector3(0.21,-0.29,-0.36),new T.Vector3(-0.18,-0.46,-0.12)));
     }
     g.position.set(0.26,-0.22,-0.42);
     gunGrp.add(g);
   }
 }
 
-// ===== CS:GO KNIFE INSPECT & DRAW ANIMATOR =====
-function triggerKnifeInspect(){
-  if(curSlot!==3)return;
-  inspectMax=1.8;
+// ===== CS2 UNIVERSAL INSPECT (F) & DRAW ANIMATOR =====
+function triggerInspect(){
+  if(reloading||scoped)return;
+  inspectMax=2.0;
   inspectAnim=inspectMax;
   lastFlipPhase=-1;
-  playSnd('knife_draw');
+  playSnd(curSlot===3?'knife_draw':'reload');
 }
 
 function updateViewModelAnim(dt){
@@ -1170,51 +1296,59 @@ function updateViewModelAnim(dt){
     if(curSlot===3&&knifeParts.pivot){
       if(knifeParts.type==='karambit')knifeParts.pivot.rotation.x=(1-t)*Math.PI*2;
       else if(knifeParts.type==='butterfly'){
-        const openAng=Math.sin((1-t)*Math.PI)*2.4;
+        const openAng=Math.sin((1-t)*Math.PI)*2.5;
         knifeParts.h1.rotation.z=openAng;knifeParts.h2.rotation.z=-openAng;
       }
     }
-  }else if(inspectAnim>0&&curSlot===3){
+  }else if(inspectAnim>0){
     inspectAnim=Math.max(0,inspectAnim-dt);
     const p=1-(inspectAnim/inspectMax);
-    const pv=knifeParts.pivot;
-    if(!pv)return;
 
-    if(knifeParts.type==='karambit'){
-      if(p<0.65){
-        const sp=p/0.65;
-        pv.rotation.x=sp*Math.PI*4;
-        pv.rotation.y=Math.sin(sp*Math.PI)*0.4;
-        const ph=Math.floor(sp*2);
+    if(curSlot===3&&knifeParts.pivot){
+      const pv=knifeParts.pivot;
+      if(knifeParts.type==='karambit'){
+        if(p<0.65){
+          const sp=p/0.65;
+          pv.rotation.x=sp*Math.PI*4;
+          pv.rotation.y=Math.sin(sp*Math.PI)*0.45;
+          const ph=Math.floor(sp*2);
+          if(ph!==lastFlipPhase){lastFlipPhase=ph;playSnd('knife_flip')}
+        }else{
+          const ip=(p-0.65)/0.35;
+          pv.rotation.x=0;
+          pv.rotation.y=Math.sin(ip*Math.PI)*0.9;
+          pv.rotation.z=Math.sin(ip*Math.PI)*-0.5;
+        }
+      }else if(knifeParts.type==='butterfly'){
+        const wave=Math.sin(p*Math.PI*3);
+        const fan=Math.abs(wave)*2.75;
+        knifeParts.h1.rotation.z=fan;
+        knifeParts.h2.rotation.z=-fan;
+        pv.rotation.z=Math.sin(p*Math.PI*2)*1.45;
+        pv.rotation.y=Math.sin(p*Math.PI)*0.7;
+        const ph=Math.floor(p*3);
         if(ph!==lastFlipPhase){lastFlipPhase=ph;playSnd('knife_flip')}
       }else{
-        const ip=(p-0.65)/0.35;
-        pv.rotation.x=0;
-        pv.rotation.y=Math.sin(ip*Math.PI)*0.85;
-        pv.rotation.z=Math.sin(ip*Math.PI)*-0.45;
+        if(p<0.5){
+          const tp=p/0.5;
+          pv.position.y=Math.sin(tp*Math.PI)*0.18;
+          pv.rotation.x=tp*Math.PI*2;
+          if(lastFlipPhase!==0){lastFlipPhase=0;playSnd('knife_flip')}
+        }else{
+          const ip=(p-0.5)/0.5;
+          pv.position.y=0;
+          pv.rotation.x=0;
+          pv.rotation.y=Math.sin(ip*Math.PI*2)*0.95;
+          pv.rotation.z=Math.sin(ip*Math.PI)*-0.4;
+        }
       }
-    }else if(knifeParts.type==='butterfly'){
-      const wave=Math.sin(p*Math.PI*3);
-      const fan=Math.abs(wave)*2.7;
-      knifeParts.h1.rotation.z=fan;
-      knifeParts.h2.rotation.z=-fan;
-      pv.rotation.z=Math.sin(p*Math.PI*2)*1.4;
-      pv.rotation.y=Math.sin(p*Math.PI)*0.65;
-      const ph=Math.floor(p*3);
-      if(ph!==lastFlipPhase){lastFlipPhase=ph;playSnd('knife_flip')}
     }else{
-      if(p<0.5){
-        const tp=p/0.5;
-        pv.position.y=Math.sin(tp*Math.PI)*0.16;
-        pv.rotation.x=tp*Math.PI*2;
-        if(lastFlipPhase!==0){lastFlipPhase=0;playSnd('knife_flip')}
-      }else{
-        const ip=(p-0.5)/0.5;
-        pv.position.y=0;
-        pv.rotation.x=0;
-        pv.rotation.y=Math.sin(ip*Math.PI*2)*0.9;
-        pv.rotation.z=Math.sin(ip*Math.PI)*-0.35;
-      }
+      // CS2 Gun Skin Inspect: tilts sideways & shows left/right side of 1024px skin
+      const curve=Math.sin(p*Math.PI);
+      gunGrp.rotation.y=curve*0.75;
+      gunGrp.rotation.z=curve*-0.45;
+      gunGrp.position.x=-curve*0.14;
+      gunGrp.position.y=curve*0.06;
     }
   }else if(swingAnim>0){
     swingAnim=Math.max(0,swingAnim-dt);
@@ -1222,6 +1356,7 @@ function updateViewModelAnim(dt){
     gunGrp.rotation.x=-Math.sin(swingAnim*20)*0.35;
   }else{
     gunGrp.rotation.set(0,0,0);
+    gunGrp.position.set(0,0,0);
     if(knifeParts.pivot){
       knifeParts.pivot.position.set(0,0,0);
       knifeParts.pivot.rotation.set(0,0,0);
@@ -1230,16 +1365,17 @@ function updateViewModelAnim(dt){
   }
 }
 
-// ===== FULL 3D MAP BUILDER (ELEVATED FLOORS, ROOFS & CHRISTMAS TREES) =====
+// ===== FULL 3D MAP BUILDER (ELEVATED FLOORS, ROOFS, PALMS & CHRISTMAS TREES) =====
 function loadMap(mapId){
   walls.forEach(w=>Sc.remove(w.mesh));walls=[];
   decos.forEach(d=>Sc.remove(d));decos=[];
   const mObj=MAPS.find(m=>m.id===mapId)||MAPS[0];
   sites=mObj.sites;
+  mapWaypoints=mObj.waypoints||[];
 
   const isWin=!!mObj.winter;
-  Sc.background=new T.Color(isWin?0x0b1c36:0x162238);
-  Sc.fog=new T.FogExp2(isWin?0x0b1c36:0x162238,0.0055);
+  Sc.background=new T.Color(isWin?0x0b1c36:0x1a2b48);
+  Sc.fog=new T.FogExp2(isWin?0x0b1c36:0x1a2b48,0.005);
   if(snowPts)snowPts.visible=isWin;
 
   const floorCol=isWin?0xeef6ff:(mapId==='awp_lego'?0x3b8c3b:0xc9b486);
@@ -1262,8 +1398,19 @@ function loadMap(mapId){
       ctx.fillStyle='#fff';ctx.font='bold 80px sans-serif';ctx.textAlign='center';ctx.fillText(lbl,64,92);
       const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}));
       sp.position.set(x,5.2,z);sp.scale.set(3.2,3.2,1);Sc.add(sp);decos.push(sp);
+    }else if(type==='palm'){
+      const pg=new T.Group();
+      const trunk=new T.Mesh(new T.CylinderGeometry(0.22,0.36,5.2,8),new T.MeshStandardMaterial({color:0x6e472b}));
+      trunk.position.y=2.6;pg.add(trunk);
+      const leafMat=new T.MeshStandardMaterial({color:0x2d7a32,roughness:0.7});
+      for(let l=0;l<6;l++){
+        const leaf=new T.Mesh(new T.BoxGeometry(0.5,0.1,2.4),leafMat);
+        leaf.position.set(Math.cos(l)*1.1,5.1,Math.sin(l)*1.1);
+        leaf.rotation.y=-l;leaf.rotation.z=0.35;
+        pg.add(leaf);
+      }
+      pg.position.set(x,0,z);Sc.add(pg);decos.push(pg);
     }else if(type==='tree'){
-      // Detailed Festive 3D Christmas Tree with glowing baubles & golden star
       const tg=new T.Group();
       const trunk=new T.Mesh(new T.CylinderGeometry(0.35,0.45,1.4,8),new T.MeshStandardMaterial({color:0x4a2e15}));
       trunk.position.y=0.7;tg.add(trunk);
@@ -1301,7 +1448,7 @@ function loadMap(mapId){
   });
 }
 
-// ===== CHARACTER MODELS (WITH DEAGLE IN HAND & CROUCH SUPPORT) =====
+// ===== CHARACTER MODELS (WITH GLOCK-18 IN HAND & CROUCH SUPPORT) =====
 function createPlayerMesh(team){
   const grp=new T.Group();
   const suitCol=team==='ct'?0x1e4d8c:0x9e5b28;
@@ -1317,11 +1464,12 @@ function createPlayerMesh(team){
   const head=new T.Mesh(new T.BoxGeometry(0.36,0.36,0.36),skinMat);
   head.position.y=1.7;head.userData.part='head';
 
-  const deagMesh=new T.Mesh(new T.BoxGeometry(0.08,0.12,0.36),new T.MeshStandardMaterial({color:0xcccccc,metalness:0.8,roughness:0.2}));
-  deagMesh.position.set(0.32,1.25,0.32);
+  // Bot Glock-18 model in hand
+  const glockMesh=new T.Mesh(new T.BoxGeometry(0.06,0.09,0.26),new T.MeshStandardMaterial({color:0x1b1d22,metalness:0.7,roughness:0.3}));
+  glockMesh.position.set(0.32,1.25,0.28);
 
-  grp.add(legs,torso,head,deagMesh);
-  grp.userData={legs,torso,head,deagMesh};
+  grp.add(legs,torso,head,glockMesh);
+  grp.userData={legs,torso,head,glockMesh};
   Sc.add(grp);
   return grp;
 }
@@ -1333,13 +1481,13 @@ function setModelCrouch(mesh,isCrouch){
     mesh.userData.legs.position.y=0.2;
     mesh.userData.torso.position.y=0.75;
     mesh.userData.head.position.y=1.28;
-    if(mesh.userData.deagMesh)mesh.userData.deagMesh.position.y=0.88;
+    if(mesh.userData.glockMesh)mesh.userData.glockMesh.position.y=0.88;
   }else{
     mesh.userData.legs.scale.y=1;
     mesh.userData.legs.position.y=0.375;
     mesh.userData.torso.position.y=1.12;
     mesh.userData.head.position.y=1.7;
-    if(mesh.userData.deagMesh)mesh.userData.deagMesh.position.y=1.25;
+    if(mesh.userData.glockMesh)mesh.userData.glockMesh.position.y=1.25;
   }
 }
 // ===== 3D FLOOR HEIGHT & MULTI-LEVEL COLLISION ENGINE =====
@@ -1347,7 +1495,6 @@ function getFloorHeight(x,z,feetY){
   let maxFloor=0;
   for(const w of walls){
     if(Math.abs(x-w.x)<w.w/2+0.35&&Math.abs(z-w.z)<w.d/2+0.35){
-      // Can step onto surfaces up to 0.85m above current feet (stairs/curbs) or stand on top when jumping/falling
       if(w.yMax<=feetY+0.88&&w.yMax>maxFloor){
         maxFloor=w.yMax;
       }
@@ -1361,7 +1508,6 @@ function checkWallCol3D(x,z,feetY,bodyH){
   if(Math.abs(x)>bound||Math.abs(z)>bound)return true;
   for(const w of walls){
     if(Math.abs(x-w.x)<w.w/2+0.42&&Math.abs(z-w.z)<w.d/2+0.42){
-      // Allow stepping up low stairs/ledges (<= 0.85m), block walls higher than step-up and below head
       if(w.yMax>feetY+0.88&&w.yMin<feetY+bodyH-0.15){
         return true;
       }
@@ -1501,6 +1647,11 @@ function startGame(m){
   if(!ISM)Rn.domElement.requestPointerLock?.();
 }
 
+function pickNextWaypoint(){
+  if(!mapWaypoints.length)return{x:0,z:0};
+  return mapWaypoints[Math.floor(Math.random()*mapWaypoints.length)];
+}
+
 function initMatchPlayers(){
   bots.forEach(b=>Sc.remove(b.mesh));bots=[];
   matchStats=[{name:cu.n,team:myTeam,k:0,d:0,isMe:true}];
@@ -1508,17 +1659,17 @@ function initMatchPlayers(){
   if(mode==='1v1'){
     const oppTeam=myTeam==='ct'?'t':'ct';
     const mesh=createPlayerMesh(oppTeam);
-    bots.push({name:'Соперник',team:oppTeam,hp:100,alive:true,x:0,y:0,z:-35,mesh,crouch:false,isRemote:conns.length>0});
+    bots.push({name:'Соперник',team:oppTeam,hp:100,alive:true,x:0,y:0,z:-35,mesh,crouch:false,isRemote:conns.length>0,wp:pickNextWaypoint(),stuckT:0});
     matchStats.push({name:'Соперник',team:oppTeam,k:0,d:0});
   }else{
     for(let i=1;i<=4;i++){
       const n='CT_Bot_'+i;
-      bots.push({name:n,team:'ct',hp:100,alive:true,x:-8+i*4,y:0,z:-54,mesh:createPlayerMesh('ct'),crouch:false});
+      bots.push({name:n,team:'ct',hp:100,alive:true,x:-8+i*4,y:0,z:-54,mesh:createPlayerMesh('ct'),crouch:false,wp:pickNextWaypoint(),stuckT:0});
       matchStats.push({name:n,team:'ct',k:0,d:0});
     }
     for(let i=1;i<=5;i++){
       const n='T_Bot_'+i;
-      bots.push({name:n,team:'t',hp:100,alive:true,x:-10+i*4,y:1.5,z:58,mesh:createPlayerMesh('t'),crouch:false});
+      bots.push({name:n,team:'t',hp:100,alive:true,x:-10+i*4,y:1.5,z:58,mesh:createPlayerMesh('t'),crouch:false,wp:pickNextWaypoint(),stuckT:0});
       matchStats.push({name:n,team:'t',k:0,d:0});
     }
   }
@@ -1575,6 +1726,8 @@ function startRound(resetGear){
     b.z=mode==='1v1'?(b.team==='ct'?35:-35):(b.team==='ct'?-56:58);
     b.y=getFloorHeight(b.x,b.z,4);
     b.mesh.position.set(b.x,b.y,b.z);
+    b.wp=pickNextWaypoint();
+    b.stuckT=0;
   });
 
   if((mode==='rank'||mode==='online')&&buyTime>0)openBuyMenu();
@@ -1695,6 +1848,7 @@ function damageBot(bot,dmg,wName,killerName,isPlayerKiller,isHead=false,isNoscop
           if(!checkWallCol3D(rx,rz,ry,1.8))break;
         }
         bot.x=rx;bot.z=rz;bot.y=ry;bot.mesh.position.set(bot.x,bot.y,bot.z);
+        bot.wp=pickNextWaypoint();
       },1500);
     }
   }
@@ -1789,7 +1943,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Digit2')switchSlot(2);
   if(e.code==='Digit3')switchSlot(3);
   if(e.code==='KeyR')triggerReload();
-  if(e.code==='KeyF'&&curSlot===3)triggerKnifeInspect();
+  if(e.code==='KeyF')triggerInspect();
   if(e.code==='KeyB'){$('bm').classList.contains('open')?$('bmC').click():openBuyMenu()}
   if(e.code==='Tab'){e.preventDefault();$('tabScore').textContent=`${ctScore} : ${tScore}`;renderScoreboard('tabBody');$('tabOverlay').classList.add('open')}
   if(e.code==='Escape')togglePause();
@@ -1854,7 +2008,7 @@ $('ub').ontouchend=()=>{keys.KeyE=false};
 $('scb').onclick=toggleScope;
 $('rb').onclick=triggerReload;
 $('bb').onclick=openBuyMenu;
-$('ib').onclick=triggerKnifeInspect;
+$('ib').onclick=triggerInspect;
 $('swb').onclick=()=>switchSlot(curSlot===1?2:curSlot===2?3:(inv[1]?1:2));
 $('jb').onclick=()=>{if(onGround&&hp>0){pVel.y=8.2;onGround=false}};
 $('cb').onclick=()=>{crouching=!crouching};
@@ -1912,10 +2066,9 @@ function loop(now){
   if(!act||!Rn)return;
 
   if(!paused){
-    // Animate 3D snowfall on Winter Mirage
     if(snowPts&&snowPts.visible){
       const arr=snowPts.geometry.attributes.position.array;
-      for(let i=0;i<1200;i++){
+      for(let i=0;i<1400;i++){
         arr[i*3+1]-=3.8*dt;
         arr[i*3]+=Math.sin(now*0.001+i)*0.4*dt;
         if(arr[i*3+1]<0)arr[i*3+1]=28;
@@ -2024,37 +2177,61 @@ function hasLineOfSight3D(x1,y1,z1,x2,y2,z2){
   return true;
 }
 
+// ===== ACTIVE BOT AI (WAYPOINT NAVIGATION + GLOCK-18 COMBAT) =====
 function updateBots(dt){
   bots.forEach(b=>{
     if(!b.alive||b.isRemote)return;
-    let target=null,minD=999;
+
+    // 1. Find nearest visible enemy or closest enemy
+    let enemy=null,enemyDist=999,visibleEnemy=null,visDist=999;
     if(b.team!==myTeam&&hp>0){
       const d=Math.hypot(pPos.x-b.x,pPos.z-b.z);
-      if(d<minD){minD=d;target={x:pPos.x,y:pPos.y-0.4,z:pPos.z,isPlayer:true}}
+      enemy={x:pPos.x,y:pPos.y-0.4,z:pPos.z,isPlayer:true};enemyDist=d;
+      if(hasLineOfSight3D(b.x,b.y+1.4,b.z,pPos.x,pPos.y-0.4,pPos.z)){
+        visibleEnemy=enemy;visDist=d;
+      }
     }
     bots.forEach(o=>{
       if(o.alive&&o.team!==b.team){
         const d=Math.hypot(o.x-b.x,o.z-b.z);
-        if(d<minD){minD=d;target={x:o.x,y:o.y+1.3,z:o.z,bot:o}}
+        if(d<enemyDist){enemyDist=d;enemy={x:o.x,y:o.y+1.3,z:o.z,bot:o}}
+        if(d<visDist&&hasLineOfSight3D(b.x,b.y+1.4,b.z,o.x,o.y+1.3,o.z)){
+          visDist=d;visibleEnemy={x:o.x,y:o.y+1.3,z:o.z,bot:o};
+        }
       }
     });
 
-    if(!target)return;
-    const dx=target.x-b.x,dz=target.z-b.z;
-    if(minD>7){
-      const nx=b.x+(dx/minD)*4.3*dt,nz=b.z+(dz/minD)*4.3*dt;
-      if(!checkWallCol3D(nx,b.z,b.y,1.8))b.x=nx;
-      if(!checkWallCol3D(b.x,nz,b.y,1.8))b.z=nz;
+    // 2. Choose movement destination: visible enemy OR map waypoint so bots rush across map!
+    if(!b.wp||Math.hypot(b.wp.x-b.x,b.wp.z-b.z)<3.5||b.stuckT>1.2){
+      b.wp=pickNextWaypoint();
+      b.stuckT=0;
     }
+
+    const moveDest=visibleEnemy||b.wp;
+    const dx=moveDest.x-b.x,dz=moveDest.z-b.z;
+    const dist=Math.hypot(dx,dz);
+
+    if(dist>(visibleEnemy?8:1.5)){
+      const spd=4.8*dt;
+      const vx=(dx/dist)*spd,vz=(dz/dist)*spd;
+      let moved=false;
+      if(!checkWallCol3D(b.x+vx,b.z,b.y,1.8)){b.x+=vx;moved=true}
+      if(!checkWallCol3D(b.x,b.z+vz,b.y,1.8)){b.z+=vz;moved=true}
+      if(!moved)b.stuckT+=dt;
+      else b.stuckT=Math.max(0,b.stuckT-dt*0.5);
+    }
+
     b.y=getFloorHeight(b.x,b.z,b.y);
     b.mesh.position.set(b.x,b.y,b.z);
-    b.mesh.rotation.y=Math.atan2(dx,dz);
+    const lookTarget=visibleEnemy||moveDest;
+    b.mesh.rotation.y=Math.atan2(lookTarget.x-b.x,lookTarget.z-b.z);
 
-    if(mode!=='aim'&&minD<42&&Math.random()<0.014&&hasLineOfSight3D(b.x,b.y+1.4,b.z,target.x,target.y,target.z)){
-      playSnd('deag');
-      const botHs=Math.random()<0.2;
-      if(target.isPlayer)takeDamage(botHs?56:28,b.name,'Deagle',botHs,false);
-      else if(target.bot)damageBot(target.bot,botHs?70:35,'Deagle',b.name,false,botHs,false);
+    // 3. Bots strictly shoot with Glock-18!
+    if(mode!=='aim'&&visibleEnemy&&visDist<45&&Math.random()<0.018){
+      playSnd('glock');
+      const botHs=Math.random()<0.18;
+      if(visibleEnemy.isPlayer)takeDamage(botHs?38:16,b.name,'Glock-18',botHs,false);
+      else if(visibleEnemy.bot)damageBot(visibleEnemy.bot,botHs?48:22,'Glock-18',b.name,false,botHs,false);
     }
   });
 }
