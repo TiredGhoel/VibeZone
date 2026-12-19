@@ -1584,7 +1584,7 @@ function takeDamage(dmg,attacker,wName,isHead=false,isNoscope=false){
 
 function addKillfeed(k,v,w,isHead=false,isNoscope=false){
   const el=document.createElement('div');
-  const hsTag=isHead?`<span class="tag">💀 HS</span>`:'';
+  const hsTag=isHead?`<span class="tag">💀</span>`:'';
   const nsTag=isNoscope?`<span class="tag ns">⚡ NOSCOPE</span>`:'';
   el.className='kf';
   el.innerHTML=`<b>${k}</b> <span class="w">[${w}]</span>${nsTag}${hsTag} <span class="v">${v}</span>`;
