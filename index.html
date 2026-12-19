@@ -409,15 +409,13 @@ $('escFs').onclick=toggleFullscreen;
 
 // ===== CLOUD & LOCAL ACCOUNT SYNC =====
 let users={};try{users=JSON.parse(LS.getItem('vzu')||'{}')}catch(e){}
-const CLOUD_URL='https://kvdb.io';
-async function syncCloudPull(){
-  try{
 async function syncCloudPull(){
   try{users=JSON.parse(LS.getItem('vzu')||'{}')}catch(e){}
 }
 async function syncCloudPush(){
   try{LS.setItem('vzu',JSON.stringify(users))}catch(e){}
 }
+
 let cu=null;
 let sens=parseFloat(LS.getItem('vz_sens')||'1');
 let fov=parseFloat(LS.getItem('vz_fov')||'80');
