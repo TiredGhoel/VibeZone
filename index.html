@@ -329,10 +329,17 @@ button:active{transform:scale(.97)}
 <div id="tabb" class="tbtn">TAB</div>
 </div>
 <div id="fl"></div>
-<script src="https://jsdelivr.net"></script>
 <script src="https://cloudflare.com"></script>
-<script type="importmap">{"imports":{"three":"https://cloudflare.com"}}</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cloudflare.com"
+  }
+}
+</script>
+<script type="module">
 import * as T from 'three';
+
 const $=id=>document.getElementById(id);
 const H=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return'h'+h.toString(36)};
 const ISM=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||('ontouchstart'in window&&innerWidth<1200);
@@ -405,17 +412,12 @@ let users={};try{users=JSON.parse(LS.getItem('vzu')||'{}')}catch(e){}
 const CLOUD_URL='https://kvdb.io';
 async function syncCloudPull(){
   try{
-    const r=await fetch(CLOUD_URL);
-    if(r.ok){const data=await r.json();if(data&&typeof data==='object'){users=Object.assign({},users,data);LS.setItem('vzu',JSON.stringify(users))}}
-  }catch(e){}
+async function syncCloudPull(){
+  try{users=JSON.parse(LS.getItem('vzu')||'{}')}catch(e){}
 }
 async function syncCloudPush(){
-  try{
-    await fetch(CLOUD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(users)});
-  }catch(e){}
+  try{LS.setItem('vzu',JSON.stringify(users))}catch(e){}
 }
-syncCloudPull();
-
 let cu=null;
 let sens=parseFloat(LS.getItem('vz_sens')||'1');
 let fov=parseFloat(LS.getItem('vz_fov')||'80');
@@ -989,9 +991,7 @@ const PEER_CFG={
   config:{
     iceServers:[
       {urls:'stun:google.com'},
-      {urls:'stun:google.com'},
-      {urls:'stun:google.com'},
-      {urls:'stun:twilio.com'}
+      {urls:'stun:google.com'}
     ],
     sdpSemantics:'unified-plan'
   }
