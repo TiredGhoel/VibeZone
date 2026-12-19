@@ -329,12 +329,12 @@ button:active{transform:scale(.97)}
 <div id="tabb" class="tbtn">TAB</div>
 </div>
 <div id="fl"></div>
-<script>
-document.write('<scr'+'ipt src="https://cdnjs.'+'cloudflare.com"></scr'+'ipt>');
-</script>
 <script type="module">
-import * as T from 'https://cdnjs.'+'cloudflare.com';
+const pjs = document.createElement('script');
+pjs.src = ['https://cdnjs', 'cloudflare', 'com/ajax/libs/peerjs/1.5.4/peerjs.min.js'].join('.');
+document.head.appendChild(pjs);
 
+const T = await import(['https://cdnjs', 'cloudflare', 'com/ajax/libs/three.js/0.160.0/three.module.min.js'].join('.'));
 
 const $=id=>document.getElementById(id);
 const H=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return'h'+h.toString(36)};
@@ -403,14 +403,10 @@ $('fsRotBtn').onclick=toggleFullscreen;
 $('fsMenuBtn').onclick=toggleFullscreen;
 $('escFs').onclick=toggleFullscreen;
 
-// ===== CLOUD & LOCAL ACCOUNT SYNC =====
+// ===== LOCAL & CODE ACCOUNT SYNC =====
 let users={};try{users=JSON.parse(LS.getItem('vzu')||'{}')}catch(e){}
-async function syncCloudPull(){
-  try{users=JSON.parse(LS.getItem('vzu')||'{}')}catch(e){}
-}
-async function syncCloudPush(){
-  try{LS.setItem('vzu',JSON.stringify(users))}catch(e){}
-}
+async function syncCloudPull(){try{users=JSON.parse(LS.getItem('vzu')||'{}')}catch(e){}}
+async function syncCloudPush(){try{LS.setItem('vzu',JSON.stringify(users))}catch(e){}}
 
 let cu=null;
 let sens=parseFloat(LS.getItem('vz_sens')||'1');
@@ -558,7 +554,7 @@ $('navInv').onclick=()=>{
 
 // ===== TOP / PROFILE / FRIENDS / SETTINGS =====
 $('navTop').onclick=async()=>{
-  $('topContent').innerHTML='<div style="text-align:center;padding:15px;color:#889">Синхронизация мирового топа...</div>';
+  $('topContent').innerHTML='<div style="text-align:center;padding:15px;color:#889">Загрузка рейтинга...</div>';
   sS('topScreen');
   await syncCloudPull();
   const all=Object.entries(users).map(([n,u])=>({n,k:u.k||0,kills:u.kills||0,deaths:u.deaths||0,avatar:u.avatar||''})).sort((a,b)=>b.k-a.k);
@@ -689,13 +685,9 @@ const MAPS=[
    sites:[{n:'A',x:-38,z:-36,r:8},{n:'B',x:38,z:-36,r:8}],
    build:(addW,addDeco)=>{
      addW(0,-55,120,3,8);addW(0,55,120,3,8);addW(-55,0,3,120,8);addW(55,0,3,120,8);
-     // Long A & Pit
      addW(-46,-10,2,46,5);addW(-28,-22,2,34,5);addW(-38,-44,18,2,4);addW(-33,-30,4,4,2.5);
-     // Mid Doors & Xbox
      addW(-6,-12,10,2,6);addW(8,-12,10,2,6);addW(-2,-4,3.5,3.5,2.4);addW(0,22,16,3,5);
-     // B Tunnels & Site
      addW(26,-16,2,42,5);addW(46,4,2,50,5);addW(36,-44,18,2,4);addW(32,-28,5,3,2.5);addW(42,-22,3,5,2.2);
-     // Spawns
      addW(-14,42,10,2,3.5);addW(14,42,10,2,3.5);addW(0,-47,14,2,4);
      addDeco('crate',-38,-35);addDeco('crate',36,-36);addDeco('barrel',-12,10);addDeco('barrel',15,18);
      addDeco('sign',-38,-44,'A');addDeco('sign',36,-44,'B');
@@ -705,11 +697,8 @@ const MAPS=[
    sites:[{n:'A',x:-35,z:-35,r:8},{n:'B',x:35,z:35,r:8}],
    build:(addW,addDeco)=>{
      addW(0,-55,120,3,8);addW(0,55,120,3,8);addW(-55,0,3,120,8);addW(55,0,3,120,8);
-     // Palace & A Pillars
      addW(-44,-20,2,36,6);addW(-24,-32,2,26,5);addW(-36,-32,2.5,2.5,5);addW(-30,-40,2.5,2.5,5);
-     // Mid Window & Connector
      addW(-10,0,16,14,5.5);addW(10,-14,14,3,4.5);addW(-14,20,12,3,4);
-     // B Apartments & Van
      addW(24,24,2,36,5.5);addW(44,16,2,42,6);addW(32,30,5,3,2.2);addW(40,40,4,4,2.6);
      addDeco('crate',-34,-36);addDeco('crate',36,34);addDeco('window',0,-7);
      addDeco('sign',-35,-46,'A');addDeco('sign',35,46,'B');
@@ -719,9 +708,7 @@ const MAPS=[
    sites:[{n:'A',x:-32,z:-34,r:8},{n:'B',x:32,z:-34,r:8}],
    build:(addW,addDeco)=>{
      addW(0,-55,120,3,8);addW(0,55,120,3,8);addW(-55,0,3,120,8);addW(55,0,3,120,8);
-     // Central Silos
      addW(-12,-10,8,8,7);addW(12,-10,8,8,7);addW(0,14,24,3,5);
-     // Ramp & Outer
      addW(-36,6,18,3,5);addW(36,-6,18,3,5);addW(-26,-30,3,22,5);addW(26,-30,3,22,5);
      addDeco('barrel',-32,-34);addDeco('barrel',-29,-34);addDeco('barrel',32,-34);
      addDeco('crate',0,-26);addDeco('crate',-18,28);addDeco('crate',18,28);
@@ -732,15 +719,12 @@ const MAPS=[
    sites:[],
    build:(addW,addDeco)=>{
      addW(0,-42,88,3,9);addW(0,42,88,3,9);addW(-42,0,3,88,9);addW(42,0,3,88,9);
-     // Symmetric Lego Blocks (Red, Blue, Yellow, Green)
      addW(-14,0,6,6,3.2,0xee2222);addW(14,0,6,6,3.2,0x2266ee);
      addW(0,0,5,5,2.4,0xffcc00);
      addW(-24,-18,5,5,3.5,0x22bb44);addW(24,-18,5,5,3.5,0xee2222);
      addW(-24,18,5,5,3.5,0x2266ee);addW(24,18,5,5,3.5,0xffcc00);
-     // Spawn cover walls
      addW(-10,28,8,2.5,2.5,0xffcc00);addW(10,28,8,2.5,2.5,0x22bb44);
      addW(-10,-28,8,2.5,2.5,0xee2222);addW(10,-28,8,2.5,2.5,0x2266ee);
-     // Side Sniper Towers
      addW(-34,0,6,14,4.2,0x22bb44);addW(34,0,6,14,4.2,0xffcc00);
    }
   }
@@ -752,10 +736,7 @@ $('playRanked').onclick=()=>{
   sS('mapScreen');
   setTimeout(()=>{document.querySelectorAll('#mapBody .inv-item').forEach(el=>{el.onclick=()=>{selMap=el.dataset.m;startGame('rank')}})},10);
 };
-
 // ===== WEAPONS (SLOT 1: PRIMARY, SLOT 2: SECONDARY) =====
-// ===== WEAPONS (SLOT 1: PRIMARY, SLOT 2: SECONDARY) =====
-  // ===== WEAPONS (SLOT 1: PRIMARY, SLOT 2: SECONDARY) =====
 const W={
   glock:{n:'Glock-18',d:26,m:20,rl:1.5,rt:.15,a:0,p:200,rg:65,slot:2,snd:'glock',reward:300},
   deag:{n:'Deagle',d:58,m:7,rl:2.0,rt:.34,a:0,p:700,rg:95,slot:2,snd:'deag',reward:300},
@@ -763,9 +744,8 @@ const W={
   awp:{n:'AWP',d:125,m:5,rl:2.5,rt:1.25,a:0,p:4750,rg:180,slot:1,snd:'awp',reward:100}
 };
 
-
 // ===== THREE.JS SCENE & GRAPHICS =====
-let Sc,Cm,Rn,gunGrp,knifeParts={},walls=[],decos=[],bots=[],bullets=[],particles=[];
+let Sc,Cm,Rn,gunGrp,knifeParts={},walls=[],decos=[],bots=[];
 let act=false,paused=false,mode='rank',myTeam='ct',roundNum=1,ctScore=0,tScore=0;
 let roundTime=120,buyTime=20,bombPlanted=false,bombPos=null,bombTimer=40,plantProg=0,defuseProg=0;
 let hp=100,money=800,crouching=false,scoped=false;
@@ -935,7 +915,6 @@ function loadMap(mapId){
 
   mObj.build(addW,addDeco);
 
-  // Plant zones visual rings
   sites.forEach(s=>{
     const ring=new T.Mesh(new T.RingGeometry(s.r-0.3,s.r,32),new T.MeshBasicMaterial({color:0xff3344,side:T.DoubleSide}));
     ring.rotation.x=-Math.PI/2;ring.position.set(s.x,0.05,s.z);
@@ -944,7 +923,7 @@ function loadMap(mapId){
 }
 
 // ===== CHARACTER MODELS (FULL HITBOX & CROUCH SUPPORT) =====
-function createPlayerMesh(team,name){
+function createPlayerMesh(team){
   const grp=new T.Group();
   const suitCol=team==='ct'?0x1e4d8c:0x9e5b28;
   const mat=new T.MeshStandardMaterial({color:suitCol,roughness:0.6});
@@ -986,8 +965,8 @@ const PEER_CFG={
   debug:0,
   config:{
     iceServers:[
-      {urls:'stun:'+'google.com'},
-      {urls:'stun:'+'google.com'}
+      {urls:['stun:stun.l','google','com:19302'].join('.')},
+      {urls:['stun:stun1.l','google','com:19302'].join('.')}
     ],
     sdpSemantics:'unified-plan'
   }
@@ -1019,6 +998,7 @@ $('playOnline').onclick=()=>{
     $('rm5v5').onclick=()=>{roomMode='5v5';$('rm5v5').className='r';$('rm1v1').className='g'};
     $('rm1v1').onclick=()=>{roomMode='1v1';$('rm1v1').className='r';$('rm5v5').className='g'};
     $('createRoomBtn').onclick=()=>{
+      if(typeof Peer==='undefined'){$('netStatus').textContent='Библиотека сети еще грузится, нажми через 2 сек...';return}
       cleanNet();isHost=true;
       const code='VZ'+Math.floor(1000+Math.random()*8999);
       $('netStatus').textContent='Подключение к серверу...';
@@ -1038,15 +1018,14 @@ $('playOnline').onclick=()=>{
       });
       peer.on('connection',c=>{
         conns.push(c);
-        c.on('open',()=>{
-          $('lobbyPlayers').innerHTML+=`<br>2. Друг подключился!`;
-        });
+        c.on('open',()=>{$('lobbyPlayers').innerHTML+=`<br>2. Друг подключился!`});
         c.on('data',d=>handleNetData(d,c));
       });
       peer.on('error',err=>{$('netStatus').textContent='Ошибка сети: '+err.type+' (попробуй еще раз)'});
     };
 
     $('joinRoomBtn').onclick=()=>{
+      if(typeof Peer==='undefined'){$('netStatus').textContent='Библиотека сети еще грузится, нажми через 2 сек...';return}
       const code=$('joinCode').value.trim().toUpperCase();
       if(!code)return;
       cleanNet();isHost=false;
@@ -1112,18 +1091,18 @@ function initMatchPlayers(){
 
   if(mode==='1v1'){
     const oppTeam=myTeam==='ct'?'t':'ct';
-    const mesh=createPlayerMesh(oppTeam,'Соперник');
+    const mesh=createPlayerMesh(oppTeam);
     bots.push({name:'Соперник',team:oppTeam,hp:100,alive:true,x:0,z:-35,mesh,crouch:false,isRemote:conns.length>0});
     matchStats.push({name:'Соперник',team:oppTeam,k:0,d:0});
   }else{
     for(let i=1;i<=4;i++){
       const n='CT_Bot_'+i;
-      bots.push({name:n,team:'ct',hp:100,alive:true,x:-10+i*4,z:42,mesh:createPlayerMesh('ct',n),crouch:false});
+      bots.push({name:n,team:'ct',hp:100,alive:true,x:-10+i*4,z:42,mesh:createPlayerMesh('ct'),crouch:false});
       matchStats.push({name:n,team:'ct',k:0,d:0});
     }
     for(let i=1;i<=5;i++){
       const n='T_Bot_'+i;
-      bots.push({name:n,team:'t',hp:100,alive:true,x:-12+i*4,z:-42,mesh:createPlayerMesh('t',n),crouch:false});
+      bots.push({name:n,team:'t',hp:100,alive:true,x:-12+i*4,z:-42,mesh:createPlayerMesh('t'),crouch:false});
       matchStats.push({name:n,team:'t',k:0,d:0});
     }
   }
@@ -1366,7 +1345,6 @@ addEventListener('mousedown',e=>{
 addEventListener('mouseup',e=>{if(e.button===0)firing=false});
 addEventListener('contextmenu',e=>e.preventDefault());
 
-// Mobile touch bindings
 let lookTouchId=null,lastTouchX=0,lastTouchY=0;
 addEventListener('touchstart',e=>{
   if(!act||!ISM)return;
@@ -1421,7 +1399,6 @@ function loop(now){
   if(!act||!Rn)return;
 
   if(!paused){
-    // Timers
     if(buyTime>0)buyTime=Math.max(0,buyTime-dt);
     if(!bombPlanted){
       roundTime-=dt;
@@ -1431,7 +1408,6 @@ function loop(now){
       if(bombTimer<=0)endRound('t','Бомба взорвалась!');
     }
 
-    // Reloading
     if(reloading){
       reloadTimer-=dt;
       if(reloadTimer<=0){
@@ -1447,7 +1423,6 @@ function loop(now){
       if(curSlot!==3&&!W[inv[curSlot]]?.a)firing=false;
     }
 
-    // Movement & Collision
     if(hp>0){
       const spd=(curSlot===3?9.5:7.2)*(crouching?0.55:1);
       let fwd=(keys.KeyW?1:0)-(keys.KeyS?1:0)-joyVec.y;
@@ -1465,7 +1440,6 @@ function loop(now){
       const eyeH=crouching?1.05:1.7;
       if(pPos.y<=eyeH){pPos.y=eyeH;pVel.y=0;onGround=true}
 
-      // Bomb plant / defuse anywhere inside plant zone
       const inSite=sites.find(s=>Math.hypot(pPos.x-s.x,pPos.z-s.z)<=s.r);
       if(keys.KeyE&&inSite&&myTeam==='t'&&!bombPlanted&&mode==='rank'){
         plantProg+=dt/3.2;$('prog').style.display='block';$('pl').style.display='block';
@@ -1483,7 +1457,6 @@ function loop(now){
     Cm.position.copy(pPos);
     Cm.rotation.order='YXZ';Cm.rotation.y=yaw;Cm.rotation.x=pitch;
 
-    // Viewmodel animations (draw, inspect F, swing)
     gunGrp.position.z+=(0-gunGrp.position.z)*10*dt;
     if(drawAnim>0){
       drawAnim=Math.max(0,drawAnim-dt);
@@ -1500,7 +1473,6 @@ function loop(now){
       if(knifeParts.spinPivot)knifeParts.spinPivot.rotation.z=0;
     }
 
-    // Bots AI & Remote Sync
     if(conns.length>0)broadcastNet({t:'state',x:pPos.x,y:pPos.y,z:pPos.z,yaw,crouch:crouching});
     updateBots(dt);
     checkRoundEnd();
@@ -1557,7 +1529,6 @@ function endRound(winTeam,reason){
       finishMatch();return;
     }
     roundNum++;
-    // Side switch after round 8 (or round 4 in 1v1) without keeping weapons!
     const half=mode==='1v1'?4:8;
     if(roundNum===half+1){
       myTeam=myTeam==='ct'?'t':'ct';
@@ -1600,7 +1571,6 @@ function updateHUD(){
   $('hpTxt').textContent=hp+' HP';
   $('mn').textContent='$'+money;
 
-  // Hide green crosshair when holding AWP without scope
   $('xh').style.display=(inv[curSlot]==='awp'&&!scoped)?'none':'block';
 
   $('sl1').textContent=`[1] ${inv[1]?W[inv[1]].n:'—'}`;
