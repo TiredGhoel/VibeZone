@@ -535,7 +535,7 @@ const SKINS={
 };
 function makePixelSkinTex(skinKey){
   const sk=SKINS[skinKey]||SKINS.default;
-  const size=128,pxSize=4; // 32x32 fine pixel grid rendered at 128x128
+  const size=128,pxSize=4;
   const c=document.createElement('canvas');c.width=c.height=size;
   const x=c.getContext('2d');
 
@@ -543,7 +543,6 @@ function makePixelSkinTex(skinKey){
     for(let gx=0;gx<size/pxSize;gx++){
       let col=sk.cols[0];
       if(skinKey==='asiimov'){
-        // Iconic diagonal orange/black/white sci-fi pixel stripes
         const diag=gx+gy;
         if(diag%16<6)col=sk.cols[0];
         else if(diag%16<11)col=sk.cols[1];
@@ -551,23 +550,19 @@ function makePixelSkinTex(skinKey){
         else col=sk.cols[3];
         if((gx===10||gy===20)&&diag%4===0)col=sk.cols[2];
       }else if(skinKey==='fade'||skinKey==='emerald'){
-        // Smooth stepped pixel gradient
         const t=(gx*0.6+gy*0.4)/(size/pxSize);
         const idx=Math.min(sk.cols.length-1,Math.floor(t*sk.cols.length));
         col=sk.cols[idx];
         if((gx+gy)%5===0&&idx>0)col=sk.cols[idx-1];
       }else if(skinKey==='crimson'){
-        // Pixel spiderweb lines on crimson base
         col=sk.cols[0];
         if((gx*3+gy*2)%11===0||(gx*2-gy*3+64)%13===0)col=sk.cols[1];
         else if((gx+gy)%7===0)col=sk.cols[2];
       }else if(skinKey==='hyper'||skinKey==='doppler'){
-        // Wave pixel swirls
         const wave=Math.sin(gx*0.35)*3+Math.cos(gy*0.35)*3+gx*0.25;
         const idx=Math.abs(Math.floor(wave))%sk.cols.length;
         col=sk.cols[idx];
       }else{
-        // Brushed steel pixel grain
         const idx=(gx*7+gy*3)%sk.cols.length;
         col=sk.cols[idx];
       }
@@ -773,88 +768,86 @@ $('mapBack').onclick=()=>enterMenu();
 $('logoutBtn').onclick=()=>{cu=null;$('menuScreen').style.backgroundImage='linear-gradient(135deg,#0a0a1a,#1a1a2e,#0a0a1a)';sS('loginScreen')};
 
 // ===== CS:GO AUTHENTIC MAPS (DUST 2 & MIRAGE + AWP LEGO) =====
-let sites=[{n:'A',x:-38,z:-36,r:8},{n:'B',x:38,z:-36,r:8}];
+let sites=[{n:'A',x:38,z:-38,r:8.5},{n:'B',x:-38,z:-38,r:8.5}];
 const MAPS=[
   {id:'dust2',name:'DUST 2 (CS:GO)',desc:'Длинная А и Яма · Шорт · Двери Мида и Xbox · Тёмка Б · Плент А/Б',
    sites:[{n:'A',x:38,z:-38,r:8.5},{n:'B',x:-38,z:-38,r:8.5}],
    build:(addW,addDeco)=>{
-     // Outer Perimeter
      addW(0,-55,114,3,9,0xd4b483);addW(0,55,114,3,9,0xd4b483);
      addW(-55,0,3,114,9,0xd4b483);addW(55,0,3,114,9,0xd4b483);
 
-     // --- T SPAWN & SUICIDE ---
+     // T Spawn & Suicide
      addW(-18,44,24,3,5);addW(18,44,24,3,5);
-     addW(-6,35,3,12,4);addW(6,35,3,12,4); // Suicide corridor
+     addW(-6,35,3,12,4);addW(6,35,3,12,4);
 
-     // --- LONG A, DOUBLE DOORS & PIT ---
-     addW(24,20,3,26,6); // Bedroom / Long house left wall
-     addW(46,16,3,38,6); // Long right wall
-     addW(30,32,8,2.5,5.5,0x6e472b);addW(42,32,6,2.5,5.5,0x6e472b); // Long Double Doors
-     addW(48,-6,12,3,2.2); // Pit cover wall
-     addW(26,-16,3,28,6); // A Car / Long corner wall
-     addDeco('crate',44,-14); // Blue dumpster / A car cover
+     // Long A, Double Doors & Pit
+     addW(24,20,3,26,6);
+     addW(46,16,3,38,6);
+     addW(30,32,8,2.5,5.5,0x6e472b);addW(42,32,6,2.5,5.5,0x6e472b);
+     addW(48,-6,12,3,2.2);
+     addW(26,-16,3,28,6);
+     addDeco('crate',44,-14);
 
-     // --- A SITE, SHORT (CATWALK) & GOOSE ---
-     addW(14,-14,3,24,5); // Short / Catwalk left wall
-     addW(20,-24,14,3,4.5); // A Short stairs wall
-     addW(48,-46,12,3,6); // Goose corner
-     addDeco('crate',36,-36);addDeco('crate',39,-36); // A Site default boxes
-     addDeco('crate',28,-42); // A Ramp cover
+     // A Site, Short (Catwalk) & Goose
+     addW(14,-14,3,24,5);
+     addW(20,-24,14,3,4.5);
+     addW(48,-46,12,3,6);
+     addDeco('crate',36,-36);addDeco('crate',39,-36);
+     addDeco('crate',28,-42);
      addDeco('sign',44,-46,'A');
 
-     // --- MID, XBOX, MID DOORS & CT SPAWN ---
-     addW(-12,6,3,34,6); // Top Mid left wall
-     addW(12,8,3,30,6); // Top Mid right wall
-     addW(-3,-8,3.2,3.2,2.4); // XBOX!
-     addW(-8,-16,8,2.5,6.5,0x5a3a22);addW(7,-16,8,2.5,6.5,0x5a3a22); // Mid Double Doors
-     addW(12,-38,24,3,5.5); // CT Spawn arch wall
+     // Mid, Xbox, Mid Doors & CT Spawn
+     addW(-12,6,3,34,6);
+     addW(12,8,3,30,6);
+     addW(-3,-8,3.2,3.2,2.4);
+     addW(-8,-16,8,2.5,6.5,0x5a3a22);addW(7,-16,8,2.5,6.5,0x5a3a22);
+     addW(12,-38,24,3,5.5);
 
-     // --- B TUNNELS (UPPER/LOWER) & B SITE ---
-     addW(-26,18,3,32,6); // Outside Tunnels wall
-     addW(-46,12,3,44,6); // Upper B Tunnels outer wall
-     addW(-34,4,14,3,5.5); // Upper B tunnel choke
-     addW(-20,-8,14,3,5.5); // Lower B tunnel to Mid
-     addW(-26,-28,3,22,6); // B Window / B Doors wall
-     addDeco('crate',-38,-35);addDeco('crate',-41,-38); // B Site boxes
-     addDeco('barrel',-30,-42); // B Car / Back plat
+     // B Tunnels & B Site
+     addW(-26,18,3,32,6);
+     addW(-46,12,3,44,6);
+     addW(-34,4,14,3,5.5);
+     addW(-20,-8,14,3,5.5);
+     addW(-26,-28,3,22,6);
+     addDeco('crate',-38,-35);addDeco('crate',-41,-38);
+     addDeco('barrel',-30,-42);
      addDeco('sign',-44,-46,'B');
    }
   },
   {id:'mirage',name:'MIRAGE (CS:GO)',desc:'Ковры А · Яма и Тетрис · Джангл и Коннектор · Окно Мида · Апартаменты Б',
    sites:[{n:'A',x:36,z:-36,r:8.5},{n:'B',x:-38,z:-36,r:8.5}],
    build:(addW,addDeco)=>{
-     // Outer Perimeter
      addW(0,-55,114,3,9,0xe0c8a0);addW(0,55,114,3,9,0xe0c8a0);
      addW(-55,0,3,114,9,0xe0c8a0);addW(55,0,3,114,9,0xe0c8a0);
 
-     // --- T SPAWN ---
+     // T Spawn
      addW(-16,45,22,3,5);addW(16,45,22,3,5);
 
-     // --- A SITE: PALACE, RAMP, TETRIS, FIREBOX, JUNGLE ---
-     addW(46,8,3,48,6.5); // Palace outer wall
-     addW(32,12,3,36,6); // Palace inner / A Ramp wall
-     addW(22,22,14,3,5); // T Ramp entrance
-     addDeco('crate',30,-18);addDeco('crate',32,-16); // Tetris!
-     addDeco('crate',37,-35);addDeco('crate',40,-35); // Triple & Firebox
-     addW(24,-34,2.6,2.6,5.5);addW(30,-44,2.6,2.6,5.5); // A Site Pillars
-     addW(18,-28,3,18,5.5); // Jungle / Stairs wall
+     // A Site: Palace, Ramp, Tetris, Firebox, Jungle
+     addW(46,8,3,48,6.5);
+     addW(32,12,3,36,6);
+     addW(22,22,14,3,5);
+     addDeco('crate',30,-18);addDeco('crate',32,-16);
+     addDeco('crate',37,-35);addDeco('crate',40,-35);
+     addW(24,-34,2.6,2.6,5.5);addW(30,-44,2.6,2.6,5.5);
+     addW(18,-28,3,18,5.5);
      addDeco('sign',44,-46,'A');
 
-     // --- MID: TOP MID BOXES, CONNECTOR, SNIPERS NEST (WINDOW), SHORT ---
-     addW(10,16,3,24,6); // Top Mid right wall
-     addW(-10,14,3,26,6); // Underpass / Mid left wall
-     addDeco('crate',2,18); // Top Mid boxes
-     addW(12,-10,3,18,5.5); // Connector wall
-     addW(-2,-24,14,3,4.2); // Snipers Nest (Mid Window lower wall)
-     addW(-14,-16,3,20,5.5); // Catwalk / Short wall
+     // Mid: Top Mid Boxes, Connector, Snipers Nest, Short
+     addW(10,16,3,24,6);
+     addW(-10,14,3,26,6);
+     addDeco('crate',2,18);
+     addW(12,-10,3,18,5.5);
+     addW(-2,-24,14,3,4.2);
+     addW(-14,-16,3,20,5.5);
 
-     // --- B SITE: B APARTMENTS, VAN, BENCH, MARKET ---
-     addW(-46,6,3,52,6.5); // B Apps outer wall
-     addW(-30,8,3,42,6); // B Apps inner wall
-     addW(-24,-22,3,24,6); // Short to B / Arches wall
-     addDeco('crate',-42,-22); // B Van!
-     addDeco('crate',-37,-36);addDeco('crate',-34,-39); // B Site default boxes
-     addW(-22,-42,14,3,5.5); // Market / Kitchen wall
+     // B Site: B Apartments, Van, Bench, Market
+     addW(-46,6,3,52,6.5);
+     addW(-30,8,3,42,6);
+     addW(-24,-22,3,24,6);
+     addDeco('crate',-42,-22);
+     addDeco('crate',-37,-36);addDeco('crate',-34,-39);
+     addW(-22,-42,14,3,5.5);
      addDeco('sign',-44,-46,'B');
    }
   },
@@ -960,7 +953,6 @@ function buildViewModel(){
     root.add(pivot);
 
     if(kType==='karambit'){
-      // Pivot centered around the finger ring for authentic CS:GO finger-spin!
       const ring=new T.Mesh(new T.TorusGeometry(0.034,0.0085,12,24),bolsterMat);
       ring.position.set(0,0,0);
       const grip1=new T.Mesh(new T.BoxGeometry(0.024,0.075,0.032),gripMat);
@@ -1113,12 +1105,11 @@ function updateViewModelAnim(dt){
     }
   }else if(inspectAnim>0&&curSlot===3){
     inspectAnim=Math.max(0,inspectAnim-dt);
-    const p=1-(inspectAnim/inspectMax); // 0 -> 1 progress
+    const p=1-(inspectAnim/inspectMax);
     const pv=knifeParts.pivot;
     if(!pv)return;
 
     if(knifeParts.type==='karambit'){
-      // Phase 1: Spin around finger ring (2 full loops), Phase 2: Tilt blade for inspection
       if(p<0.65){
         const sp=p/0.65;
         pv.rotation.x=sp*Math.PI*4;
@@ -1132,7 +1123,6 @@ function updateViewModelAnim(dt){
         pv.rotation.z=Math.sin(ip*Math.PI)*-0.45;
       }
     }else if(knifeParts.type==='butterfly'){
-      // CS:GO Y2K / Zen Rollover trick: handles fan open 180 deg, blade flips, handles snap shut
       const wave=Math.sin(p*Math.PI*3);
       const fan=Math.abs(wave)*2.7;
       knifeParts.h1.rotation.z=fan;
@@ -1142,7 +1132,6 @@ function updateViewModelAnim(dt){
       const ph=Math.floor(p*3);
       if(ph!==lastFlipPhase){lastFlipPhase=ph;playSnd('knife_flip')}
     }else{
-      // M9 / Flip / Falchion: Toss up in the air, 360 flip, catch & side-to-side blade inspect
       if(p<0.5){
         const tp=p/0.5;
         pv.position.y=Math.sin(tp*Math.PI)*0.16;
@@ -1429,6 +1418,7 @@ function startRound(resetGear){
   if(bombMesh)bombMesh.visible=false;
   $('bh').style.display='none';
   reloading=false;
+  if(gunGrp)gunGrp.rotation.x=0;
   exitScopeSafe();
   $('deadMsg').style.display='none';
 
@@ -1445,7 +1435,6 @@ function startRound(resetGear){
     refillSavedAmmo();
   }
 
-  // CT spawns at North (-46), T spawns at South (+49) matching Dust 2 & Mirage layout
   const spawnZ=mode==='1v1'?(myTeam==='ct'?35:-35):(myTeam==='ct'?-46:49);
   pPos.set(0,1.7,spawnZ);
   yaw=myTeam==='ct'?Math.PI:0;pitch=0;
@@ -1459,7 +1448,7 @@ function startRound(resetGear){
     b.mesh.position.set(b.x,0,b.z);
   });
 
-  if(mode==='rank'&&buyTime>0)openBuyMenu();
+  if((mode==='rank'||mode==='online')&&buyTime>0)openBuyMenu();
   updateHUD();
 }
 
@@ -1468,6 +1457,7 @@ function switchSlot(s){
   if(s===1&&!inv[1])return;
   if(s===2&&!inv[2])return;
   curSlot=s;reloading=false;
+  if(gunGrp)gunGrp.rotation.x=0;
   exitScopeSafe();
   drawAnim=0.45;inspectAnim=0;
   if(s===3)playSnd('knife_draw');
@@ -1480,7 +1470,6 @@ function triggerReload(){
   const maxM=W[wKey].m;
   if(ammo[wKey].c>=maxM||ammo[wKey].r<=0)return;
   reloading=true;reloadTimer=W[wKey].rl;
-  // Cleanly close AWP scope and restore 3D gun viewmodel so weapon never disappears!
   exitScopeSafe();
   playSnd('reload');updateHUD();
 }
@@ -1515,7 +1504,6 @@ function shoot(){
   gunGrp.position.z=0.08;
 
   const ray=new T.Raycaster();
-  // Slight hip-fire spread when firing AWP without scope
   const spreadX=wasNoscope?(Math.random()-0.5)*0.045:0;
   const spreadY=wasNoscope?(Math.random()-0.5)*0.045:0;
   ray.setFromCamera(new T.Vector2(spreadX,spreadY),Cm);
@@ -1568,7 +1556,14 @@ function damageBot(bot,dmg,wName,killerName,isPlayerKiller,isHead=false,isNoscop
       if(cu){cu.kills=(cu.kills||0)+1;saveCu()}
       money=Math.min(16000,money+300);
     }
-    if(mode==='aim'){setTimeout(()=>{bot.hp=100;bot.alive=true;bot.mesh.visible=true;bot.x=(Math.random()-0.5)*50;bot.z=(Math.random()-0.5)*50;bot.mesh.position.set(bot.x,0,bot.z)},1500)}
+    if(mode==='aim'){
+      setTimeout(()=>{
+        bot.hp=100;bot.alive=true;bot.mesh.visible=true;
+        let rx=0,rz=0;
+        for(let t=0;t<25;t++){rx=(Math.random()-0.5)*70;rz=(Math.random()-0.5)*70;if(!checkWallCol(rx,rz))break}
+        bot.x=rx;bot.z=rz;bot.mesh.position.set(bot.x,0,bot.z);
+      },1500);
+    }
   }
 }
 
@@ -1599,7 +1594,7 @@ function addKillfeed(k,v,w,isHead=false,isNoscope=false){
 
 // ===== BUY MENU =====
 function openBuyMenu(){
-  if(mode==='1v1'||(buyTime<=0&&mode==='rank'))return;
+  if(mode==='1v1'||(buyTime<=0&&(mode==='rank'||mode==='online')))return;
   $('bmM').textContent='$'+money;
   $('bmL').innerHTML=Object.entries(W).map(([k,v])=>{
     const owned=inv[v.slot]===k;
@@ -1798,7 +1793,6 @@ function loop(now){
 
     if(reloading){
       reloadTimer-=dt;
-      // Subtle reload tilt animation so weapon is clearly visible during reload
       gunGrp.rotation.x=-Math.sin(Math.min(1,reloadTimer)*Math.PI)*0.45;
       if(reloadTimer<=0){
         reloading=false;
@@ -1832,7 +1826,7 @@ function loop(now){
       if(pPos.y<=eyeH){pPos.y=eyeH;pVel.y=0;onGround=true}
 
       const inSite=sites.find(s=>Math.hypot(pPos.x-s.x,pPos.z-s.z)<=s.r);
-      if(keys.KeyE&&inSite&&myTeam==='t'&&!bombPlanted&&mode==='rank'){
+      if(keys.KeyE&&inSite&&myTeam==='t'&&!bombPlanted&&(mode==='rank'||mode==='online')){
         plantProg+=dt/3.2;$('prog').style.display='block';$('pl').textContent='ЗАКЛАДКА C4';$('pl').style.display='block';
         $('prog').firstElementChild.style.width=(plantProg*100)+'%';
         if(plantProg>=1){
@@ -1975,7 +1969,7 @@ function updateHUD(){
   const m=Math.floor(Math.max(0,roundTime)/60),s=Math.floor(Math.max(0,roundTime)%60);
   $('rtimer').textContent=bombPlanted?'C4!':`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   $('ri').textContent=`${selMap.toUpperCase()} · РАУНД ${roundNum}/${mode==='1v1'?9:16}`;
-  $('buyTimerHud').style.display=(buyTime>0&&mode==='rank')?'block':'none';
+  $('buyTimerHud').style.display=(buyTime>0&&(mode==='rank'||mode==='online'))?'block':'none';
   $('buyTimerHud').textContent=`🛒 ЗАКУП: ${Math.ceil(buyTime)}с`;
   $('bh').style.display=bombPlanted?'block':'none';
   if(bombPlanted)$('bh').textContent=`💣 БОМБА: ${Math.ceil(bombTimer)}с`;
