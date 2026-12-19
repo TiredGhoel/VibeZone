@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>VibeZone 3.0</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>VibeZone 4.0 · CS2 Edition</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#000;color:#fff;font:13px system-ui;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -183,7 +183,7 @@ button:active,.file-lbl:active{transform:scale(.97)}
 <div id="menuScreen" class="O H">
   <div class="cs">
     <div class="cs-top">
-      <div class="cs-logo">VIBEZONE<small>CS:GO EDITION 3.0 · DUST 2 & MIRAGE</small></div>
+      <div class="cs-logo">VIBEZONE<small>CS2 FULL 3D · DUST 2 · MIRAGE · NEW YEAR MIRAGE</small></div>
       <div class="cs-user">
         <button id="fsMenuBtn" class="g" style="width:auto;padding:5px 10px;font-size:11px">⛶ ЭКРАН</button>
         <span id="pnn">—</span>
@@ -202,13 +202,13 @@ button:active,.file-lbl:active{transform:scale(.97)}
       </div>
       <div class="cs-main">
         <div class="cs-title">Выбери режим</div>
-        <button class="cs-mode ranked" id="playRanked"><div class="cs-mode-ic">💣</div><div class="cs-mode-info"><div class="cs-mode-name">СОРЕВНОВАТЕЛЬНЫЙ 5v5</div><div class="cs-mode-desc">Точные карты Dust 2 и Mirage · смена сторон · боты на Deagle</div></div><div class="cs-mode-arrow">▶</div></button>
+        <button class="cs-mode ranked" id="playRanked"><div class="cs-mode-ic">💣</div><div class="cs-mode-info"><div class="cs-mode-name">СОРЕВНОВАТЕЛЬНЫЙ 5v5</div><div class="cs-mode-desc">Dust 2 · Mirage · Новогодний Mirage 🎄 · 3D-высоты и ступеньки</div></div><div class="cs-mode-arrow">▶</div></button>
         <button class="cs-mode online" id="playOnline"><div class="cs-mode-ic">🌐</div><div class="cs-mode-info"><div class="cs-mode-name">С ДРУЗЬЯМИ (5v5 / 1v1 AWP LEGO)</div><div class="cs-mode-desc">Создай комнату · код · дуэль 1на1 AWP+Deagle</div></div><div class="cs-mode-arrow">▶</div></button>
-        <button class="cs-mode casual" id="playCasual"><div class="cs-mode-ic">🎯</div><div class="cs-mode-info"><div class="cs-mode-name">АИМБОТНЯ</div><div class="cs-mode-desc">Тренировка · боты с Deagle · всё оружие</div></div><div class="cs-mode-arrow">▶</div></button>
+        <button class="cs-mode casual" id="playCasual"><div class="cs-mode-ic">🎯</div><div class="cs-mode-info"><div class="cs-mode-name">АИМБОТНЯ</div><div class="cs-mode-desc">Тренировка на картах CS2 · боты с Deagle · всё оружие</div></div><div class="cs-mode-arrow">▶</div></button>
       </div>
       <div class="cs-right">
         <div class="cs-card"><div class="cs-card-title">📱 TELEGRAM</div><a href="https://t.me" target="_blank" rel="noopener" class="cs-tg"><span class="ic">✈️</span><span>@VaebZone</span></a></div>
-        <div class="cs-card"><div class="cs-card-title">📢 ОБНОВЛЕНИЕ 3.0</div><div class="cs-news"><b>Dust 2 & Mirage из CS:GO</b>, трюки ножей на <b>F</b> (Бабочка/Керамбит), фикс скопа AWP, <b>HS и Noscope</b> в киллфиде, HD пиксель-скины!</div></div>
+        <div class="cs-card"><div class="cs-card-title">📢 ОБНОВЛЕНИЕ 4.0</div><div class="cs-news"><b>Full 3D Dust 2, Mirage и Новогодний Mirage 🎄</b> со снегом и ёлками, балконы, Яма, Шорт, Окно мида, <b>💀 в киллфиде</b> и HD-скины!</div></div>
       </div>
     </div>
     <div class="cs-bot">
@@ -506,8 +506,7 @@ function saveCu(){
   if(!cu||cu.g)return;
   if(users[cu.n]){
     Object.assign(users[cu.n],{k:cu.k,knife:cu.knife,skins:cu.skins,bg:cu.bg,avatar:cu.avatar,kills:cu.kills,deaths:cu.deaths,matches:cu.matches,wins:cu.wins,timeInGame:cu.timeInGame,friends:cu.friends});
-    LS.setItem('vzu',JSON.stringify(users));
-    syncCloudPush();
+    try{LS.setItem('vzu',JSON.stringify(users));syncCloudPush()}catch(e){alert('Память браузера заполнена, очистите старые фоны')}
   }
 }
 
@@ -767,108 +766,167 @@ $('onlineBack').onclick=()=>{if(window.cleanNet)cleanNet();enterMenu()};
 $('mapBack').onclick=()=>enterMenu();
 $('logoutBtn').onclick=()=>{cu=null;$('menuScreen').style.backgroundImage='linear-gradient(135deg,#0a0a1a,#1a1a2e,#0a0a1a)';sS('loginScreen')};
 
-// ===== CS:GO AUTHENTIC MAPS (DUST 2 & MIRAGE + AWP LEGO) =====
+// ===== FULL 3D MULTI-LEVEL MAPS (DUST 2, MIRAGE, NEW YEAR MIRAGE, AWP LEGO) =====
+// addBox(x, z, w, d, h, col, yBase=0) -> solid floor/wall block with full height collision & walking on top!
 let sites=[{n:'A',x:38,z:-38,r:8.5},{n:'B',x:-38,z:-38,r:8.5}];
+
+function buildMirageLayout(addBox,addDeco,isWinter){
+  const wallCol=isWinter?0xddeeff:0xe0c8a0;
+  const trimCol=isWinter?0x88bbee:0xb88b58;
+  const boxCol=isWinter?0x4488cc:0x8b5a2b;
+
+  // Outer Perimeter (70x70 half-size -> 140x140 arena)
+  addBox(0,-66,136,3,11,wallCol);addBox(0,66,136,3,11,wallCol);
+  addBox(-66,0,3,136,11,wallCol);addBox(66,0,3,136,11,wallCol);
+
+  // --- T SPAWN (South, +56) ---
+  addBox(-22,52,26,3,6,wallCol);addBox(22,52,26,3,6,wallCol);
+  addBox(0,60,18,4,1.2,trimCol); // T Spawn elevated terrace
+  addBox(-8,56,4,4,0.6,trimCol);addBox(8,56,4,4,0.6,trimCol); // Steps
+
+  // --- A SITE: PALACE (HIGH BALCONY y=3.2), RAMP, TETRIS, FIREBOX, JUNGLE ---
+  addBox(56,10,3,62,9,wallCol); // Palace outer wall
+  addBox(40,16,3,44,9,wallCol); // Palace inner wall
+  // Palace elevated floor + ramp up from T side + balcony overhang on A
+  addBox(48,4,13,44,3.2,trimCol,0); // Palace high floor (y=3.2)
+  addBox(48,30,13,6,2.2,trimCol,0);addBox(48,36,13,6,1.1,trimCol,0); // Palace stairs
+  addBox(48,-21,13,6,0.4,boxCol,3.2); // Palace A-Balcony
+  addBox(48,-18,13,1,1.1,trimCol,3.2); // Balcony railing
+  addBox(48,6,15,0.6,4.5,wallCol,4.5); // Palace roof
+
+  // A Ramp, Tetris & A Site
+  addBox(26,28,16,3,6,wallCol); // T Ramp entrance
+  addBox(34,-20,3.2,3.2,1.3,boxCol);addBox(37,-20,3.2,3.2,2.4,boxCol);addBox(34,-17,3.2,3.2,0.7,boxCol); // Tetris climbable!
+  addBox(42,-42,3.4,3.4,2.8,boxCol);addBox(45.5,-42,3.4,3.4,1.5,boxCol); // Triple & Firebox
+  addBox(28,-38,2.6,2.6,6.5,wallCol);addBox(34,-50,2.6,2.6,6.5,wallCol); // A Pillars
+  addBox(20,-32,3,22,6.5,wallCol); // Jungle / Stairs wall
+  addBox(23,-30,4,10,1.4,trimCol);addBox(23,-23,4,4,0.7,trimCol); // A Stairs!
+  addDeco('sign',50,-52,'A');
+
+  // --- MID: TOP MID BOXES, CONNECTOR, SNIPERS NEST (WINDOW y=2.6), CATWALK ---
+  addBox(12,18,3,30,7,wallCol); // Top Mid right wall
+  addBox(-12,16,3,32,7,wallCol); // Underpass / Mid left wall
+  addBox(2,22,3.5,3.5,1.6,boxCol);addBox(5.5,22,3.5,3.5,2.6,boxCol); // Top Mid climbable boxes
+  addBox(14,-12,3,22,6.5,wallCol); // Connector wall
+  addBox(17,-14,5,6,1.3,trimCol);addBox(17,-9,5,4,0.65,trimCol); // Connector stairs
+
+  // Snipers Nest (Window) elevated room
+  addBox(0,-34,18,12,2.6,trimCol,0); // Window elevated floor (y=2.6)
+  addBox(0,-28,18,1.2,1.0,wallCol,2.6); // Window sill (crouch/jump through!)
+  addBox(-9,-34,2,12,5,wallCol,2.6);addBox(9,-34,2,12,5,wallCol,2.6);
+  addBox(0,-34,20,14,0.6,wallCol,7.6); // Window roof
+  addBox(-11,-34,4,6,1.3,trimCol); // Ladder/steps into Window from CT
+
+  // Catwalk / Short to B
+  addBox(-16,-18,3,24,6.5,wallCol);
+
+  // --- B SITE: B APARTMENTS (HIGH y=2.8), VAN, BENCH, MARKET ---
+  addBox(-56,8,3,64,9,wallCol); // B Apps outer wall
+  addBox(-36,10,3,52,9,wallCol); // B Apps inner wall
+  addBox(-46,4,17,48,2.8,trimCol,0); // B Apps elevated floor (y=2.8)
+  addBox(-46,32,17,6,1.8,trimCol,0);addBox(-46,38,17,6,0.9,trimCol,0); // B Apps stairs
+  addBox(-46,6,19,0.6,4.5,wallCol,4.5); // B Apps roof
+  addBox(-36,-14,2,12,1.0,wallCol,2.8); // B Apps Window sill overlooking B Site!
+
+  // B Van (climbable!) & B Site
+  addBox(-48,-26,4.5,7.5,1.8,0x225588);addBox(-48,-24,4.2,3.5,0.9,0x336699,1.8); // B Van
+  addBox(-42,-42,3.5,3.5,2.6,boxCol);addBox(-38.5,-45,3.5,3.5,1.4,boxCol); // B Site default boxes
+  addBox(-24,-48,18,3,6.5,wallCol); // Market / Kitchen wall
+  addDeco('sign',-50,-52,'B');
+
+  if(isWinter){
+    // Festive Christmas Trees with glowing ornaments & star!
+    addDeco('tree',0,4);
+    addDeco('tree',36,-36);
+    addDeco('tree',-36,-36);
+    addDeco('tree',0,54);
+    addDeco('tree',0,-52);
+  }
+}
+
 const MAPS=[
-  {id:'dust2',name:'DUST 2 (CS:GO)',desc:'Длинная А и Яма · Шорт · Двери Мида и Xbox · Тёмка Б · Плент А/Б',
-   sites:[{n:'A',x:38,z:-38,r:8.5},{n:'B',x:-38,z:-38,r:8.5}],
-   build:(addW,addDeco)=>{
-     addW(0,-55,114,3,9,0xd4b483);addW(0,55,114,3,9,0xd4b483);
-     addW(-55,0,3,114,9,0xd4b483);addW(55,0,3,114,9,0xd4b483);
+  {id:'dust2',name:'DUST 2 (CS2 FULL 3D)',desc:'Яма · Шорт со ступеньками · Двери Мида и Xbox · Крытая Тёмка Б · Плент А/Б',
+   sites:[{n:'A',x:44,z:-44,r:9},{n:'B',x:-44,z:-44,r:9}],
+   build:(addBox,addDeco)=>{
+     const sand=0xd8b886,stone=0xb89664,wood=0x6e472b,crate=0x8b5a2b;
+     // Outer Perimeter
+     addBox(0,-66,136,3,11,sand);addBox(0,66,136,3,11,sand);
+     addBox(-66,0,3,136,11,sand);addBox(66,0,3,136,11,sand);
 
-     // T Spawn & Suicide
-     addW(-18,44,24,3,5);addW(18,44,24,3,5);
-     addW(-6,35,3,12,4);addW(6,35,3,12,4);
+     // --- T SPAWN & SUICIDE ---
+     addBox(-22,52,28,3,6,sand);addBox(22,52,28,3,6,sand);
+     addBox(0,58,24,8,1.5,stone);addBox(0,52,16,4,0.75,stone); // Elevated T Spawn
+     addBox(-8,40,3,16,5,sand);addBox(8,40,3,16,5,sand); // Suicide corridor
 
-     // Long A, Double Doors & Pit
-     addW(24,20,3,26,6);
-     addW(46,16,3,38,6);
-     addW(30,32,8,2.5,5.5,0x6e472b);addW(42,32,6,2.5,5.5,0x6e472b);
-     addW(48,-6,12,3,2.2);
-     addW(26,-16,3,28,6);
-     addDeco('crate',44,-14);
+     // --- LONG A, DOUBLE DOORS & PIT ---
+     addBox(28,22,3,32,7,sand); // Long house left wall
+     addBox(54,18,3,44,7,sand); // Long outer wall
+     addBox(35,36,10,2.5,6.5,wood);addBox(49,36,8,2.5,6.5,wood); // Long Double Doors
+     addBox(46,-2,14,14,0.8,stone); // Pit rim step
+     addBox(50,-14,3.5,5,1.8,0x2266aa); // Blue dumpster / A Car
+     addBox(30,-20,3,34,7,sand); // A Long corner wall
 
-     // A Site, Short (Catwalk) & Goose
-     addW(14,-14,3,24,5);
-     addW(20,-24,14,3,4.5);
-     addW(48,-46,12,3,6);
-     addDeco('crate',36,-36);addDeco('crate',39,-36);
-     addDeco('crate',28,-42);
-     addDeco('sign',44,-46,'A');
+     // --- A SITE (ELEVATED y=1.8), RAMP, SHORT (CATWALK y=2.6) & GOOSE ---
+     addBox(44,-44,24,22,1.8,stone); // A Site elevated platform (y=1.8)!
+     addBox(46,-31,12,4,1.2,stone);addBox(46,-27,12,4,0.6,stone); // A Ramp stairs up to A Site!
+     addBox(55,-54,14,3,7,sand); // Goose corner
+     addBox(42,-42,3.2,3.2,2.2,crate,1.8);addBox(45.5,-42,3.2,3.2,1.3,crate,1.8); // A Site boxes on platform
+     addDeco('sign',50,-56,'A');
 
-     // Mid, Xbox, Mid Doors & CT Spawn
-     addW(-12,6,3,34,6);
-     addW(12,8,3,30,6);
-     addW(-3,-8,3.2,3.2,2.4);
-     addW(-8,-16,8,2.5,6.5,0x5a3a22);addW(7,-16,8,2.5,6.5,0x5a3a22);
-     addW(12,-38,24,3,5.5);
+     // Short / Catwalk elevated walkway (y=2.6) + stairs from Mid
+     addBox(18,-22,8,28,2.6,stone); // Catwalk high floor (y=2.6)
+     addBox(18,-6,8,4,1.8,stone);addBox(18,-2,8,4,0.9,stone); // Short stairs from Mid!
+     addBox(28,-36,12,6,2.2,stone); // Short-to-A bridge
+     addBox(13,-20,2,32,5.5,sand); // Catwalk guard wall
 
-     // B Tunnels & B Site
-     addW(-26,18,3,32,6);
-     addW(-46,12,3,44,6);
-     addW(-34,4,14,3,5.5);
-     addW(-20,-8,14,3,5.5);
-     addW(-26,-28,3,22,6);
-     addDeco('crate',-38,-35);addDeco('crate',-41,-38);
-     addDeco('barrel',-30,-42);
-     addDeco('sign',-44,-46,'B');
+     // --- MID, XBOX, MID DOORS & CT SPAWN ---
+     addBox(-14,8,3,40,7,sand); // Top Mid left wall
+     addBox(14,10,3,34,7,sand); // Top Mid right wall
+     addBox(-4,-10,3.6,3.6,2.5,crate); // XBOX (climbable onto Catwalk!)
+     addBox(-9,-20,9,2.5,7,wood);addBox(8,-20,9,2.5,7,wood); // Mid Double Doors
+     addBox(16,-46,28,3,6.5,sand); // CT Spawn arch wall
+
+     // --- B TUNNELS (ROOFED) & B SITE ---
+     addBox(-30,20,3,38,7,sand); // Outside Tunnels wall
+     addBox(-54,14,3,52,7,sand); // Upper B Tunnels outer wall
+     addBox(-42,14,22,48,0.6,stone,5.5); // B Tunnels Roof!
+     addBox(-40,4,16,3,5.5,sand); // Upper B tunnel choke
+     addBox(-22,-10,16,3,5.5,sand); // Lower B tunnel to Mid
+     addBox(-30,-32,3,26,7,sand); // B Window / B Doors wall
+     addBox(-44,-44,20,20,1.2,stone); // B Site platform
+     addBox(-44,-32,10,4,0.6,stone); // B Site step
+     addBox(-44,-42,3.4,3.4,2.4,crate,1.2);addBox(-48,-46,3.4,3.4,1.5,crate,1.2); // B Site boxes
+     addDeco('sign',-50,-56,'B');
    }
   },
-  {id:'mirage',name:'MIRAGE (CS:GO)',desc:'Ковры А · Яма и Тетрис · Джангл и Коннектор · Окно Мида · Апартаменты Б',
-   sites:[{n:'A',x:36,z:-36,r:8.5},{n:'B',x:-38,z:-36,r:8.5}],
-   build:(addW,addDeco)=>{
-     addW(0,-55,114,3,9,0xe0c8a0);addW(0,55,114,3,9,0xe0c8a0);
-     addW(-55,0,3,114,9,0xe0c8a0);addW(55,0,3,114,9,0xe0c8a0);
-
-     // T Spawn
-     addW(-16,45,22,3,5);addW(16,45,22,3,5);
-
-     // A Site: Palace, Ramp, Tetris, Firebox, Jungle
-     addW(46,8,3,48,6.5);
-     addW(32,12,3,36,6);
-     addW(22,22,14,3,5);
-     addDeco('crate',30,-18);addDeco('crate',32,-16);
-     addDeco('crate',37,-35);addDeco('crate',40,-35);
-     addW(24,-34,2.6,2.6,5.5);addW(30,-44,2.6,2.6,5.5);
-     addW(18,-28,3,18,5.5);
-     addDeco('sign',44,-46,'A');
-
-     // Mid: Top Mid Boxes, Connector, Snipers Nest, Short
-     addW(10,16,3,24,6);
-     addW(-10,14,3,26,6);
-     addDeco('crate',2,18);
-     addW(12,-10,3,18,5.5);
-     addW(-2,-24,14,3,4.2);
-     addW(-14,-16,3,20,5.5);
-
-     // B Site: B Apartments, Van, Bench, Market
-     addW(-46,6,3,52,6.5);
-     addW(-30,8,3,42,6);
-     addW(-24,-22,3,24,6);
-     addDeco('crate',-42,-22);
-     addDeco('crate',-37,-36);addDeco('crate',-34,-39);
-     addW(-22,-42,14,3,5.5);
-     addDeco('sign',-44,-46,'B');
-   }
+  {id:'mirage',name:'MIRAGE (CS2 FULL 3D)',desc:'Высокие Ковры А · Яма и Тетрис · Ступеньки Джангл/Коннектор · Окно Мида · Апартаменты Б',
+   sites:[{n:'A',x:42,z:-42,r:9},{n:'B',x:-44,z:-42,r:9}],
+   build:(addBox,addDeco)=>buildMirageLayout(addBox,addDeco,false)
+  },
+  {id:'mirage_ny',name:'🎄 НОВОГОДНИЙ MIRAGE',desc:'Заснеженный Mirage · Падающий 3D-снег · Новогодние ёлки с гирляндами на плентах и миду',
+   sites:[{n:'A',x:42,z:-42,r:9},{n:'B',x:-44,z:-42,r:9}],
+   winter:true,
+   build:(addBox,addDeco)=>buildMirageLayout(addBox,addDeco,true)
   },
   {id:'awp_lego',name:'AWP LEGO 1v1',desc:'Симметричная арена Lego · Башни и укрытия · AWP + Deagle',
    sites:[],
-   build:(addW,addDeco)=>{
-     addW(0,-42,88,3,9);addW(0,42,88,3,9);addW(-42,0,3,88,9);addW(42,0,3,88,9);
-     addW(-14,0,6,6,3.2,0xee2222);addW(14,0,6,6,3.2,0x2266ee);
-     addW(0,0,5,5,2.4,0xffcc00);
-     addW(-24,-18,5,5,3.5,0x22bb44);addW(24,-18,5,5,3.5,0xee2222);
-     addW(-24,18,5,5,3.5,0x2266ee);addW(24,18,5,5,3.5,0xffcc00);
-     addW(-10,28,8,2.5,2.5,0xffcc00);addW(10,28,8,2.5,2.5,0x22bb44);
-     addW(-10,-28,8,2.5,2.5,0xee2222);addW(10,-28,8,2.5,2.5,0x2266ee);
-     addW(-34,0,6,14,4.2,0x22bb44);addW(34,0,6,14,4.2,0xffcc00);
+   build:(addBox)=>{
+     addBox(0,-42,88,3,9,0x2266ee);addBox(0,42,88,3,9,0xee2222);
+     addBox(-42,0,3,88,9,0x22bb44);addBox(42,0,3,88,9,0xffcc00);
+     addBox(-14,0,6,6,3.2,0xee2222);addBox(14,0,6,6,3.2,0x2266ee);
+     addBox(0,0,5,5,2.4,0xffcc00);
+     addBox(-24,-18,5,5,3.5,0x22bb44);addBox(24,-18,5,5,3.5,0xee2222);
+     addBox(-24,18,5,5,3.5,0x2266ee);addBox(24,18,5,5,3.5,0xffcc00);
+     addBox(-10,28,8,2.5,2.5,0xffcc00);addBox(10,28,8,2.5,2.5,0x22bb44);
+     addBox(-10,-28,8,2.5,2.5,0xee2222);addBox(10,-28,8,2.5,2.5,0x2266ee);
+     addBox(-34,0,6,14,4.2,0x22bb44);addBox(34,0,6,14,4.2,0xffcc00);
    }
   }
 ];
 let selMap='dust2';
 
 $('playRanked').onclick=()=>{
-  $('mapBody').innerHTML=MAPS.filter(m=>m.id!=='awp_lego').map(m=>`<div class="inv-item" data-m="${m.id}"><div class="inv-icon">🗺️</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${m.name}</div><div style="font-size:10px;color:#889">${m.desc}</div></div></div>`).join('');
+  $('mapBody').innerHTML=MAPS.filter(m=>m.id!=='awp_lego').map(m=>`<div class="inv-item" data-m="${m.id}"><div class="inv-icon">${m.winter?'🎄':'🗺️'}</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${m.name}</div><div style="font-size:10px;color:#889">${m.desc}</div></div></div>`).join('');
   sS('mapScreen');
   setTimeout(()=>{document.querySelectorAll('#mapBody .inv-item').forEach(el=>{el.onclick=()=>{selMap=el.dataset.m;startGame('rank')}})},10);
 };
@@ -881,7 +939,7 @@ const W={
 };
 
 // ===== THREE.JS SCENE & GRAPHICS =====
-let Sc,Cm,Rn,gunGrp,knifeParts={},walls=[],decos=[],bots=[],bombMesh=null;
+let Sc,Cm,Rn,gunGrp,knifeParts={},walls=[],decos=[],bots=[],bombMesh=null,snowPts=null;
 let act=false,paused=false,mode='rank',myTeam='ct',roundNum=1,ctScore=0,tScore=0;
 let roundTime=120,buyTime=20,bombPlanted=false,bombPos=null,bombTimer=40,plantProg=0,defuseProg=0,beepAcc=0;
 let hp=100,money=800,crouching=false,scoped=false;
@@ -896,8 +954,8 @@ function init3D(){
   if(Rn)return;
   Sc=new T.Scene();
   Sc.background=new T.Color(0x101828);
-  Sc.fog=new T.FogExp2(0x101828,0.008);
-  Cm=new T.PerspectiveCamera(fov,innerWidth/innerHeight,0.1,300);
+  Sc.fog=new T.FogExp2(0x101828,0.006);
+  Cm=new T.PerspectiveCamera(fov,innerWidth/innerHeight,0.1,320);
   window.Cm=Cm;
   Rn=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   Rn.setSize(innerWidth,innerHeight);
@@ -905,10 +963,10 @@ function init3D(){
   Rn.shadowMap.enabled=true;
   document.body.appendChild(Rn.domElement);
 
-  const hemi=new T.HemisphereLight(0xddeeff,0x334455,0.9);
+  const hemi=new T.HemisphereLight(0xddeeff,0x334455,0.95);
   Sc.add(hemi);
   const dir=new T.DirectionalLight(0xfff5e0,1.05);
-  dir.position.set(40,70,30);
+  dir.position.set(45,80,35);
   dir.castShadow=true;
   Sc.add(dir);
 
@@ -927,6 +985,19 @@ function init3D(){
   bombMesh.userData.led=c4Led;
   bombMesh.visible=false;
   Sc.add(bombMesh);
+
+  // 3D Snowfall Particle System for Winter Mirage
+  const snowGeo=new T.BufferGeometry();
+  const snowPos=new Float32Array(1200*3);
+  for(let i=0;i<1200;i++){
+    snowPos[i*3]=(Math.random()-0.5)*140;
+    snowPos[i*3+1]=Math.random()*28;
+    snowPos[i*3+2]=(Math.random()-0.5)*140;
+  }
+  snowGeo.setAttribute('position',new T.BufferAttribute(snowPos,3));
+  snowPts=new T.Points(snowGeo,new T.PointsMaterial({color:0xffffff,size:0.28,transparent:true,opacity:0.85}));
+  snowPts.visible=false;
+  Sc.add(snowPts);
 
   addEventListener('resize',()=>{
     Cm.aspect=innerWidth/innerHeight;
@@ -1159,49 +1230,73 @@ function updateViewModelAnim(dt){
   }
 }
 
-// ===== MAP BUILDER =====
+// ===== FULL 3D MAP BUILDER (ELEVATED FLOORS, ROOFS & CHRISTMAS TREES) =====
 function loadMap(mapId){
   walls.forEach(w=>Sc.remove(w.mesh));walls=[];
   decos.forEach(d=>Sc.remove(d));decos=[];
   const mObj=MAPS.find(m=>m.id===mapId)||MAPS[0];
   sites=mObj.sites;
 
-  const floorMat=new T.MeshStandardMaterial({color:mapId==='awp_lego'?0x3b8c3b:0xc9b486,roughness:0.85});
-  const floor=new T.Mesh(new T.PlaneGeometry(140,140),floorMat);
+  const isWin=!!mObj.winter;
+  Sc.background=new T.Color(isWin?0x0b1c36:0x162238);
+  Sc.fog=new T.FogExp2(isWin?0x0b1c36:0x162238,0.0055);
+  if(snowPts)snowPts.visible=isWin;
+
+  const floorCol=isWin?0xeef6ff:(mapId==='awp_lego'?0x3b8c3b:0xc9b486);
+  const floor=new T.Mesh(new T.PlaneGeometry(150,150),new T.MeshStandardMaterial({color:floorCol,roughness:0.85}));
   floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;
   Sc.add(floor);decos.push(floor);
 
-  const addW=(x,z,w,d,h,col)=>{
-    const mat=new T.MeshStandardMaterial({color:col||(mapId==='mirage'?0xdec49b:0xc2a16d),roughness:0.75});
+  const addBox=(x,z,w,d,h,col,yBase=0)=>{
+    const mat=new T.MeshStandardMaterial({color:col||0xc2a16d,roughness:0.75});
     const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),mat);
-    mesh.position.set(x,h/2,z);mesh.castShadow=true;mesh.receiveShadow=true;
+    mesh.position.set(x,yBase+h/2,z);mesh.castShadow=true;mesh.receiveShadow=true;
     Sc.add(mesh);
-    walls.push({x,z,w,d,h,mesh});
+    walls.push({x,z,w,d,yMin:yBase,yMax:yBase+h,mesh});
   };
 
   const addDeco=(type,x,z,lbl)=>{
-    if(type==='crate'){
-      const m=new T.Mesh(new T.BoxGeometry(2.4,2.4,2.4),new T.MeshStandardMaterial({color:0x8b5a2b}));
-      m.position.set(x,1.2,z);Sc.add(m);decos.push(m);
-      walls.push({x,z,w:2.4,d:2.4,h:2.4,mesh:m});
-    }else if(type==='barrel'){
-      const m=new T.Mesh(new T.CylinderGeometry(0.7,0.7,1.8,12),new T.MeshStandardMaterial({color:0x2266aa}));
-      m.position.set(x,0.9,z);Sc.add(m);decos.push(m);
-      walls.push({x,z,w:1.4,d:1.4,h:1.8,mesh:m});
-    }else if(type==='sign'){
+    if(type==='sign'){
       const c=document.createElement('canvas');c.width=c.height=128;
       const ctx=c.getContext('2d');ctx.fillStyle='#cc2222';ctx.fillRect(0,0,128,128);
       ctx.fillStyle='#fff';ctx.font='bold 80px sans-serif';ctx.textAlign='center';ctx.fillText(lbl,64,92);
       const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}));
-      sp.position.set(x,4.5,z);sp.scale.set(3,3,1);Sc.add(sp);decos.push(sp);
+      sp.position.set(x,5.2,z);sp.scale.set(3.2,3.2,1);Sc.add(sp);decos.push(sp);
+    }else if(type==='tree'){
+      // Detailed Festive 3D Christmas Tree with glowing baubles & golden star
+      const tg=new T.Group();
+      const trunk=new T.Mesh(new T.CylinderGeometry(0.35,0.45,1.4,8),new T.MeshStandardMaterial({color:0x4a2e15}));
+      trunk.position.y=0.7;tg.add(trunk);
+      const leafMat=new T.MeshStandardMaterial({color:0x0f5e24,roughness:0.7});
+      const snowCapMat=new T.MeshStandardMaterial({color:0xffffff,roughness:0.5});
+      [0,1,2].forEach(lvl=>{
+        const r=2.2-lvl*0.5,h=2.4-lvl*0.3,y=2.2+lvl*1.4;
+        const cone=new T.Mesh(new T.ConeGeometry(r,h,12),leafMat);
+        cone.position.y=y;tg.add(cone);
+        const cap=new T.Mesh(new T.ConeGeometry(r*0.55,h*0.45,12),snowCapMat);
+        cap.position.y=y+h*0.32;tg.add(cap);
+      });
+      const star=new T.Mesh(new T.OctahedronGeometry(0.45,0),new T.MeshBasicMaterial({color:0xffdd00}));
+      star.position.y=6.2;tg.add(star);
+      const cols=[0xff0044,0x00e5ff,0xffcc00,0xff00ff];
+      for(let b=0;b<14;b++){
+        const ang=b*1.3,rad=1.7-(b/14)*1.2,by=1.6+(b/14)*3.6;
+        const orb=new T.Mesh(new T.SphereGeometry(0.16,8,8),new T.MeshBasicMaterial({color:cols[b%4]}));
+        orb.position.set(Math.cos(ang)*rad,by,Math.sin(ang)*rad);
+        tg.add(orb);
+      }
+      tg.position.set(x,0,z);
+      Sc.add(tg);decos.push(tg);
+      walls.push({x,z,w:2.2,d:2.2,yMin:0,yMax:5.5,mesh:trunk});
     }
   };
 
-  mObj.build(addW,addDeco);
+  mObj.build(addBox,addDeco);
 
   sites.forEach(s=>{
+    const gy=getFloorHeight(s.x,s.z,4);
     const ring=new T.Mesh(new T.RingGeometry(s.r-0.3,s.r,32),new T.MeshBasicMaterial({color:0xff3344,side:T.DoubleSide}));
-    ring.rotation.x=-Math.PI/2;ring.position.set(s.x,0.05,s.z);
+    ring.rotation.x=-Math.PI/2;ring.position.set(s.x,gy+0.06,s.z);
     Sc.add(ring);decos.push(ring);
   });
 }
@@ -1247,7 +1342,35 @@ function setModelCrouch(mesh,isCrouch){
     if(mesh.userData.deagMesh)mesh.userData.deagMesh.position.y=1.25;
   }
 }
-// ===== MULTIPLAYER PEERJS (FIXED NETWORKING) =====
+// ===== 3D FLOOR HEIGHT & MULTI-LEVEL COLLISION ENGINE =====
+function getFloorHeight(x,z,feetY){
+  let maxFloor=0;
+  for(const w of walls){
+    if(Math.abs(x-w.x)<w.w/2+0.35&&Math.abs(z-w.z)<w.d/2+0.35){
+      // Can step onto surfaces up to 0.85m above current feet (stairs/curbs) or stand on top when jumping/falling
+      if(w.yMax<=feetY+0.88&&w.yMax>maxFloor){
+        maxFloor=w.yMax;
+      }
+    }
+  }
+  return maxFloor;
+}
+
+function checkWallCol3D(x,z,feetY,bodyH){
+  const bound=selMap==='awp_lego'?40:63;
+  if(Math.abs(x)>bound||Math.abs(z)>bound)return true;
+  for(const w of walls){
+    if(Math.abs(x-w.x)<w.w/2+0.42&&Math.abs(z-w.z)<w.d/2+0.42){
+      // Allow stepping up low stairs/ledges (<= 0.85m), block walls higher than step-up and below head
+      if(w.yMax>feetY+0.88&&w.yMin<feetY+bodyH-0.15){
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+// ===== MULTIPLAYER PEERJS =====
 let peer=null,conns=[],isHost=false,roomMode='5v5';
 const PEER_CFG={
   debug:0,
@@ -1341,7 +1464,7 @@ function handleNetData(d){
     startGame(d.mode==='1v1'?'1v1':'online');
   }else if(d.t==='state'&&bots[0]){
     bots[0].x=d.x;bots[0].y=d.y;bots[0].z=d.z;bots[0].crouch=d.crouch;
-    bots[0].mesh.position.set(d.x,0,d.z);
+    bots[0].mesh.position.set(d.x,d.fy||0,d.z);
     bots[0].mesh.rotation.y=d.yaw;
     setModelCrouch(bots[0].mesh,d.crouch);
   }else if(d.t==='hit'){
@@ -1350,7 +1473,11 @@ function handleNetData(d){
 }
 
 // ===== GAME START & ROUND LOGIC =====
-$('playCasual').onclick=()=>{selMap='dust2';startGame('aim')};
+$('playCasual').onclick=()=>{
+  $('mapBody').innerHTML=MAPS.filter(m=>m.id!=='awp_lego').map(m=>`<div class="inv-item" data-m="${m.id}"><div class="inv-icon">${m.winter?'🎄':'🎯'}</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${m.name}</div><div style="font-size:10px;color:#889">${m.desc}</div></div></div>`).join('');
+  sS('mapScreen');
+  setTimeout(()=>{document.querySelectorAll('#mapBody .inv-item').forEach(el=>{el.onclick=()=>{selMap=el.dataset.m;startGame('aim')}})},10);
+};
 
 function startGame(m){
   init3D();
@@ -1381,17 +1508,17 @@ function initMatchPlayers(){
   if(mode==='1v1'){
     const oppTeam=myTeam==='ct'?'t':'ct';
     const mesh=createPlayerMesh(oppTeam);
-    bots.push({name:'Соперник',team:oppTeam,hp:100,alive:true,x:0,z:-35,mesh,crouch:false,isRemote:conns.length>0});
+    bots.push({name:'Соперник',team:oppTeam,hp:100,alive:true,x:0,y:0,z:-35,mesh,crouch:false,isRemote:conns.length>0});
     matchStats.push({name:'Соперник',team:oppTeam,k:0,d:0});
   }else{
     for(let i=1;i<=4;i++){
       const n='CT_Bot_'+i;
-      bots.push({name:n,team:'ct',hp:100,alive:true,x:-8+i*4,z:-44,mesh:createPlayerMesh('ct'),crouch:false});
+      bots.push({name:n,team:'ct',hp:100,alive:true,x:-8+i*4,y:0,z:-54,mesh:createPlayerMesh('ct'),crouch:false});
       matchStats.push({name:n,team:'ct',k:0,d:0});
     }
     for(let i=1;i<=5;i++){
       const n='T_Bot_'+i;
-      bots.push({name:n,team:'t',hp:100,alive:true,x:-10+i*4,z:48,mesh:createPlayerMesh('t'),crouch:false});
+      bots.push({name:n,team:'t',hp:100,alive:true,x:-10+i*4,y:1.5,z:58,mesh:createPlayerMesh('t'),crouch:false});
       matchStats.push({name:n,team:'t',k:0,d:0});
     }
   }
@@ -1435,8 +1562,9 @@ function startRound(resetGear){
     refillSavedAmmo();
   }
 
-  const spawnZ=mode==='1v1'?(myTeam==='ct'?35:-35):(myTeam==='ct'?-46:49);
-  pPos.set(0,1.7,spawnZ);
+  const spawnZ=mode==='1v1'?(myTeam==='ct'?35:-35):(myTeam==='ct'?-56:58);
+  const baseFloor=getFloorHeight(0,spawnZ,4);
+  pPos.set(0,baseFloor+1.7,spawnZ);pVel.set(0,0,0);
   yaw=myTeam==='ct'?Math.PI:0;pitch=0;
   drawAnim=0.45;playSnd('knife_draw');
   buildViewModel();
@@ -1444,8 +1572,9 @@ function startRound(resetGear){
   bots.forEach((b,idx)=>{
     b.hp=100;b.alive=true;b.mesh.visible=true;
     b.x=(idx%5-2)*3.5;
-    b.z=mode==='1v1'?(b.team==='ct'?35:-35):(b.team==='ct'?-46:49);
-    b.mesh.position.set(b.x,0,b.z);
+    b.z=mode==='1v1'?(b.team==='ct'?35:-35):(b.team==='ct'?-56:58);
+    b.y=getFloorHeight(b.x,b.z,4);
+    b.mesh.position.set(b.x,b.y,b.z);
   });
 
   if((mode==='rank'||mode==='online')&&buyTime>0)openBuyMenu();
@@ -1484,7 +1613,7 @@ function toggleScope(){
   Cm.updateProjectionMatrix();
 }
 
-// ===== SHOOTING WITH HEADSHOT & NOSCOPE DETECTION =====
+// ===== SHOOTING WITH SKULL HEADSHOT & NOSCOPE DETECTION =====
 function shoot(){
   if(hp<=0||paused||reloading||fireCd>0)return;
   if(curSlot===3){
@@ -1536,7 +1665,7 @@ function checkMeleeHit(dmg,range,wName){
   const dir=new T.Vector3(0,0,-1).applyQuaternion(Cm.quaternion);
   bots.forEach(b=>{
     if(!b.alive||b.team===myTeam)return;
-    const toB=new T.Vector3(b.x-pPos.x,0,b.z-pPos.z);
+    const toB=new T.Vector3(b.x-pPos.x,b.y-(pPos.y-1.7),b.z-pPos.z);
     if(toB.length()<=range&&toB.normalize().dot(dir)>0.5){
       playSnd('hit');
       if(b.isRemote)broadcastNet({t:'hit',dmg,attacker:cu.n,weapon:wName,hs:false,ns:false});
@@ -1559,9 +1688,13 @@ function damageBot(bot,dmg,wName,killerName,isPlayerKiller,isHead=false,isNoscop
     if(mode==='aim'){
       setTimeout(()=>{
         bot.hp=100;bot.alive=true;bot.mesh.visible=true;
-        let rx=0,rz=0;
-        for(let t=0;t<25;t++){rx=(Math.random()-0.5)*70;rz=(Math.random()-0.5)*70;if(!checkWallCol(rx,rz))break}
-        bot.x=rx;bot.z=rz;bot.mesh.position.set(bot.x,0,bot.z);
+        let rx=0,rz=0,ry=0;
+        for(let t=0;t<30;t++){
+          rx=(Math.random()-0.5)*90;rz=(Math.random()-0.5)*90;
+          ry=getFloorHeight(rx,rz,4);
+          if(!checkWallCol3D(rx,rz,ry,1.8))break;
+        }
+        bot.x=rx;bot.z=rz;bot.y=ry;bot.mesh.position.set(bot.x,bot.y,bot.z);
       },1500);
     }
   }
@@ -1716,12 +1849,14 @@ $('joy').ontouchmove=e=>{
 $('joy').ontouchend=()=>{$('jk').style.transform='translate(-50%,-50%)';joyVec.x=0;joyVec.y=0};
 $('fb').ontouchstart=e=>{e.preventDefault();firing=true};
 $('fb').ontouchend=()=>firing=false;
+$('ub').ontouchstart=e=>{e.preventDefault();keys.KeyE=true};
+$('ub').ontouchend=()=>{keys.KeyE=false};
 $('scb').onclick=toggleScope;
 $('rb').onclick=triggerReload;
 $('bb').onclick=openBuyMenu;
 $('ib').onclick=triggerKnifeInspect;
 $('swb').onclick=()=>switchSlot(curSlot===1?2:curSlot===2?3:(inv[1]?1:2));
-$('jb').onclick=()=>{if(onGround){pVel.y=7.5;onGround=false}};
+$('jb').onclick=()=>{if(onGround&&hp>0){pVel.y=8.2;onGround=false}};
 $('cb').onclick=()=>{crouching=!crouching};
 $('fsb').onclick=toggleFullscreen;
 $('escb').onclick=()=>togglePause();
@@ -1734,7 +1869,7 @@ function drawRadar(){
   const ctx=cv.getContext('2d');
   ctx.clearRect(0,0,130,130);
   if(customRadarImg)return;
-  const sc=1.08;
+  const sc=0.92;
   ctx.save();
   ctx.translate(65,65);
 
@@ -1777,6 +1912,17 @@ function loop(now){
   if(!act||!Rn)return;
 
   if(!paused){
+    // Animate 3D snowfall on Winter Mirage
+    if(snowPts&&snowPts.visible){
+      const arr=snowPts.geometry.attributes.position.array;
+      for(let i=0;i<1200;i++){
+        arr[i*3+1]-=3.8*dt;
+        arr[i*3]+=Math.sin(now*0.001+i)*0.4*dt;
+        if(arr[i*3+1]<0)arr[i*3+1]=28;
+      }
+      snowPts.geometry.attributes.position.needsUpdate=true;
+    }
+
     if(buyTime>0)buyTime=Math.max(0,buyTime-dt);
     if(!bombPlanted){
       roundTime-=dt;
@@ -1808,6 +1954,9 @@ function loop(now){
       if(curSlot!==3&&!W[inv[curSlot]]?.a)firing=false;
     }
 
+    const eyeH=crouching?1.05:1.7;
+    const feetY=pPos.y-eyeH;
+
     if(hp>0){
       const spd=(curSlot===3?9.5:7.2)*(crouching?0.55:1);
       let fwd=(keys.KeyW?1:0)-(keys.KeyS?1:0)-joyVec.y;
@@ -1817,20 +1966,27 @@ function loop(now){
       const sin=Math.sin(yaw),cos=Math.cos(yaw);
       const nx=pPos.x+(-sin*fwd+cos*str)*spd*dt;
       const nz=pPos.z+(-cos*fwd-sin*str)*spd*dt;
-      if(!checkWallCol(nx,pPos.z))pPos.x=nx;
-      if(!checkWallCol(pPos.x,nz))pPos.z=nz;
+      if(!checkWallCol3D(nx,pPos.z,feetY,eyeH+0.1))pPos.x=nx;
+      if(!checkWallCol3D(pPos.x,nz,feetY,eyeH+0.1))pPos.z=nz;
 
-      if(keys.Space&&onGround){pVel.y=7.5;onGround=false}
-      pVel.y-=20*dt;pPos.y+=pVel.y*dt;
-      const eyeH=crouching?1.05:1.7;
-      if(pPos.y<=eyeH){pPos.y=eyeH;pVel.y=0;onGround=true}
+      if(keys.Space&&onGround){pVel.y=8.2;onGround=false}
+      pVel.y-=21*dt;pPos.y+=pVel.y*dt;
+
+      const groundY=getFloorHeight(pPos.x,pPos.z,pPos.y-eyeH);
+      if(pPos.y<=groundY+eyeH){
+        pPos.y=groundY+eyeH;pVel.y=0;onGround=true;
+      }else{
+        onGround=false;
+      }
 
       const inSite=sites.find(s=>Math.hypot(pPos.x-s.x,pPos.z-s.z)<=s.r);
       if(keys.KeyE&&inSite&&myTeam==='t'&&!bombPlanted&&(mode==='rank'||mode==='online')){
         plantProg+=dt/3.2;$('prog').style.display='block';$('pl').textContent='ЗАКЛАДКА C4';$('pl').style.display='block';
         $('prog').firstElementChild.style.width=(plantProg*100)+'%';
         if(plantProg>=1){
-          bombPlanted=true;bombPos=new T.Vector3(pPos.x,0.08,pPos.z);
+          bombPlanted=true;
+          const by=getFloorHeight(pPos.x,pPos.z,pPos.y-eyeH)+0.08;
+          bombPos=new T.Vector3(pPos.x,by,pPos.z);
           if(bombMesh){bombMesh.position.copy(bombPos);bombMesh.visible=true}
           $('prog').style.display='none';$('pl').style.display='none';
         }
@@ -1848,7 +2004,7 @@ function loop(now){
 
     if(!reloading)updateViewModelAnim(dt);
 
-    if(conns.length>0)broadcastNet({t:'state',x:pPos.x,y:pPos.y,z:pPos.z,yaw,crouch:crouching});
+    if(conns.length>0)broadcastNet({t:'state',x:pPos.x,y:pPos.y,fy:pPos.y-eyeH,z:pPos.z,yaw,crouch:crouching});
     updateBots(dt);
     checkRoundEnd();
     drawRadar();
@@ -1858,17 +2014,12 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 
-function checkWallCol(x,z){
-  if(Math.abs(x)>53||Math.abs(z)>53)return true;
-  return walls.some(w=>Math.abs(x-w.x)<w.w/2+0.45&&Math.abs(z-w.z)<w.d/2+0.45);
-}
-
-function hasLineOfSight(x1,z1,x2,z2){
-  const dx=x2-x1,dz=z2-z1,dist=Math.hypot(dx,dz);
+function hasLineOfSight3D(x1,y1,z1,x2,y2,z2){
+  const dx=x2-x1,dy=y2-y1,dz=z2-z1,dist=Math.hypot(dx,dy,dz);
   const steps=Math.ceil(dist/1.5);
   for(let i=1;i<steps;i++){
-    const tx=x1+(dx*i)/steps,tz=z1+(dz*i)/steps;
-    if(walls.some(w=>Math.abs(tx-w.x)<w.w/2&&Math.abs(tz-w.z)<w.d/2))return false;
+    const tx=x1+(dx*i)/steps,ty=y1+(dy*i)/steps,tz=z1+(dz*i)/steps;
+    if(walls.some(w=>Math.abs(tx-w.x)<w.w/2&&Math.abs(tz-w.z)<w.d/2&&ty>=w.yMin&&ty<=w.yMax))return false;
   }
   return true;
 }
@@ -1879,12 +2030,12 @@ function updateBots(dt){
     let target=null,minD=999;
     if(b.team!==myTeam&&hp>0){
       const d=Math.hypot(pPos.x-b.x,pPos.z-b.z);
-      if(d<minD){minD=d;target={x:pPos.x,z:pPos.z,isPlayer:true}}
+      if(d<minD){minD=d;target={x:pPos.x,y:pPos.y-0.4,z:pPos.z,isPlayer:true}}
     }
     bots.forEach(o=>{
       if(o.alive&&o.team!==b.team){
         const d=Math.hypot(o.x-b.x,o.z-b.z);
-        if(d<minD){minD=d;target={x:o.x,z:o.z,bot:o}}
+        if(d<minD){minD=d;target={x:o.x,y:o.y+1.3,z:o.z,bot:o}}
       }
     });
 
@@ -1892,13 +2043,14 @@ function updateBots(dt){
     const dx=target.x-b.x,dz=target.z-b.z;
     if(minD>7){
       const nx=b.x+(dx/minD)*4.3*dt,nz=b.z+(dz/minD)*4.3*dt;
-      if(!checkWallCol(nx,b.z))b.x=nx;
-      if(!checkWallCol(b.x,nz))b.z=nz;
+      if(!checkWallCol3D(nx,b.z,b.y,1.8))b.x=nx;
+      if(!checkWallCol3D(b.x,nz,b.y,1.8))b.z=nz;
     }
-    b.mesh.position.set(b.x,0,b.z);
+    b.y=getFloorHeight(b.x,b.z,b.y);
+    b.mesh.position.set(b.x,b.y,b.z);
     b.mesh.rotation.y=Math.atan2(dx,dz);
 
-    if(mode!=='aim'&&minD<40&&Math.random()<0.014&&hasLineOfSight(b.x,b.z,target.x,target.z)){
+    if(mode!=='aim'&&minD<42&&Math.random()<0.014&&hasLineOfSight3D(b.x,b.y+1.4,b.z,target.x,target.y,target.z)){
       playSnd('deag');
       const botHs=Math.random()<0.2;
       if(target.isPlayer)takeDamage(botHs?56:28,b.name,'Deagle',botHs,false);
