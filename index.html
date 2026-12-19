@@ -735,8 +735,7 @@ $('playRanked').onclick=()=>{
   $('mapBody').innerHTML=MAPS.filter(m=>m.id!=='awp_lego').map(m=>`<div class="inv-item" data-m="${m.id}"><div class="inv-icon">🗺️</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${m.name}</div><div style="font-size:10px;color:#889">${m.desc}</div></div></div>`).join('');
   sS('mapScreen');
   setTimeout(()=>{document.querySelectorAll('#mapBody .inv-item').forEach(el=>{el.onclick=()=>{selMap=el.dataset.m;startGame('rank')}})},10);
-};
-// ===== WEAPONS (SLOT 1: PRIMARY, SLOT 2: SECONDARY) =====
+}; // ===== WEAPONS (SLOT 1: PRIMARY, SLOT 2: SECONDARY) =====
 const W={
   glock:{n:'Glock-18',d:26,m:20,rl:1.5,rt:.15,a:0,p:200,rg:65,slot:2,snd:'glock',reward:300},
   deag:{n:'Deagle',d:58,m:7,rl:2.0,rt:.34,a:0,p:700,rg:95,slot:2,snd:'deag',reward:300},
@@ -1588,3 +1587,4 @@ function updateHUD(){
   }
 }
 </script></body></html>
+
