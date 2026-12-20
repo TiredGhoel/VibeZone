@@ -2077,8 +2077,9 @@ function addKillfeed(killer,victim,weapon,isHead=false,isNoscope=false){
 }
 function renderKillfeed(){
   const el=$('killfeed');if(!el)return;
-  el.innerHTML=killfeed.map(item=>`<div class="kf"><b>${item.k}</b><span class="w">[${item.w}]</span>${item.ns?'<span class="ns">⚡ NOSCOPE</span>':''}${item.hs?'<span class="ns">🎯</span>':''}<span class="v">${item.v}</span></div>`).join('');
+  el.innerHTML=killfeed.map(item=>`<div class="kf"><b>${item.k}</b><span class="w">[${item.w}]</span>${item.ns?'<span class="ns" title="Ноускоп">🎯</span>':''}${item.hs?'<span class="ns" title="В голову">💀</span>':''}<span class="v">${item.v}</span></div>`).join('');
 }
+
 
 // ===== ПРОВЕРКА ПОПАДАНИЯ ПО ВСЕЙ МОДЕЛЬКЕ ПЕРСОНАЖА (ГОЛОВА + КОРПУС + НОГИ) =====
 function raycastCharacterHit(eye,dir,maxDist,charPos,isCrouching){
