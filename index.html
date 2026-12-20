@@ -1574,56 +1574,90 @@ const MAPS=[
    }
   },
 
-  {id:'mirage',name:'MIRAGE',desc:'Схема CS:GO · закрытые Palace & B Apps · Underpass · Window · зигзаги',
-   sites:[{n:'A',x:12,z:34,y:1.0},{n:'B',x:-38,z:-28,y:1.2}],
-   spT:[[44,-8],[44,0],[44,8],[40,-4],[40,4]],
-   spCT:[[-26,30],[-20,36],[-14,30],[-24,22],[-16,24]],
+   {id:'mirage',name:'MIRAGE',desc:'Полная карта CS2 · 2-этажный Palace · Window · Underpass · B Apps · Market · Jungle',
+   sites:[{n:'A',x:14,z:40,y:1.0},{n:'B',x:-44,z:-34,y:1.2}],
+   spT:[[52,-10],[52,0],[52,10],[48,-5],[48,5]],
+   spCT:[[-32,36],[-24,42],[-16,36],[-28,28],[-18,30]],
+   waypoints:[
+     [42,18],[28,28],[14,40],                  // Маршрут A Ramp -> A Site
+     [48,28],[36,48],[18,46],                  // Маршрут Palace (2 этаж) -> A Site
+     [32,-4],[10,-4],[-2,12],[8,34],           // Маршрут Mid -> Connector -> A Site
+     [24,-34],[-14,-44],[-38,-44],[-44,-34],   // Маршрут T Apps -> B Apartments -> B Site
+     [-18,-12],[-38,-14],[-44,-30]             // Маршрут Underpass -> Market -> B Site
+   ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
-     addW(0,-56,116,3,9);addW(0,56,116,3,9);addW(-56,0,3,116,9);addW(56,0,3,116,9);
+     // Периметр 132x132
+     addW(0,-64,132,3,10);addW(0,64,132,3,10);addW(-64,0,3,132,10);addW(64,0,3,132,10);
 
-     // T Spawn -> Top Mid / A Ramp / T Apps (с зигзагами)
-     addW(30,-22,10,18,5.5);addW(30,14,10,14,5.5);
-     addW(36,2,4,8,3.6); // Зигзаг на выходе с T Spawn
-     addDeco('crate',26,-6,0);addDeco('crate',38,-14,0);
+     // 1. T-SPAWN, PROPS И ВЫХОДЫ НА TOP MID / A RAMP / T APPS
+     addW(36,-26,12,20,6.5);addW(36,16,12,16,6.5);
+     addW(43,2,4,10,4.0); // Зигзаг на выходе с T Spawn
+     addDeco('crate',30,-8,0);addDeco('crate',45,-16,0);
 
-     // A Site: закрытый Palace (2 этаж с крышей), Ramp, Tetris, Sandwich, Triple, Firebox
-     addPlat(32,42,26,12,2.8);addRamp(46,30,8,12,0,2.8,'z+');addW(32,35,20,3,4.2);
-     addRoof(32,42,26,14,5.8); // Крыша над Palace
-     addPlat(12,35,22,22,1.0);addRamp(24,26,8,8,0,1.0,'x-');
-     addPlat(19,21,4,4,2.2);addW(15,20,2.5,3,2.2);
-     addW(10,33,3.5,3.5,3.2);addW(17,45,3,3,2.8);addW(-4,43,6,6,4.2);
-     addDeco('crate',12,36,1.0);addDeco('crate',6,28,1.0);addDeco('crate',18,38,1.0);
+     // 2. A SITE: ДВУХЭТАЖНЫЙ ЗАКРЫТЫЙ PALACE, A RAMP, TETRIS, SANDWICH, TRIPLE, FIREBOX, TICKET
+     addPlat(36,50,32,14,2.8);             // Второй этаж Palace (Дворец)
+     addRamp(54,34,10,16,0,2.8,'z+');      // Лестница в Palace со стороны T
+     addW(36,42,24,3,4.2);                 // Перила/стена балкона Palace (оставлен выход на A!)
+     addRoof(36,50,34,16,6.2);             // Крыша над Palace
+     addPlat(14,41,26,26,1.0);             // Основной плент A Site
+     addRamp(28,30,10,10,0,1.0,'x-');      // Выход A Ramp на плент
+     addRoof(36,30,16,12,5.2);             // Потолок над входом в A Ramp
+     addPlat(22,25,4.5,4.5,2.2);           // Укрытие Tetris (можно запрыгнуть!)
+     addW(17,24,2.8,3.5,2.2);              // Стенка Sandwich (Сэндвич)
+     addW(11,39,3.8,3.8,3.4);              // Triple Box (Тройка)
+     addW(20,53,3.5,3.5,3.0);              // Firebox (Ниндзя)
+     addW(-6,50,7,7,4.5);                  // Будка Ticket Booth у CT Spawn
+     addDeco('crate',14,42,1.0);addDeco('crate',7,33,1.0);addDeco('crate',21,44,1.0);
 
-     // Mid: Chair, закрытый Window, Underpass-туннель, Connector, Jungle, Stairs
-     addW(8,-14,16,7,5.5);addW(6,-4,3,3,2.2);
-     addPlat(-7,-2,9,10,2.4);addRamp(-14,6,6,8,0,2.4,'z-');addW(-7,4,9,2,3.4);
-     addRoof(-7,-2,10,12,5.4); // Потолок над Sniper's Nest (Window)
-     addW(4,12,5,14,5.5);addW(-9,16,7,14,5.5);addPlat(-16,-10,8,8,0.8);
-     addRoof(-16,-10,10,10,4.2); // Потолок над Ladder / Underpass
-     addDeco('crate',16,-4,0);addDeco('crate',1,-8,0);addDeco('crate',-15,18,0);
+     // 3. MID: CHAIR, ЗАКРЫТЫЙ WINDOW (SNIPER'S NEST), UNDERPASS, CONNECTOR, JUNGLE, STAIRS
+     addW(10,-16,18,8,6.5);                // Стена Catwalk / Top Mid
+     addW(8,-5,3.2,3.2,2.3);               // Укрытие Chair (Стул)
+     addPlat(-8,-2,10,12,2.4);             // Позиция Sniper's Nest (Window / Окно)
+     addRamp(-16,8,7,10,0,2.4,'z-');       // Подъём в Window из Jungle
+     addW(-8,5,10,2.2,3.5);                // Подоконник Window (можно перепрыгнуть на мид!)
+     addRoof(-8,-2,12,14,5.8);             // Потолок над Window
+     addW(5,15,6,16,6.5);                  // Правая стена Connector
+     addW(-11,19,8,16,6.5);                // Стена Jungle / Stairs
+     addPlat(-2,25,8,6,1.0);               // Позиция Stairs (Ступени между Jungle и A)
+     addPlat(-19,-12,10,10,0.65);          // Подземный туннель Underpass & Ladder Room
+     addRoof(-19,-12,12,12,4.4);           // Потолок над Underpass / Ladder Room
+     addDeco('crate',19,-5,0);addDeco('crate',1,-10,0);addDeco('crate',-18,22,0);
 
-     // B Site: закрытые B Apartments с потолком, Balcony, Van, Bench, Market
-     addPlat(-22,-38,32,10,2.6);addRamp(-4,-38,10,8,0,2.6,'x-');addW(-22,-32,26,3,3.8);
-     addRoof(-20,-38,36,12,5.6); // Крыша над B Apartments и T Apps
-     addW(-14,-40,3,5,4.2); // Зигзаг-перегородка внутри B Apps
-     addPlat(-38,-26,18,18,1.2);addPlat(-44,-16,5,3.5,2.2);
-     addW(-48,-36,6,4,2.8);addW(-18,-18,14,8,5.5);
-     addW(-44,8,14,16,5.5);addW(-30,10,3,6,3.8);
-     addRoof(-44,8,16,18,5.0); // Крыша над Market (Kitchen)
-     addDeco('crate',-37,-26,1.2);addDeco('crate',-32,-21,1.2);addDeco('crate',-42,-31,1.2);
-     addDeco('barrel',22,-6,0);addDeco('door',-36,16,0);
-     addDeco('sign',12,48,'A');addDeco('sign',-38,-46,'B');
+     // 4. B SITE: ДЛИННЫЕ ЗАКРЫТЫЕ B APARTMENTS, BALCONY, VAN, BENCH, ARCHES, MARKET (KITCHEN)
+     addPlat(-24,-46,42,12,2.6);           // Второй этаж B Apartments (длинный коридор)
+     addRamp(2,-46,12,10,0,2.6,'x-');      // Подъём из T Apartments в B Apps
+     addW(-24,-39,34,3,3.9);               // Стена с окнами в B Apartments (выход на Balcony открыт)
+     addRoof(-22,-46,46,14,6.0);           // ПОТОЛОК над всеми B Apartments!
+     addW(-15,-48,3.5,6,4.5);              // Зигзаг-перегородка внутри B Apps
+     addPlat(-44,-32,22,22,1.2);           // Основной плент B Site
+     addPlat(-51,-20,5.5,4,2.3);           // Фургон Van (можно запрыгнуть на балкон!)
+     addW(-56,-42,7,4.5,3.0);              // Позиция Bench (Лавка)
+     addW(-20,-22,16,9,6.5);               // Центральная стена Short / Arches
+     addW(-51,10,16,18,6.5);               // Здание Market (Магазин / Кухня)
+     addW(-35,12,3.5,7,4.0);               // Прилавок внутри Market
+     addRoof(-51,10,18,20,5.2);            // Крыша над Market
+     addDeco('crate',-43,-32,1.2);addDeco('crate',-37,-25,1.2);addDeco('crate',-49,-38,1.2);
+     addDeco('barrel',26,-8,0);addDeco('door',-42,19,0);
+     addDeco('sign',14,56,'A');addDeco('sign',-44,-54,'B');
    }
   },
-  {id:'mirage_xmas',name:'MIRAGE 🎄',desc:'Новогодний Mirage · снег, сугробы, закрытые туннели и все позиции',
-   sites:[{n:'A',x:12,z:34,y:1.0},{n:'B',x:-38,z:-28,y:1.2}],
-   spT:[[44,-8],[44,0],[44,8],[40,-4],[40,4]],
-   spCT:[[-26,30],[-20,36],[-14,30],[-24,22],[-16,24]],
+  {id:'mirage_xmas',name:'MIRAGE 🎄',desc:'Новогодний Mirage CS2 · снег, сугробы, ёлки и все позиции 1 в 1',
+   sites:[{n:'A',x:14,z:40,y:1.0},{n:'B',x:-44,z:-34,y:1.2}],
+   spT:[[52,-10],[52,0],[52,10],[48,-5],[48,5]],
+   spCT:[[-32,36],[-24,42],[-16,36],[-28,28],[-18,30]],
+   waypoints:[
+     [42,18],[28,28],[14,40],
+     [48,28],[36,48],[18,46],
+     [32,-4],[10,-4],[-2,12],[8,34],
+     [24,-34],[-14,-44],[-38,-44],[-44,-34],
+     [-18,-12],[-38,-14],[-44,-30]
+   ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
      MAPS[1].build(addW,addPlat,addRamp,addDeco,addRoof);
-     addDeco('tree',22,0,0);addDeco('tree',-22,20,0);addDeco('tree',12,35,1.0);addDeco('tree',-38,-26,1.2);
+     addDeco('tree',26,0,0);addDeco('tree',-26,24,0);addDeco('tree',14,41,1.0);addDeco('tree',-44,-32,1.2);
    }
   },
+
   {id:'awp_lego',name:'AWP LEGO 1v1',desc:'Дуэльная арена из блоков Lego · зигзаги, мосты, туннель и укрытия',
    sites:[{n:'MID',x:0,z:0,y:1.6}],
    spT:[[0,34],[6,34],[-6,34],[0,32],[4,32]],
