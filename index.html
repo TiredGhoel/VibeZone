@@ -1353,70 +1353,72 @@ function buildKnifeModel(){
     gripSocket.position.set(0,-0.008,-0.095);
     gripSocket.rotation.set(0.35,-0.42,-0.32);
 
-   } else if(kId==='m9'){
-    // НАСТОЯЩИЙ M9 BAYONET КАК НА СКРИНШОТЕ CS:GO / CS2:
-    // Широкий клинок Bowie, пила (зубья) на обухе, прорезь в лезвии, гарда с кольцом и ребристая рукоять
+      } else if(kId==='m9'){
+    // M9 BAYONET КАК НА СКРИНШОТЕ CS2:
+    // В локальных координатах: -Z = вперёд к острию, +Z = назад в кулак, +Y = верхний обух с пилой
     const m9Shape=new T.Shape();
     m9Shape.moveTo(0,-0.026);
-    m9Shape.lineTo(0.26,-0.023);
-    m9Shape.quadraticCurveTo(0.33,-0.012,0.38,0.016); // Остриё с подъёмом
-    m9Shape.quadraticCurveTo(0.31,0.032,0.25,0.026);  // Скос обуха (clip point)
-    // Зубья пилы на обухе (как на скриншоте!)
-    for(let sx=0.23;sx>=0.05;sx-=0.024){
+    m9Shape.lineTo(0.24,-0.023);
+    m9Shape.quadraticCurveTo(0.31,-0.012,0.36,0.014); // Остриё с подъёмом вперёд
+    m9Shape.quadraticCurveTo(0.29,0.032,0.23,0.026);  // Скос обуха (clip point)
+    // Зубья пилы по ВЕРХНЕМУ обуху (как на 2-м скриншоте CS2!)
+    for(let sx=0.21;sx>=0.04;sx-=0.024){
       m9Shape.lineTo(sx,0.021);
       m9Shape.lineTo(sx-0.012,0.031);
     }
     m9Shape.lineTo(0,0.026);
 
-    // Прямоугольная прорезь у острия (отверстие для стыковки с ножнами)
+    // Прямоугольная прорезь у острия
     const hole=new T.Path();
-    hole.moveTo(0.21,-0.006);hole.lineTo(0.255,-0.006);
-    hole.lineTo(0.255,0.007);hole.lineTo(0.21,0.007);
+    hole.moveTo(0.195,-0.005);hole.lineTo(0.24,-0.005);
+    hole.lineTo(0.24,0.007);hole.lineTo(0.195,0.007);
     m9Shape.holes.push(hole);
 
     const m9Geo=new T.ExtrudeGeometry(m9Shape,{depth:0.008,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.0035,bevelThickness:0.0035});
     const blade=new T.Mesh(m9Geo,bladeMat);
+    // rotation.y = +Math.PI/2 направляет ось +X формы строго вперёд по -Z (из кулака!), а +Y остаётся сверху!
     blade.rotation.y=Math.PI/2;
-    blade.rotation.z=Math.PI; // Разворачиваем зубьями вниз-вперёд как на референсе
-    blade.position.set(0.004,0.012,-0.078);
+    blade.position.set(-0.004,0.014,-0.072);
     bladeGrp.add(blade);
 
     // Дол (кровосток) вдоль клинка
-    const fuller=new T.Mesh(new T.BoxGeometry(0.011,0.008,0.18),accentMat);
-    fuller.position.set(0,0.014,-0.175);
+    const fuller=new T.Mesh(new T.BoxGeometry(0.011,0.008,0.16),accentMat);
+    fuller.position.set(0,0.014,-0.165);
     bladeGrp.add(fuller);
 
-    // Характерная гарда M9 со ствольным кольцом сверху
-    const guard=new T.Mesh(new T.BoxGeometry(0.018,0.092,0.018),bladeMat);
-    guard.position.set(0,0.016,-0.076);
+    // Гарда M9 и верхнее ствольное кольцо (упирается в переднюю часть кулака)
+    const guard=new T.Mesh(new T.BoxGeometry(0.018,0.088,0.018),bladeMat);
+    guard.position.set(0,0.014,-0.072);
     bladeGrp.add(guard);
 
-    const muzzleRing=new T.Mesh(new T.TorusGeometry(0.015,0.0045,10,20),bladeMat);
-    muzzleRing.position.set(0,0.054,-0.076);
+    const muzzleRing=new T.Mesh(new T.TorusGeometry(0.014,0.0045,10,20),bladeMat);
+    muzzleRing.position.set(0,0.052,-0.072);
     bladeGrp.add(muzzleRing);
 
-    // Ребристая чёрная рукоять и металлическое навершие в ладони
-    const handle=new T.Mesh(new T.CylinderGeometry(0.019,0.021,0.16,14),handleMat);
+    // Чёрная ребристая рукоять внутри сжатых пальцев (+Z назад в ладонь) и металлическое навершие сзади
+    const handle=new T.Mesh(new T.CylinderGeometry(0.019,0.021,0.15,14),handleMat);
     handle.rotation.x=Math.PI/2;
-    handle.position.set(0,0.004,0.012);
+    handle.position.set(0,0.002,0.008);
     bladeGrp.add(handle);
 
     const pommel=new T.Mesh(new T.CylinderGeometry(0.023,0.023,0.016,14),bladeMat);
     pommel.rotation.x=Math.PI/2;
-    pommel.position.set(0,0.004,0.095);
+    pommel.position.set(0,0.002,0.088);
     bladeGrp.add(pommel);
 
-        // M9 Bayonet выше в кадре и развёрнут остриём влево к центру экрана как в CS:GO / CS2
+    // Точный ракурс как на 2-м скриншоте CS2:
+    // Правая рука внизу справа сжимает рукоять, клинок смотрит влево-вверх под ~60° к центру экрана
     if(rArm){
-      rArm.position.set(0.04,0.015,-0.16);
-      rArm.rotation.set(0.24,0.48,-0.42);
+      rArm.position.set(0.06,-0.015,-0.15);
+      rArm.rotation.set(0.22,0.62,-0.38);
     }
     if(lArm){
-      lArm.position.set(-0.34,-0.015,-0.25);
-      lArm.rotation.set(0.1,-0.22,0.24);
+      lArm.position.set(-0.32,-0.035,-0.25);
+      lArm.rotation.set(0.08,-0.22,0.22);
     }
-    gripSocket.position.set(-0.01,-0.008,-0.108);
-    gripSocket.rotation.set(-0.12,-0.68,0.36);
+    gripSocket.position.set(-0.005,-0.012,-0.105);
+    gripSocket.rotation.set(0.18,0.42,0.28);
+
 
 
   } else if(kId==='flip'||kId==='falchion'){
