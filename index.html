@@ -2265,7 +2265,272 @@ function damageBot(b,dmg,wName,isHead,killerName,isNoscope=false){
   }
 }
 
-// ===== ПОКАДРОВЫЙ 60FPS КОНТРОЛЛЕР АНИМАЦИЙ CS2 (КЛЮЧЕВЫЕ КАДРЫ + СГЛАЖИВАНИЕ) =====
+// ===== ПОКАДРОВЫЙ 60FPS КОНТРОЛЛЕР АНИМАЦИЙ CS2 (РАЗДЕЛЬНЫЕ СУСТАВЫ РУК И ПАЛЬЦЕВ) =====
+const CS2_BF_INSPECT2={
+  hL:[[0,0],[0.10,-2.15],[0.22,0.35],[0.36,-2.35],[0.52,1.85],[0.68,-2.1],[0.82,1.4],[0.93,-0.35],[1,0]],
+  hR:[[0,0],[0.10,2.15],[0.22,-0.35],[0.36,2.35],[0.52,-1.85],[0.68,2.1],[0.82,-1.4],[0.93,0.35],[1,0]],
+  spinZ:[[0,0],[0.16,0.8],[0.40,Math.PI*2],[0.68,Math.PI*4],[0.88,Math.PI*6-0.25],[1,Math.PI*6]],
+  spinX:[[0,0],[0.25,0.45],[0.55,-0.35],[0.82,0.3],[1,0]],
+  wristX:[[0,0],[0.15,0.38],[0.5,0.26],[0.85,0.38],[1,0]],
+  wristY:[[0,0],[0.15,0.92],[0.5,0.68],[0.85,0.95],[1,0]],
+  wristZ:[[0,0],[0.15,0.48],[0.5,0.78],[0.85,0.38],[1,0]],
+  fingerOpen:[[0,0],[0.12,0.85],[0.78,0.85],[0.92,0.15],[1,0]]
+};
+
+const CS2_KARA_INSPECT2={
+  ringSpin:[[0,0],[0.15,-0.35],[0.85,Math.PI*2],[1,Math.PI*2]],
+  tiltX:[[0,0],[0.15,0.38],[0.5,0.25],[0.85,0.35],[1,0]],
+  wristY:[[0,0],[0.15,0.68],[0.5,0.52],[0.85,0.72],[1,0]],
+  wristZ:[[0,0],[0.2,0.28],[0.6,-0.22],[0.88,0.18],[1,0]],
+  fingerOpen:[[0,0],[0.15,0.75],[0.75,0.75],[0.9,0],[1,0]]
+};
+
+function setHandFingers(root,side,openAmount,indexLock=false){
+  const fGrp=root.getObjectByName('fingers'+side);
+  if(!fGrp)return;
+  const base=fGrp.userData.baseCurl||0.85;
+  for(let i=0;i<4;i++){
+    const f=fGrp.getObjectByName('f_'+side+'_'+i);
+    if(!f)continue;
+    const amt=(indexLock&&i===0)?0.12:(openAmount*(0.85+i*0.08));
+    f.rotation.x=Math.max(0.05,base-amt);
+  }
+  const th=root.getObjectByName('thumb'+side);
+  if(th)th.rotation.x=0.28-openAmount*0.35;
+}
+
+function updC(dt){
+  if(!wg||!pl)return;
+  const lerp=1-Math.exp(-24*dt);
+  const spd=Math.hypot(pl.vx||0,pl.vz||0);
+  const moving=spd>0.25&&!pl.d;
+
+  if(moving){
+    animState.bobT+=dt*(crouch>0.5?6.5:10.5);
+    animState.bobAmt+=(1-animState.bobAmt)*(1-Math.exp(-10*dt));
+  } else {
+    animState.bobAmt+=(0-animState.bobAmt)*(1-Math.exp(-8*dt));
+  }
+  const bobX=Math.cos(animState.bobT*0.5)*0.011*animState.bobAmt;
+  const bobY=Math.abs(Math.sin(animState.bobT))*0.013*animState.bobAmt;
+
+  if(pl.kick>0)pl.kick=Math.max(0,pl.kick-dt*4.6);
+  const kickCurve=Math.sin(pl.kick*Math.PI);
+
+  const activeRoot=wgKnife||wgGun;
+  const armL=activeRoot?activeRoot.getObjectByName('armL'):null;
+  const armR=activeRoot?activeRoot.getObjectByName('armR'):null;
+  const wristR=activeRoot?activeRoot.getObjectByName('wristR'):null;
+
+  if(armL&&armL.userData.basePos===undefined){
+    armL.userData.basePos=armL.position.clone();
+    armL.userData.baseRot=armL.rotation.clone();
+  }
+  if(armR&&armR.userData.basePos===undefined){
+    armR.userData.basePos=armR.position.clone();
+    armR.userData.baseRot=armR.rotation.clone();
+  }
+
+  let rFingerOpen=0,lFingerOpen=0,indexLock=false;
+  let lShiftX=0,lShiftY=0,lShiftZ=0,lRotX=0,lRotY=0,lRotZ=0;
+  let rShiftX=0,rShiftY=0,rShiftZ=0,rWristX=0,rWristY=0,rWristZ=0;
+
+  if(armL&&!W[pl.w]){
+    lShiftY+=Math.sin(animState.bobT)*0.014*animState.bobAmt+Math.sin(performance.now()*0.003)*0.003;
+    lShiftZ+=Math.cos(animState.bobT*0.5)*0.018*animState.bobAmt;
+    lRotX+=Math.sin(animState.bobT)*0.05*animState.bobAmt;
+    lFingerOpen=0.12+Math.sin(performance.now()*0.0025)*0.06;
+  }
+
+  let drawY=0,drawRZ=0;
+  if(animState.drawT>0){
+    animState.drawT=Math.max(0,animState.drawT-dt);
+    const tDraw=1-(animState.drawT/Math.max(0.01,animState.drawDur));
+    const dp=1-easeOutCubic(tDraw);
+    drawY=dp*0.18;
+    drawRZ=dp*0.42;
+
+    if(!W[pl.w]&&wgKnife){
+      const bladeGrp=wgKnife.getObjectByName('knifeBladeGrp');
+      const kId=cu.knife||'karambit';
+      lShiftY-=dp*0.14;
+      lShiftZ+=dp*0.16;
+      lFingerOpen=Math.max(lFingerOpen,dp*0.65);
+
+      if(bladeGrp&&kId==='karambit'){
+        bladeGrp.rotation.z=(1-easeOutCubic(tDraw))*Math.PI*2;
+        rFingerOpen=Math.sin(tDraw*Math.PI)*0.75;
+        indexLock=true;
+      } else if(kId==='butterfly'){
+        const hL=wgKnife.getObjectByName('bf_hL'),hR=wgKnife.getObjectByName('bf_hR');
+        const fan=evalKeys([[0,2.4],[0.35,-1.5],[0.7,0.8],[1,0]],tDraw);
+        if(hL)hL.rotation.y=fan;
+        if(hR)hR.rotation.y=-fan;
+        if(bladeGrp)bladeGrp.rotation.z=(1-easeOutCubic(tDraw))*Math.PI*2;
+        rFingerOpen=Math.sin(tDraw*Math.PI)*0.8;
+        rWristZ=Math.sin(tDraw*Math.PI)*0.45;
+      } else if(bladeGrp){
+        bladeGrp.rotation.x=(1-easeOutCubic(tDraw))*Math.PI*2;
+        bladeGrp.position.y=Math.sin(tDraw*Math.PI)*0.07;
+        rFingerOpen=Math.sin(tDraw*Math.PI)*0.85;
+        rWristX=-Math.sin(tDraw*Math.PI)*0.35;
+      }
+    }
+  }
+
+  if(!W[pl.w]&&pl.kick>0){
+    rShiftZ-=kickCurve*0.16;
+    rShiftX-=kickCurve*0.06;
+    rWristX-=kickCurve*0.42;
+    rWristY+=kickCurve*0.25;
+    lShiftZ+=kickCurve*0.12;
+    lRotX+=kickCurve*0.22;
+    lFingerOpen=Math.max(lFingerOpen,kickCurve*0.45);
+  }
+
+  let rlPitch=0,rlRoll=0,rlY=0;
+  if(pl.rl&&wgGun){
+    const rp=1-(pl.rlt/Math.max(0.01,pl.rlDur||1.5));
+    rlPitch=evalKeys([[0,0],[0.15,0.34],[0.55,0.28],[0.75,0.42],[0.9,0.25],[1,0]],rp);
+    rlRoll=evalKeys([[0,0],[0.15,0.45],[0.55,0.38],[0.75,-0.52],[0.9,-0.35],[1,0]],rp);
+    rlY=evalKeys([[0,0],[0.2,0.06],[0.55,0.04],[0.75,0.02],[1,0]],rp);
+
+    const mag=wgGun.getObjectByName('gunMag');
+    if(mag){
+      if(mag.userData.baseY===undefined)mag.userData.baseY=mag.position.y;
+      const magOff=evalKeys([[0,0],[0.12,0],[0.28,0.22],[0.45,0.22],[0.6,0],[1,0]],rp);
+      mag.position.y=mag.userData.baseY-magOff;
+    }
+
+    const bolt=wgGun.getObjectByName('gunBolt');
+    if(bolt){
+      if(bolt.userData.baseZ===undefined)bolt.userData.baseZ=bolt.position.z;
+      const boltPull=evalKeys([[0,0],[0.7,0],[0.8,0.085],[0.9,0],[1,0]],rp);
+      bolt.position.z=bolt.userData.baseZ+boltPull;
+    }
+
+    lShiftY-=evalKeys([[0,0],[0.25,0.18],[0.55,0],[1,0]],rp);
+    lShiftZ+=evalKeys([[0,0],[0.68,0],[0.8,0.16],[0.92,0],[1,0]],rp);
+    lFingerOpen=evalKeys([[0,0],[0.2,0.65],[0.55,0],[0.72,0.5],[0.9,0],[1,0]],rp);
+  } else if(wgGun){
+    const mag=wgGun.getObjectByName('gunMag');
+    if(mag&&mag.userData.baseY!==undefined)mag.position.y+=(mag.userData.baseY-mag.position.y)*lerp;
+    const bolt=wgGun.getObjectByName('gunBolt');
+    if(bolt&&bolt.userData.baseZ!==undefined)bolt.position.z+=(bolt.userData.baseZ-bolt.position.z)*lerp;
+  }
+
+  let targetRX=0,targetRY=0,targetRZ=0,inspShiftX=0,inspShiftY=0;
+  if(animState.inspT>0){
+    animState.inspT=Math.max(0,animState.inspT-dt);
+    const p=1-(animState.inspT/Math.max(0.01,animState.inspDur));
+    const inOut=smoothstep(Math.min(1,p*5))*smoothstep(Math.min(1,(1-p)*5));
+    const kId=cu.knife||'karambit';
+
+    if(!W[pl.w]&&wgKnife){
+      const bladeGrp=wgKnife.getObjectByName('knifeBladeGrp');
+      lShiftX+=inOut*0.06;
+      lShiftY+=inOut*0.035;
+      lRotY+=inOut*0.18;
+      lFingerOpen=Math.max(lFingerOpen,inOut*0.35);
+
+      if(kId==='karambit'){
+        targetRX=evalKeys(CS2_KARA_INSPECT2.tiltX,p);
+        targetRY=evalKeys(CS2_KARA_INSPECT2.wristY,p);
+        targetRZ=evalKeys(CS2_KARA_INSPECT2.wristZ,p);
+        rFingerOpen=evalKeys(CS2_KARA_INSPECT2.fingerOpen,p);
+        indexLock=true;
+        if(bladeGrp){
+          bladeGrp.rotation.z=evalKeys(CS2_KARA_INSPECT2.ringSpin,p);
+          bladeGrp.rotation.x=inOut*0.2;
+        }
+      } else if(kId==='butterfly'){
+        const hL=wgKnife.getObjectByName('bf_hL'),hR=wgKnife.getObjectByName('bf_hR');
+        if(hL)hL.rotation.y=evalKeys(CS2_BF_INSPECT2.hL,p);
+        if(hR)hR.rotation.y=evalKeys(CS2_BF_INSPECT2.hR,p);
+        if(bladeGrp){
+          bladeGrp.rotation.z=evalKeys(CS2_BF_INSPECT2.spinZ,p);
+          bladeGrp.rotation.x=evalKeys(CS2_BF_INSPECT2.spinX,p);
+        }
+        rFingerOpen=evalKeys(CS2_BF_INSPECT2.fingerOpen,p);
+        targetRX=evalKeys(CS2_BF_INSPECT2.wristX,p);
+        targetRY=evalKeys(CS2_BF_INSPECT2.wristY,p);
+        targetRZ=evalKeys(CS2_BF_INSPECT2.wristZ,p);
+      } else {
+        targetRX=evalKeys([[0,0],[0.18,0.22],[0.5,0.16],[0.82,0.24],[1,0]],p);
+        targetRY=evalKeys([[0,0],[0.2,0.65],[0.45,0.58],[0.65,-0.38],[0.88,-0.32],[1,0]],p);
+        targetRZ=evalKeys([[0,0],[0.2,-0.35],[0.45,-0.3],[0.65,0.48],[0.88,0.42],[1,0]],p);
+        rFingerOpen=evalKeys([[0,0],[0.48,0],[0.56,0.45],[0.66,0],[1,0]],p);
+        if(bladeGrp){
+          bladeGrp.rotation.z=evalKeys([[0,0],[0.2,0.25],[0.45,0.2],[0.65,-2.35],[0.88,-2.2],[1,0]],p);
+          bladeGrp.rotation.x=0;
+          bladeGrp.position.y=0;
+        }
+      }
+      inspShiftX=-inOut*0.065;
+      inspShiftY=inOut*0.05;
+    } else if(W[pl.w]){
+      targetRX=evalKeys(CS2_GUN_INSPECT.pitch,p);
+      targetRY=evalKeys(CS2_GUN_INSPECT.yaw,p);
+      targetRZ=evalKeys(CS2_GUN_INSPECT.roll,p);
+      inspShiftX=-inOut*0.07;
+      inspShiftY=inOut*0.045;
+    }
+  } else if(wgKnife&&animState.drawT<=0){
+    const bladeGrp=wgKnife.getObjectByName('knifeBladeGrp');
+    if(bladeGrp){
+      bladeGrp.rotation.x+=(0-bladeGrp.rotation.x)*lerp;
+      bladeGrp.rotation.y+=(0-bladeGrp.rotation.y)*lerp;
+      bladeGrp.rotation.z+=(0-bladeGrp.rotation.z)*lerp;
+    }
+    const hL=wgKnife.getObjectByName('bf_hL'),hR=wgKnife.getObjectByName('bf_hR');
+    if(hL)hL.rotation.y+=(0-hL.rotation.y)*lerp;
+    if(hR)hR.rotation.y+=(0-hR.rotation.y)*lerp;
+  }
+
+  if(activeRoot){
+    setHandFingers(activeRoot,'R',rFingerOpen,indexLock);
+    setHandFingers(activeRoot,'L',lFingerOpen,false);
+  }
+  if(armL&&armL.userData.basePos){
+    armL.position.x+=(armL.userData.basePos.x+lShiftX-armL.position.x)*lerp;
+    armL.position.y+=(armL.userData.basePos.y+lShiftY-armL.position.y)*lerp;
+    armL.position.z+=(armL.userData.basePos.z+lShiftZ-armL.position.z)*lerp;
+    armL.rotation.x+=(armL.userData.baseRot.x+lRotX-armL.rotation.x)*lerp;
+    armL.rotation.y+=(armL.userData.baseRot.y+lRotY-armL.rotation.y)*lerp;
+    armL.rotation.z+=(armL.userData.baseRot.z+lRotZ-armL.rotation.z)*lerp;
+  }
+  if(armR&&armR.userData.basePos){
+    armR.position.x+=(armR.userData.basePos.x+rShiftX-armR.position.x)*lerp;
+    armR.position.y+=(armR.userData.basePos.y+rShiftY-armR.position.y)*lerp;
+    armR.position.z+=(armR.userData.basePos.z+rShiftZ-armR.position.z)*lerp;
+  }
+  if(wristR){
+    wristR.rotation.x+=(rWristX-wristR.rotation.x)*lerp;
+    wristR.rotation.y+=(rWristY-wristR.rotation.y)*lerp;
+    wristR.rotation.z+=(rWristZ-wristR.rotation.z)*lerp;
+  }
+
+  const goalX=(scoped?0:0.23)+bobX+inspShiftX;
+  const goalY=(scoped?-0.5:-0.21)-bobY-drawY-rlY+inspShiftY;
+  const goalZ=-0.12+(W[pl.w]?kickCurve*0.065:0);
+
+  wg.position.x+=(goalX-wg.position.x)*lerp;
+  wg.position.y+=(goalY-wg.position.y)*lerp;
+  wg.position.z+=(goalZ-wg.position.z)*lerp;
+
+  const finalRX=targetRX+rlPitch+(W[pl.w]?kickCurve*0.16:0);
+  const finalRY=targetRY;
+  const finalRZ=targetRZ+drawRZ+rlRoll;
+
+  animState.smoothRX+=(finalRX-animState.smoothRX)*lerp;
+  animState.smoothRY+=(finalRY-animState.smoothRY)*lerp;
+  animState.smoothRZ+=(finalRZ-animState.smoothRZ)*lerp;
+
+  wg.rotation.set(animState.smoothRX,animState.smoothRY,animState.smoothRZ);
+}
+
+// ===== СТАРАЯ ВЕРСИЯ (ОТКЛЮЧЕНА) =====
+
 function smoothstep(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 function easeOutCubic(t){t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)}
 
@@ -2309,7 +2574,8 @@ const CS2_GUN_INSPECT={
   roll:[[0,0],[0.18,-0.48],[0.45,-0.42],[0.68,0.52],[0.88,0.45],[1,0]]
 };
 
-function updC(dt){
+function updC_old(dt){
+
   if(!wg||!pl)return;
   const lerp=1-Math.exp(-24*dt);
   const spd=Math.hypot(pl.vx||0,pl.vz||0);
