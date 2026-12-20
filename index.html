@@ -2146,13 +2146,49 @@ function damageBot(b,dmg,wName,isHead,killerName,isNoscope=false){
   }
 }
 
-// ===== ПЛАВНЫЙ 60FPS КОНТРОЛЛЕР АНИМАЦИЙ НОЖЕЙ И ОРУЖИЯ (updC) =====
+// ===== ПОКАДРОВЫЙ 60FPS КОНТРОЛЛЕР АНИМАЦИЙ CS2 (КЛЮЧЕВЫЕ КАДРЫ + СГЛАЖИВАНИЕ) =====
 function smoothstep(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 function easeOutCubic(t){t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)}
 
+function evalKeys(keys,t){
+  if(t<=keys[0][0])return keys[0][1];
+  const last=keys[keys.length-1];
+  if(t>=last[0])return last[1];
+  for(let i=0;i<keys.length-1;i++){
+    const [t0,v0]=keys[i],[t1,v1]=keys[i+1];
+    if(t>=t0&&t<=t1){
+      const k=smoothstep((t-t0)/(t1-t0));
+      return v0+(v1-v0)*k;
+    }
+  }
+  return last[1];
+}
+
+const CS2_BF_INSPECT={
+  hL:[[0,0],[0.12,-1.65],[0.28,0.45],[0.45,-1.85],[0.65,1.55],[0.82,-1.4],[0.92,0.2],[1,0]],
+  hR:[[0,0],[0.12,1.65],[0.28,-0.45],[0.45,1.85],[0.65,-1.55],[0.82,1.4],[0.92,-0.2],[1,0]],
+  spinZ:[[0,0],[0.18,0.6],[0.45,Math.PI*2],[0.78,Math.PI*4],[0.92,Math.PI*4-0.2],[1,Math.PI*4]],
+  wristX:[[0,0],[0.15,0.32],[0.5,0.22],[0.85,0.35],[1,0]],
+  wristY:[[0,0],[0.15,0.85],[0.5,0.65],[0.85,0.9],[1,0]],
+  wristZ:[[0,0],[0.15,0.45],[0.5,0.75],[0.85,0.35],[1,0]]
+};
+
+const CS2_KARA_INSPECT={
+  ringSpin:[[0,0],[0.14,-0.6],[0.38,Math.PI*2],[0.65,Math.PI*4],[0.88,Math.PI*6],[1,Math.PI*6]],
+  tiltX:[[0,0],[0.15,0.38],[0.5,0.25],[0.85,0.35],[1,0]],
+  wristY:[[0,0],[0.15,0.68],[0.5,0.52],[0.85,0.72],[1,0]],
+  wristZ:[[0,0],[0.2,0.28],[0.6,-0.22],[0.88,0.18],[1,0]]
+};
+
+const CS2_GUN_INSPECT={
+  yaw:[[0,0],[0.18,0.92],[0.42,0.85],[0.65,-0.55],[0.85,-0.48],[1,0]],
+  pitch:[[0,0],[0.18,0.28],[0.5,0.18],[0.75,0.32],[1,0]],
+  roll:[[0,0],[0.18,-0.48],[0.45,-0.42],[0.68,0.52],[0.88,0.45],[1,0]]
+};
+
 function updC(dt){
   if(!wg||!pl)return;
-  const lerp=1-Math.exp(-22*dt);
+  const lerp=1-Math.exp(-24*dt);
   const spd=Math.hypot(pl.vx||0,pl.vz||0);
   const moving=spd>0.25&&!pl.d;
 
@@ -2171,17 +2207,23 @@ function updC(dt){
   let drawY=0,drawRZ=0;
   if(animState.drawT>0){
     animState.drawT=Math.max(0,animState.drawT-dt);
-    const dp=1-easeOutCubic(1-(animState.drawT/Math.max(0.01,animState.drawDur)));
-    drawY=dp*0.18;
-    drawRZ=dp*0.48;
+    const tDraw=1-(animState.drawT/Math.max(0.01,animState.drawDur));
+    const dp=1-easeOutCubic(tDraw);
+    drawY=dp*0.2;
+    drawRZ=dp*0.52;
     if(!W[pl.w]&&wgKnife){
       const bladeGrp=wgKnife.getObjectByName('knifeBladeGrp');
       const kId=cu.knife||'karambit';
-      if(bladeGrp&&kId==='karambit')bladeGrp.rotation.z=dp*Math.PI*2;
-      if(kId==='butterfly'){
+      if(bladeGrp&&kId==='karambit'){
+        bladeGrp.rotation.z=(1-easeOutCubic(tDraw))*Math.PI*4;
+      } else if(kId==='butterfly'){
         const hL=wgKnife.getObjectByName('bf_hL'),hR=wgKnife.getObjectByName('bf_hR');
-        if(hL)hL.rotation.y=Math.sin(dp*Math.PI*2)*1.4;
-        if(hR)hR.rotation.y=-Math.sin(dp*Math.PI*2)*1.4;
+        const fan=evalKeys([[0,2.4],[0.35,-1.5],[0.7,0.8],[1,0]],tDraw);
+        if(hL)hL.rotation.y=fan;
+        if(hR)hR.rotation.y=-fan;
+        if(bladeGrp)bladeGrp.rotation.z=(1-easeOutCubic(tDraw))*Math.PI*2;
+      } else if(bladeGrp){
+        bladeGrp.rotation.x=Math.sin(tDraw*Math.PI)*Math.PI*2;
       }
     }
   }
@@ -2189,50 +2231,84 @@ function updC(dt){
   let rlPitch=0,rlRoll=0,rlY=0;
   if(pl.rl&&wgGun){
     const rp=1-(pl.rlt/Math.max(0.01,pl.rlDur||1.5));
-    const rEnv=smoothstep(Math.sin(rp*Math.PI));
-    rlPitch=rEnv*0.32;rlRoll=rEnv*0.42;rlY=rEnv*0.06;
+    rlPitch=evalKeys([[0,0],[0.15,0.34],[0.55,0.28],[0.75,0.42],[0.9,0.25],[1,0]],rp);
+    rlRoll=evalKeys([[0,0],[0.15,0.45],[0.55,0.38],[0.75,-0.52],[0.9,-0.35],[1,0]],rp);
+    rlY=evalKeys([[0,0],[0.2,0.06],[0.55,0.04],[0.75,0.02],[1,0]],rp);
+
     const mag=wgGun.getObjectByName('gunMag');
     if(mag){
       if(mag.userData.baseY===undefined)mag.userData.baseY=mag.position.y;
-      const magDrop=rp<0.5?smoothstep(rp*2):smoothstep((1-rp)*2);
-      mag.position.y=mag.userData.baseY-magDrop*0.18;
+      const magOff=evalKeys([[0,0],[0.12,0],[0.28,0.22],[0.45,0.22],[0.6,0],[1,0]],rp);
+      mag.position.y=mag.userData.baseY-magOff;
+    }
+
+    const bolt=wgGun.getObjectByName('gunBolt');
+    if(bolt){
+      if(bolt.userData.baseZ===undefined)bolt.userData.baseZ=bolt.position.z;
+      const boltPull=evalKeys([[0,0],[0.7,0],[0.8,0.085],[0.9,0],[1,0]],rp);
+      bolt.position.z=bolt.userData.baseZ+boltPull;
+    }
+
+    const armL=wgGun.getObjectByName('armL');
+    if(armL){
+      if(armL.userData.baseY===undefined)armL.userData.baseY=armL.position.y;
+      if(armL.userData.baseZ===undefined)armL.userData.baseZ=armL.position.z;
+      const handMag=evalKeys([[0,0],[0.25,0.16],[0.55,0],[1,0]],rp);
+      const handBolt=evalKeys([[0,0],[0.68,0],[0.8,0.14],[0.92,0],[1,0]],rp);
+      armL.position.y=armL.userData.baseY-handMag+handBolt*0.5;
+      armL.position.z=armL.userData.baseZ+handBolt*0.9;
     }
   } else if(wgGun){
     const mag=wgGun.getObjectByName('gunMag');
     if(mag&&mag.userData.baseY!==undefined)mag.position.y+=(mag.userData.baseY-mag.position.y)*lerp;
+    const bolt=wgGun.getObjectByName('gunBolt');
+    if(bolt&&bolt.userData.baseZ!==undefined)bolt.position.z+=(bolt.userData.baseZ-bolt.position.z)*lerp;
+    const armL=wgGun.getObjectByName('armL');
+    if(armL&&armL.userData.baseY!==undefined){
+      armL.position.y+=(armL.userData.baseY-armL.position.y)*lerp;
+      armL.position.z+=(armL.userData.baseZ-armL.position.z)*lerp;
+    }
   }
 
   let targetRX=0,targetRY=0,targetRZ=0,inspShiftX=0,inspShiftY=0;
   if(animState.inspT>0){
     animState.inspT=Math.max(0,animState.inspT-dt);
     const p=1-(animState.inspT/Math.max(0.01,animState.inspDur));
-    const inOut=smoothstep(Math.min(1,p*4.5))*smoothstep(Math.min(1,(1-p)*4.5));
+    const inOut=smoothstep(Math.min(1,p*5))*smoothstep(Math.min(1,(1-p)*5));
     const kId=cu.knife||'karambit';
 
     if(!W[pl.w]&&wgKnife){
       const bladeGrp=wgKnife.getObjectByName('knifeBladeGrp');
       if(kId==='karambit'){
-        targetRX=inOut*0.26;targetRY=inOut*0.55;
+        targetRX=evalKeys(CS2_KARA_INSPECT.tiltX,p);
+        targetRY=evalKeys(CS2_KARA_INSPECT.wristY,p);
+        targetRZ=evalKeys(CS2_KARA_INSPECT.wristZ,p);
         if(bladeGrp){
-          bladeGrp.rotation.z=smoothstep(p)*Math.PI*4;
-          bladeGrp.rotation.x=inOut*0.22;
+          bladeGrp.rotation.z=evalKeys(CS2_KARA_INSPECT.ringSpin,p);
+          bladeGrp.rotation.x=inOut*0.2;
         }
       } else if(kId==='butterfly'){
         const hL=wgKnife.getObjectByName('bf_hL'),hR=wgKnife.getObjectByName('bf_hR');
-        const flap=Math.sin(p*Math.PI*3)*1.35*inOut;
-        if(hL)hL.rotation.y=flap;
-        if(hR)hR.rotation.y=-flap;
-        if(bladeGrp)bladeGrp.rotation.z=Math.sin(p*Math.PI*2)*0.95*inOut;
-        targetRX=inOut*0.18;targetRY=inOut*0.78;targetRZ=inOut*0.48;
+        if(hL)hL.rotation.y=evalKeys(CS2_BF_INSPECT.hL,p);
+        if(hR)hR.rotation.y=evalKeys(CS2_BF_INSPECT.hR,p);
+        if(bladeGrp)bladeGrp.rotation.z=evalKeys(CS2_BF_INSPECT.spinZ,p);
+        targetRX=evalKeys(CS2_BF_INSPECT.wristX,p);
+        targetRY=evalKeys(CS2_BF_INSPECT.wristY,p);
+        targetRZ=evalKeys(CS2_BF_INSPECT.wristZ,p);
       } else {
-        targetRX=inOut*0.32;targetRY=Math.sin(p*Math.PI*2)*1.05*inOut;targetRZ=inOut*0.58;
-        if(bladeGrp)bladeGrp.rotation.z=inOut*Math.PI;
+        targetRX=inOut*0.34;
+        targetRY=Math.sin(p*Math.PI*2)*1.1*inOut;
+        targetRZ=inOut*0.6;
+        if(bladeGrp)bladeGrp.rotation.z=smoothstep(p)*Math.PI*2;
       }
-      inspShiftX=-inOut*0.06;inspShiftY=inOut*0.045;
+      inspShiftX=-inOut*0.065;
+      inspShiftY=inOut*0.05;
     } else if(W[pl.w]){
-      const sideWave=Math.sin(p*Math.PI*2);
-      targetRX=inOut*0.24;targetRY=inOut*0.88+sideWave*0.25*inOut;targetRZ=-inOut*0.42;
-      inspShiftX=-inOut*0.065;inspShiftY=inOut*0.04;
+      targetRX=evalKeys(CS2_GUN_INSPECT.pitch,p);
+      targetRY=evalKeys(CS2_GUN_INSPECT.yaw,p);
+      targetRZ=evalKeys(CS2_GUN_INSPECT.roll,p);
+      inspShiftX=-inOut*0.07;
+      inspShiftY=inOut*0.045;
     }
   } else if(wgKnife&&animState.drawT<=0){
     const bladeGrp=wgKnife.getObjectByName('knifeBladeGrp');
