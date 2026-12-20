@@ -1205,131 +1205,160 @@ function buildWeaponModel(w){
   wg.add(wgGun);
 }
 
-// ===== ЗАКРУГЛЁННЫЕ 3D-МОДЕЛИ НОЖЕЙ С ПРИВЯЗКОЙ ВНУТРИ ЛАДОНИ ПРАВОЙ РУКИ =====
+// ===== ТОЧНЫЕ 3D-МОДЕЛИ КЕРАМБИТА И НОЖА-БАБОЧКИ КАК НА РЕФЕРЕНСАХ CS2/CS:GO =====
 function buildKnifeModel(){
   wgKnife=new T.Group();wgGun=null;
   const kId=cu.knife||'karambit';
   const sk=(cu.skins&&cu.skins.knife)||'fade';
   const bladeMat=getSkinMat(sk,'main');
   const accentMat=getSkinMat(sk,'dark');
-  const handleMat=new T.MeshStandardMaterial({color:0x1b1e26,roughness:0.42,metalness:0.35});
-  const metalRingMat=new T.MeshStandardMaterial({color:0xb0b8c8,roughness:0.25,metalness:0.85,emissive:0x222630,emissiveIntensity:0.3});
+  const handleMat=new T.MeshStandardMaterial({color:0x171920,roughness:0.42,metalness:0.35});
+  const metalRingMat=new T.MeshStandardMaterial({color:0xb8c0cc,roughness:0.22,metalness:0.88,emissive:0x222630,emissiveIntensity:0.3});
 
-  const vmLight=new T.PointLight(0xffffff,1.15,1.6);
-  vmLight.position.set(-0.15,0.28,-0.25);
+  const vmLight=new T.PointLight(0xffffff,1.25,1.8);
+  vmLight.position.set(-0.12,0.32,-0.25);
   wgKnife.add(vmLight);
 
   const hands=buildGloveHands('knife');
   wgKnife.add(hands);
 
-  // Привязываем нож прямо в центр сжатой ладони правой руки (armR)
   const rArm=hands.getObjectByName('armR');
   const gripSocket=new T.Group();
-  gripSocket.position.set(0,-0.015,-0.115); // Точный центр кулака
+  gripSocket.position.set(0,-0.012,-0.115);
   (rArm||wgKnife).add(gripSocket);
 
   const bladeGrp=new T.Group();
   bladeGrp.name='knifeBladeGrp';
   gripSocket.add(bladeGrp);
 
-  const bladeExtrude={depth:0.008,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.0035,bevelThickness:0.0035};
-  const gripExtrude={depth:0.02,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:0.008,bevelThickness:0.008};
+  const bladeExtrude={depth:0.007,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.0035,bevelThickness:0.0035};
+  const gripExtrude={depth:0.022,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:0.008,bevelThickness:0.008};
 
   if(kId==='karambit'){
-    // Рукоять лежит строго внутри кулака, кольцо выступает спереди у указательного пальца, клинок загнут влево-вперёд
+    // 1. Эргономичная чёрная рукоять с 3 выемками под пальцы и утолщением у клинка (как на 6-м фото)
     const hShape=new T.Shape();
-    hShape.moveTo(0,0.022);
-    hShape.bezierCurveTo(0.05,0.032,0.11,0.03,0.155,0.012);
-    hShape.quadraticCurveTo(0.165,0,0.152,-0.016);
-    hShape.bezierCurveTo(0.125,-0.007,0.112,-0.007,0.10,-0.019);
-    hShape.bezierCurveTo(0.08,-0.007,0.068,-0.007,0.055,-0.019);
-    hShape.bezierCurveTo(0.035,-0.007,0.022,-0.007,0.005,-0.02);
-    hShape.quadraticCurveTo(-0.006,0,0,0.022);
+    hShape.moveTo(0,0.032);
+    hShape.bezierCurveTo(0.055,0.044,0.125,0.038,0.17,0.015);
+    hShape.quadraticCurveTo(0.18,0,0.168,-0.018);
+    hShape.bezierCurveTo(0.14,-0.008,0.128,-0.008,0.115,-0.021);
+    hShape.bezierCurveTo(0.092,-0.008,0.08,-0.008,0.066,-0.021);
+    hShape.bezierCurveTo(0.042,-0.008,0.028,-0.008,0.008,-0.026);
+    hShape.quadraticCurveTo(-0.008,0,0,0.032);
 
     const gripGeo=new T.ExtrudeGeometry(hShape,gripExtrude);
     const gripMesh=new T.Mesh(gripGeo,handleMat);
     gripMesh.rotation.x=-Math.PI/2;
-    gripMesh.rotation.z=Math.PI/2;
-    gripMesh.position.set(-0.008,0.004,0.065);
+    gripMesh.rotation.y=Math.PI;
+    gripMesh.position.set(0.085,0.005,0.002);
     bladeGrp.add(gripMesh);
 
-    // Кольцо спереди (на указательном пальце)
-    const ring=new T.Mesh(new T.TorusGeometry(0.029,0.0075,16,32),bladeMat);
+    // 2. Кольцо керамбита СЛЕВА (перед указательным пальцем как на 3-м фото CS:GO) + заострённый выступ
+    const ring=new T.Mesh(new T.TorusGeometry(0.031,0.008,16,32),bladeMat);
     ring.rotation.x=Math.PI/2;
-    ring.position.set(-0.01,0,0.088);
+    ring.position.set(-0.095,0.004,-0.004);
     bladeGrp.add(ring);
 
-    // Серповидный клинок выходит из задней части кулака и загибается влево-вперёд как в CS:GO
+    const ringHorn=new T.Mesh(new T.ConeGeometry(0.01,0.024,10),metalRingMat);
+    ringHorn.rotation.z=Math.PI*0.65;
+    ringHorn.position.set(-0.124,0.004,-0.012);
+    bladeGrp.add(ringHorn);
+
+    // 3. Широкий серповидный клинок выходит СПРАВА из кулака и загибается ВВЕРХ И ВПРАВО (как на 3-м и 6-м фото)
     const bShape=new T.Shape();
-    bShape.moveTo(0,0.024);
-    bShape.bezierCurveTo(0.075,0.034,0.155,0.005,0.205,-0.082);
-    bShape.bezierCurveTo(0.15,-0.034,0.08,-0.016,0.008,-0.022);
-    bShape.quadraticCurveTo(-0.006,0.002,0,0.024);
+    bShape.moveTo(0,0.034);
+    bShape.bezierCurveTo(0.085,0.045,0.175,0.085,0.225,0.175); // Верхняя спинка когтя вверх-вправо
+    bShape.bezierCurveTo(0.165,0.105,0.095,0.055,0.012,-0.024); // Внутренняя вогнутая режущая кромка
+    bShape.quadraticCurveTo(-0.008,0.005,0,0.034);
 
     const bladeGeo=new T.ExtrudeGeometry(bShape,bladeExtrude);
     const bladeMesh=new T.Mesh(bladeGeo,bladeMat);
     bladeMesh.rotation.x=-Math.PI/2;
-    bladeMesh.rotation.z=0.52;
-    bladeMesh.position.set(-0.012,0.004,-0.085);
+    bladeMesh.position.set(0.082,0.004,-0.002);
     bladeGrp.add(bladeMesh);
 
-    const fuller=new T.Mesh(new T.TorusGeometry(0.135,0.0055,10,36,Math.PI*0.62),accentMat);
+    // Глубокий изогнутый дол вдоль спинки клинка
+    const fuller=new T.Mesh(new T.TorusGeometry(0.155,0.0055,10,36,Math.PI*0.58),accentMat);
     fuller.rotation.x=Math.PI/2;
-    fuller.rotation.z=1.18;
-    fuller.position.set(-0.095,0.009,-0.055);
+    fuller.rotation.z=-0.55;
+    fuller.position.set(0.115,0.009,0.125);
     bladeGrp.add(fuller);
 
-    gripSocket.rotation.set(-0.18,-0.32,0.42);
+    // Позиция кисти и керамбита в кадре как на 3-м скриншоте CS:GO
+    if(rArm){
+      rArm.position.set(0.01,-0.015,-0.16);
+      rArm.rotation.set(0.16,0.08,-0.18);
+    }
+    gripSocket.position.set(-0.01,-0.01,-0.115);
+    gripSocket.rotation.set(0.22,-0.12,0.15);
 
   } else if(kId==='butterfly'){
-    // Рукоятки зажаты в ладони, клинок Bowie уходит вперёд-влево под боевым углом CS:GO
+    // 1. Клинок Bowie как на 4-м и 5-м фото: скос обуха, два рожка-упора у шарнира и загнутое вверх остриё
     const bfShape=new T.Shape();
-    bfShape.moveTo(0,-0.021);
-    bfShape.lineTo(0.22,-0.019);
-    bfShape.bezierCurveTo(0.275,-0.014,0.31,0.007,0.335,0.036);
-    bfShape.bezierCurveTo(0.295,0.021,0.26,0.014,0.225,0.026);
-    bfShape.lineTo(0,0.023);
-    bfShape.quadraticCurveTo(-0.01,0,0,-0.021);
+    bfShape.moveTo(0,-0.022);
+    bfShape.lineTo(0.025,-0.034); // Нижний рожок-упор (tang horn)
+    bfShape.lineTo(0.04,-0.018);
+    bfShape.lineTo(0.24,-0.014);
+    bfShape.bezierCurveTo(0.295,-0.006,0.335,0.018,0.365,0.048); // Загнутое вверх остриё
+    bfShape.bezierCurveTo(0.32,0.026,0.28,0.016,0.245,0.028);   // Вогнутый скос обуха (clip point)
+    bfShape.lineTo(0.042,0.022);
+    bfShape.lineTo(0.025,0.035);  // Верхний рожок-упор
+    bfShape.lineTo(0,0.022);
+    bfShape.quadraticCurveTo(-0.012,0,0,-0.022);
 
     const bfGeo=new T.ExtrudeGeometry(bfShape,bladeExtrude);
     const bfBlade=new T.Mesh(bfGeo,bladeMat);
     bfBlade.rotation.y=Math.PI/2;
-    bfBlade.position.set(-0.004,0.012,-0.085);
+    bfBlade.position.set(-0.0035,0.012,-0.075);
     bladeGrp.add(bfBlade);
 
+    // 2. Две изогнутые дугой чёрные рукоятки со вставками и Т-образной защёлкой (как на 5-м фото)
     function makeButterflyHandle(side){
       const grp=new T.Group();
       const s=side==='L'?-1:1;
       const hShape=new T.Shape();
-      hShape.moveTo(0,0.014);
-      hShape.bezierCurveTo(0.07,0.021,0.14,0.019,0.20,0.007);
-      hShape.arc(0,-0.01,0.012,Math.PI/2,-Math.PI/2,true);
-      hShape.bezierCurveTo(0.14,-0.005,0.07,-0.003,0,-0.012);
-      hShape.arc(0,0.013,0.013,-Math.PI/2,Math.PI/2,true);
+      hShape.moveTo(0,0.015);
+      hShape.bezierCurveTo(0.075,0.028,0.155,0.024,0.22,0.002); // Изогнутая спинка рукояти
+      hShape.arc(0,-0.011,0.013,Math.PI/2,-Math.PI/2,true);
+      hShape.bezierCurveTo(0.155,0.002,0.075,0.004,0,-0.013);
+      hShape.arc(0,0.014,0.014,-Math.PI/2,Math.PI/2,true);
 
-      const hGeo=new T.ExtrudeGeometry(hShape,{depth:0.01,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.004,bevelThickness:0.004});
+      const hGeo=new T.ExtrudeGeometry(hShape,{depth:0.011,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.004,bevelThickness:0.004});
       const body=new T.Mesh(hGeo,handleMat);
       body.rotation.y=-Math.PI/2;
-      body.position.set(-0.005,0,0);
+      body.position.set(-0.0055,0,0);
       grp.add(body);
 
-      const inlay=new T.Mesh(new T.CapsuleGeometry(0.006,0.125,6,12),bladeMat);
-      inlay.rotation.x=Math.PI/2;
-      inlay.position.set(s*0.0065,0.002,0.10);
+      // Цветная вставка вдоль изогнутой рукояти
+      const inlay=new T.Mesh(new T.CapsuleGeometry(0.006,0.135,6,12),bladeMat);
+      inlay.rotation.x=Math.PI/2+0.07;
+      inlay.position.set(s*0.007,0.005,0.105);
       grp.add(inlay);
 
-      const pin=new T.Mesh(new T.CylinderGeometry(0.011,0.011,0.022,14),metalRingMat);
+      // Шарнирная заклёпка
+      const pin=new T.Mesh(new T.CylinderGeometry(0.012,0.012,0.024,14),metalRingMat);
       pin.rotation.z=Math.PI/2;
       grp.add(pin);
       return grp;
     }
 
-    const hL=makeButterflyHandle('L');hL.name='bf_hL';hL.position.set(-0.014,0.004,-0.085);
-    const hR=makeButterflyHandle('R');hR.name='bf_hR';hR.position.set(0.014,0.004,-0.085);
+    const hL=makeButterflyHandle('L');hL.name='bf_hL';hL.position.set(-0.014,0.005,-0.075);
+    const hR=makeButterflyHandle('R');hR.name='bf_hR';hR.position.set(0.014,0.005,-0.075);
+
+    // Т-образная защёлка на конце рукоятки (как на 5-м фото)
+    const latchPin=new T.Mesh(new T.CylinderGeometry(0.003,0.003,0.028,8),metalRingMat);
+    latchPin.rotation.x=Math.PI/2;latchPin.position.set(0,-0.01,0.232);hR.add(latchPin);
+    const latchBar=new T.Mesh(new T.CylinderGeometry(0.0035,0.0035,0.022,8),metalRingMat);
+    latchBar.rotation.z=Math.PI/2;latchBar.position.set(0,-0.01,0.246);hR.add(latchBar);
+
     bladeGrp.add(hL);bladeGrp.add(hR);
 
-    gripSocket.position.set(0,-0.01,-0.095);
-    gripSocket.rotation.set(-0.22,-0.38,0.48);
+    // Боевой хват как на 4-м фото: рукоятки внизу в ладони, клинок смотрит вверх-вправо под 45°
+    if(rArm){
+      rArm.position.set(-0.02,-0.015,-0.17);
+      rArm.rotation.set(0.24,-0.32,-0.45);
+    }
+    gripSocket.position.set(0,-0.008,-0.095);
+    gripSocket.rotation.set(0.35,-0.42,-0.32);
 
   } else if(kId==='m9'){
     const m9Shape=new T.Shape();
@@ -1367,6 +1396,7 @@ function buildKnifeModel(){
   animState.drawT=0.42;
   wg.add(wgKnife);
 }
+
 
 // ===== КАРТЫ (ПЛОТНЫЕ ЗИГЗАГИ, ЗАКРЫТЫЕ ТУННЕЛИ С ПОТОЛКАМИ, ПЛАТФОРМЫ И ЯЩИКИ) =====
 
