@@ -1488,57 +1488,92 @@ function buildKnifeModel(){
 // ===== КАРТЫ (ПЛОТНЫЕ ЗИГЗАГИ, ЗАКРЫТЫЕ ТУННЕЛИ С ПОТОЛКАМИ, ПЛАТФОРМЫ И ЯЩИКИ) =====
 
 const MAPS=[
-  {id:'dust2',name:'DUST 2',desc:'Схема CS:GO · зигзаги Catwalk/Short · закрытые B Tunnels · Pit · A/B Plat',
-   sites:[{n:'A',x:38,z:-36,y:2.4},{n:'B',x:-39,z:-36,y:1.2}],
-   spT:[[-12,48],[-4,48],[4,48],[12,48],[0,44]],
-   spCT:[[-6,-42],[2,-42],[10,-42],[-12,-38],[6,-36]],
+  {id:'dust2',name:'DUST 2',desc:'Полная карта CS2 · Long Doors · Pit · Goose · Catwalk/Short · B Tunnels · Window',
+   sites:[{n:'A',x:44,z:-42,y:2.4},{n:'B',x:-44,z:-42,y:1.2}],
+   spT:[[-14,56],[-6,56],[2,56],[10,56],[-2,52]],
+   spCT:[[-4,-48],[4,-48],[12,-48],[-10,-44],[8,-42]],
+   waypoints:[
+     [0,46],[28,44],[44,24],[46,-10],[44,-40], // Маршрут Long A
+     [0,24],[4,-6],[16,-16],[18,-36],[36,-42], // Маршрут Short A / Catwalk
+     [-26,42],[-44,18],[-44,-14],[-44,-40],    // Маршрут Upper B -> B Site
+     [-18,-6],[-22,-26],[-40,-38]              // Маршрут Lower B -> B Doors
+   ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
-     addW(0,-56,116,3,9);addW(0,56,116,3,9);addW(-56,0,3,116,9);addW(56,0,3,116,9);
+     // Периметр карты 132x132
+     addW(0,-64,132,3,10);addW(0,64,132,3,10);addW(-64,0,3,132,10);addW(64,0,3,132,10);
 
-     // T Spawn, Suicide и зигзаг к Outside Long
-     addW(-24,38,16,8,5.5);addW(11,34,12,18,5.5);addW(32,38,12,8,5.5);
-     addDeco('crate',-16,42,0);addDeco('crate',2,42,0);addDeco('crate',22,42,0);
+     // 1. T-SPAWN, SUICIDE И ПРОХОД К OUTSIDE LONG / TOP MID
+     addPlat(-4,56,28,12,0.8);addRamp(-4,47,16,6,0,0.8,'z+'); // Возвышенность T-Spawn
+     addW(-26,46,16,10,6.5); // Стена между T-Spawn и Outside Tunnels
+     addW(13,40,12,20,6.5);  // Разделитель Suicide / Top Mid и Outside Long
+     addW(36,48,14,8,6.5);   // Угол Outside Long
+     addDeco('crate',-16,46,0);addDeco('crate',4,45,0);addDeco('crate',24,48,0);
 
-     // Long Doors (закрытый шлюз с крышей) -> Long A -> Pit -> A Ramp -> A Plat
-     addW(22,22,4,22,5.5);addW(35,24,10,3,5.5);addW(48,26,6,24,5.5);
-     addRoof(35,22,24,12,4.6); // Потолок над Long Doors / Blue
-     addPlat(41,14,10,12,0.55);addW(22,-8,4,24,5.5);addW(47,-14,7,4,2.6);
-     addDeco('crate',30,10,0);addDeco('crate',44,2,0);addDeco('crate',34,-12,0);
+     // 2. ЗАКРЫТЫЙ ШЛЮЗ LONG DOORS (BOX / BLUE) -> LONG A -> ЯМА (PIT) -> CAR
+     addW(24,26,4,26,6.5);   // Левая стена Long Doors
+     addW(36,30,10,3,6.5);   // Первая перегородка шлюза Long Doors
+     addW(46,20,10,3,6.5);   // Вторая выходная перегородка Long Doors
+     addW(56,28,6,28,6.5);   // Правая внешняя стена Long Doors
+     addRoof(40,25,30,16,5.2); // Полная крыша над комнатой Long Doors!
+     // Глубокая яма (Pit) и укрытие на Long A
+     addPlat(48,8,12,14,0.45); // Пол Pit (чуть ниже основной дороги)
+     addW(41,12,3,8,2.2);      // Бортик ямы Pit
+     addW(24,-10,4,28,6.5);    // Стена между Long A и Short/Mid
+     addW(54,-16,8,5,2.6);     // Машина (Car) на Long A у подъёма на A
+     addDeco('crate',32,10,0);addDeco('crate',52,2,0);addDeco('crate',36,-14,0);
 
-     // Плент A (A Plat) + подъём A Ramp + зигзаг-укрытия
-     addPlat(38,-37,24,20,2.4);addRamp(43,-22,12,10,0,2.4,'z-');
-     addW(46,-48,10,6,5.5);addW(33,-33,3.5,3.5,4.2);addW(20,-28,10,4,5.5);
-     addDeco('crate',36,-35,2.4);addDeco('crate',42,-40,2.4);addDeco('crate',29,-41,2.4);
+     // 3. A SITE (ПЛЕНТ A), A RAMP, GOOSE, NINJA, DEFAULT И SHORT A
+     addPlat(44,-43,28,24,2.4);          // Основной плент A (A Plat)
+     addRamp(49,-25,14,12,0,2.4,'z-');   // Пологий подъём A Ramp с Long A
+     addW(54,-56,12,6,6.5);              // Угол Goose (Гусь)
+     addW(38,-38,3.6,3.6,4.2);           // Двойные ящики на A (Default / Triple)
+     addW(52,-36,3.2,3.2,3.8);           // Укрытие Ninja / Firebox
+     addW(22,-32,12,4,6.5);              // Стена между A Plat и CT Spawn
+     addDeco('crate',42,-41,2.4);addDeco('crate',48,-48,2.4);addDeco('crate',34,-46,2.4);
 
-     // Зигзаги Mid -> Catwalk -> Xbox -> Short A
-     addW(-10,12,5,34,5.5);addPlat(4,-6,3.2,3.2,1.6);
-     addPlat(13,-14,8,14,1.2);addRamp(13,-3,8,8,0,1.2,'z-');
-     addPlat(17,-35,10,14,2.4);addRamp(15,-24,8,8,1.2,2.4,'z-');
-     addW(11,-24,3,6,3.4); // Зигзаг-укрытие на Short A
-     addW(-5,-18,7,3,5.5);addW(7,-18,7,3,5.5);
-     addRoof(1,-18,18,6,4.8); // Арка над Mid Doors
-     addDeco('crate',-3,18,0);addDeco('crate',5,10,0);addDeco('crate',-3,-8,0);
+     // 4. MID, XBOX, CATWALK И SHORT A (С ПОДЪЁМОМ НА ПЛЕНТ A)
+     addW(-11,14,5,38,6.5);              // Левая стена Mid (от Top Mid до Lower B)
+     addPlat(4,-6,3.2,3.2,1.65);         // Знаменитый ящик Xbox на миду (можно запрыгнуть на Short!)
+     addPlat(14,-16,9,16,1.2);           // Catwalk (зигзаг)
+     addRamp(14,-4,9,8,0,1.2,'z-');      // Подъём на Catwalk
+     addPlat(19,-41,11,18,2.4);          // Мост Short A (над CT Spawn!)
+     addRamp(16,-28,9,8,1.2,2.4,'z-');   // Ступени с Catwalk на Short A
+     addW(12,-28,3,6,3.6);               // Укрытие на углу Short A
+     addDeco('crate',-3,22,0);addDeco('crate',6,12,0);addDeco('crate',-4,-10,0);
 
-     // Закрытые Upper B & Lower B Tunnels (с потолками и зигзагами!)
-     addW(-36,24,18,10,5.5);addW(-48,-4,6,32,5.5);
-     addW(-22,-4,10,22,5.5);addW(-34,-12,8,4,5.5);
-     addW(-40,4,8,4,5.5); // Внутренний зигзаг в туннеле Upper B
-     addRoof(-36,4,26,34,4.6); // Потолок над Upper B Tunnels
-     addRoof(-16,-4,14,12,4.2); // Потолок над Lower B Tunnels
-     addDeco('crate',-32,12,0);addDeco('crate',-43,-6,0);
+     // 5. CT SPAWN (ПОД МОСТОМ SHORT A) И MID DOORS
+     addW(-6,-22,8,3,6.5);addW(7,-22,8,3,6.5);
+     addRoof(0.5,-22,20,6,5.2);          // Арка над Mid Doors
+     addDeco('door',0.5,-22,0);
+     addDeco('crate',-6,-38,0);addDeco('crate',6,-46,0);
 
-     // Плент B (B Plat, Window, B Doors, Double Stack, Big Box, Car)
-     addPlat(-40,-37,22,20,1.2);addRamp(-39,-24,10,6,0,1.2,'z-');
-     addW(-25,-26,7,3,5.5);addW(-17,-26,6,3,3.5);
-     addRoof(-21,-26,14,6,4.8); // Потолок над B Doors / Window
-     addW(-35,-33,3.5,3.5,3.2);addW(-45,-28,4,5,3.2);
-     addW(-47,-45,10,8,5.5);addW(-20,-15,5,3,2.4);
-     addDeco('crate',-38,-35,1.2);addDeco('crate',-31,-42,1.2);addDeco('crate',-44,-38,1.2);
-     addDeco('barrel',48,-45,2.4);addDeco('barrel',-48,-22,0);
-     addDeco('door',1,-18,0);addDeco('door',-21,-26,0);
-     addDeco('sign',38,-48,'A');addDeco('sign',-39,-48,'B');
+     // 6. ЗАКРЫТЫЕ ТУННЕЛИ UPPER B И LOWER B (С КРЫШЕЙ, КОМНАТОЙ И СТУПЕНЯМИ)
+     addW(-40,28,22,10,6.5);             // Вход в Upper B со стороны T
+     addW(-56,-4,6,38,6.5);              // Левая внешняя стена туннелей B
+     addW(-24,-4,10,26,6.5);             // Правая стена туннелей B
+     addW(-38,-14,10,4,6.5);             // Перегородка перед выходом на B Site
+     addW(-45,6,10,4,6.5);               // Внутренний зигзаг-столб в Upper B Tunnels
+     addRoof(-40,6,30,42,5.0);           // ПОТОЛОК над всем Upper B Tunnels!
+     addRoof(-17,-6,16,14,4.4);          // ПОТОЛОК над Lower B Tunnels!
+     addDeco('crate',-35,14,0);addDeco('crate',-48,-6,0);
+
+     // 7. B SITE (ПЛЕНТ B), B WINDOW, B DOORS, CAR, BIG BOX И DOUBLE STACK
+     addPlat(-45,-43,24,24,1.2);         // Основной плент B (B Plat)
+     addRamp(-44,-28,12,6,0,1.2,'z-');   // Выход из B Tunnels на плент B
+     addW(-28,-30,8,3,6.5);              // Стена у B Doors
+     addW(-19,-30,7,3,3.5);              // Низкая стена окна B Window (можно перепрыгнуть!)
+     addRoof(-23.5,-30,16,6,5.2);        // Арка над B Doors и B Window
+     addW(-39,-38,3.6,3.6,3.4);          // Double Stack (двойные ящики на B)
+     addW(-51,-32,4.5,5.5,3.4);          // Big Box у выхода из туннеля
+     addW(-53,-52,11,9,6.5);             // Углубление Back Plat
+     addW(-22,-18,6,3.5,2.5);            // Машина (Car) перед B Doors
+     addDeco('crate',-43,-41,1.2);addDeco('crate',-34,-48,1.2);addDeco('crate',-50,-44,1.2);
+     addDeco('barrel',54,-52,2.4);addDeco('barrel',-54,-24,0);
+     addDeco('door',-24,-30,0);
+     addDeco('sign',44,-56,'A');addDeco('sign',-44,-56,'B');
    }
   },
+
   {id:'mirage',name:'MIRAGE',desc:'Схема CS:GO · закрытые Palace & B Apps · Underpass · Window · зигзаги',
    sites:[{n:'A',x:12,z:34,y:1.0},{n:'B',x:-38,z:-28,y:1.2}],
    spT:[[44,-8],[44,0],[44,8],[40,-4],[40,4]],
