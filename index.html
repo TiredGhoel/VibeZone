@@ -3084,9 +3084,10 @@ function buildScoreboardHTML(){
 
 function openTab(){
   tabOpen=1;$('tabOverlay').classList.add('open');
-  $('tabScore').textContent=`CT ${blueW} : ${redW} T`;
+  $('tabScore').textContent=`ВЫ (${pl.team.toUpperCase()}) ${blueW} : ${redW} ВРАГ`;
   $('tabBody').innerHTML=buildScoreboardHTML();
 }
+
 function closeTab(){tabOpen=0;$('tabOverlay').classList.remove('open')}
 function openEsc(){
   escOpen=1;$('escMenu').classList.add('open');
