@@ -1205,7 +1205,7 @@ function buildWeaponModel(w){
   wg.add(wgGun);
 }
 
-// ===== ЗАКРУГЛЁННЫЕ 3D-МОДЕЛИ НОЖЕЙ В ЦЕНТРЕ КАДРА (ФИКС КЕРАМБИТА И БАБОЧКИ) =====
+// ===== ЗАКРУГЛЁННЫЕ 3D-МОДЕЛИ НОЖЕЙ С ПРИВЯЗКОЙ ВНУТРИ ЛАДОНИ ПРАВОЙ РУКИ =====
 function buildKnifeModel(){
   wgKnife=new T.Group();wgGun=null;
   const kId=cu.knife||'karambit';
@@ -1214,153 +1214,160 @@ function buildKnifeModel(){
   const accentMat=getSkinMat(sk,'dark');
   const handleMat=new T.MeshStandardMaterial({color:0x1b1e26,roughness:0.42,metalness:0.35});
   const metalRingMat=new T.MeshStandardMaterial({color:0xb0b8c8,roughness:0.25,metalness:0.85,emissive:0x222630,emissiveIntensity:0.3});
-  const bladeGrp=new T.Group();
-  bladeGrp.name='knifeBladeGrp';
 
   const vmLight=new T.PointLight(0xffffff,1.15,1.6);
   vmLight.position.set(-0.15,0.28,-0.25);
   wgKnife.add(vmLight);
 
-  const bladeExtrude={depth:0.009,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.004,bevelThickness:0.004};
-  const gripExtrude={depth:0.022,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:0.009,bevelThickness:0.009};
+  const hands=buildGloveHands('knife');
+  wgKnife.add(hands);
+
+  // Привязываем нож прямо в центр сжатой ладони правой руки (armR)
+  const rArm=hands.getObjectByName('armR');
+  const gripSocket=new T.Group();
+  gripSocket.position.set(0,-0.015,-0.115); // Точный центр кулака
+  (rArm||wgKnife).add(gripSocket);
+
+  const bladeGrp=new T.Group();
+  bladeGrp.name='knifeBladeGrp';
+  gripSocket.add(bladeGrp);
+
+  const bladeExtrude={depth:0.008,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.0035,bevelThickness:0.0035};
+  const gripExtrude={depth:0.02,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:0.008,bevelThickness:0.008};
 
   if(kId==='karambit'){
-    const bShape=new T.Shape();
-    bShape.moveTo(0,0.03);
-    bShape.bezierCurveTo(0.085,0.04,0.175,0.008,0.23,-0.09);
-    bShape.bezierCurveTo(0.17,-0.038,0.09,-0.02,0.01,-0.026);
-    bShape.quadraticCurveTo(-0.008,0.002,0,0.03);
-
-    const bladeGeo=new T.ExtrudeGeometry(bShape,bladeExtrude);
-    bladeGeo.center();
-    const bladeMesh=new T.Mesh(bladeGeo,bladeMat);
-    bladeMesh.rotation.x=-Math.PI/2;
-    bladeMesh.rotation.z=-0.34;
-    bladeMesh.position.set(0.055,0.095,-0.34);
-    bladeGrp.add(bladeMesh);
-
-    const fuller=new T.Mesh(new T.TorusGeometry(0.15,0.0065,10,36,Math.PI*0.65),accentMat);
-    fuller.rotation.x=Math.PI/2;
-    fuller.rotation.z=0.38;
-    fuller.position.set(0.042,0.103,-0.26);
-    bladeGrp.add(fuller);
-
+    // Рукоять лежит строго внутри кулака, кольцо выступает спереди у указательного пальца, клинок загнут влево-вперёд
     const hShape=new T.Shape();
-    hShape.moveTo(0,0.026);
-    hShape.bezierCurveTo(0.055,0.038,0.125,0.035,0.175,0.014);
-    hShape.quadraticCurveTo(0.185,0,0.172,-0.018);
-    hShape.bezierCurveTo(0.145,-0.008,0.132,-0.008,0.118,-0.022);
-    hShape.bezierCurveTo(0.095,-0.008,0.082,-0.008,0.068,-0.022);
-    hShape.bezierCurveTo(0.045,-0.008,0.028,-0.008,0.006,-0.024);
-    hShape.quadraticCurveTo(-0.008,0,0,0.026);
+    hShape.moveTo(0,0.022);
+    hShape.bezierCurveTo(0.05,0.032,0.11,0.03,0.155,0.012);
+    hShape.quadraticCurveTo(0.165,0,0.152,-0.016);
+    hShape.bezierCurveTo(0.125,-0.007,0.112,-0.007,0.10,-0.019);
+    hShape.bezierCurveTo(0.08,-0.007,0.068,-0.007,0.055,-0.019);
+    hShape.bezierCurveTo(0.035,-0.007,0.022,-0.007,0.005,-0.02);
+    hShape.quadraticCurveTo(-0.006,0,0,0.022);
 
     const gripGeo=new T.ExtrudeGeometry(hShape,gripExtrude);
-    gripGeo.center();
     const gripMesh=new T.Mesh(gripGeo,handleMat);
     gripMesh.rotation.x=-Math.PI/2;
-    gripMesh.rotation.z=Math.PI*0.44;
-    gripMesh.position.set(-0.032,0.075,-0.17);
+    gripMesh.rotation.z=Math.PI/2;
+    gripMesh.position.set(-0.008,0.004,0.065);
     bladeGrp.add(gripMesh);
 
-    const ring=new T.Mesh(new T.TorusGeometry(0.034,0.009,16,32),bladeMat);
+    // Кольцо спереди (на указательном пальце)
+    const ring=new T.Mesh(new T.TorusGeometry(0.029,0.0075,16,32),bladeMat);
     ring.rotation.x=Math.PI/2;
-    ring.position.set(-0.062,0.078,-0.055);
+    ring.position.set(-0.01,0,0.088);
     bladeGrp.add(ring);
 
-    const ringHorn=new T.Mesh(new T.ConeGeometry(0.011,0.026,10),metalRingMat);
-    ringHorn.rotation.z=Math.PI*0.72;
-    ringHorn.position.set(-0.084,0.078,-0.035);
-    bladeGrp.add(ringHorn);
+    // Серповидный клинок выходит из задней части кулака и загибается влево-вперёд как в CS:GO
+    const bShape=new T.Shape();
+    bShape.moveTo(0,0.024);
+    bShape.bezierCurveTo(0.075,0.034,0.155,0.005,0.205,-0.082);
+    bShape.bezierCurveTo(0.15,-0.034,0.08,-0.016,0.008,-0.022);
+    bShape.quadraticCurveTo(-0.006,0.002,0,0.024);
+
+    const bladeGeo=new T.ExtrudeGeometry(bShape,bladeExtrude);
+    const bladeMesh=new T.Mesh(bladeGeo,bladeMat);
+    bladeMesh.rotation.x=-Math.PI/2;
+    bladeMesh.rotation.z=0.52;
+    bladeMesh.position.set(-0.012,0.004,-0.085);
+    bladeGrp.add(bladeMesh);
+
+    const fuller=new T.Mesh(new T.TorusGeometry(0.135,0.0055,10,36,Math.PI*0.62),accentMat);
+    fuller.rotation.x=Math.PI/2;
+    fuller.rotation.z=1.18;
+    fuller.position.set(-0.095,0.009,-0.055);
+    bladeGrp.add(fuller);
+
+    gripSocket.rotation.set(-0.18,-0.32,0.42);
 
   } else if(kId==='butterfly'){
+    // Рукоятки зажаты в ладони, клинок Bowie уходит вперёд-влево под боевым углом CS:GO
     const bfShape=new T.Shape();
-    bfShape.moveTo(0,-0.024);
-    bfShape.lineTo(0.25,-0.022);
-    bfShape.bezierCurveTo(0.31,-0.016,0.35,0.008,0.375,0.042);
-    bfShape.bezierCurveTo(0.33,0.024,0.29,0.016,0.255,0.03);
-    bfShape.lineTo(0,0.026);
-    bfShape.quadraticCurveTo(-0.012,0,0,-0.024);
+    bfShape.moveTo(0,-0.021);
+    bfShape.lineTo(0.22,-0.019);
+    bfShape.bezierCurveTo(0.275,-0.014,0.31,0.007,0.335,0.036);
+    bfShape.bezierCurveTo(0.295,0.021,0.26,0.014,0.225,0.026);
+    bfShape.lineTo(0,0.023);
+    bfShape.quadraticCurveTo(-0.01,0,0,-0.021);
 
     const bfGeo=new T.ExtrudeGeometry(bfShape,bladeExtrude);
-    bfGeo.center();
     const bfBlade=new T.Mesh(bfGeo,bladeMat);
     bfBlade.rotation.y=Math.PI/2;
-    bfBlade.position.set(0.02,0.115,-0.44);
+    bfBlade.position.set(-0.004,0.012,-0.085);
     bladeGrp.add(bfBlade);
 
     function makeButterflyHandle(side){
       const grp=new T.Group();
       const s=side==='L'?-1:1;
       const hShape=new T.Shape();
-      hShape.moveTo(0,0.016);
-      hShape.bezierCurveTo(0.08,0.024,0.16,0.022,0.23,0.008);
-      hShape.arc(0,-0.012,0.014,Math.PI/2,-Math.PI/2,true);
-      hShape.bezierCurveTo(0.16,-0.006,0.08,-0.004,0,-0.014);
-      hShape.arc(0,0.015,0.015,-Math.PI/2,Math.PI/2,true);
+      hShape.moveTo(0,0.014);
+      hShape.bezierCurveTo(0.07,0.021,0.14,0.019,0.20,0.007);
+      hShape.arc(0,-0.01,0.012,Math.PI/2,-Math.PI/2,true);
+      hShape.bezierCurveTo(0.14,-0.005,0.07,-0.003,0,-0.012);
+      hShape.arc(0,0.013,0.013,-Math.PI/2,Math.PI/2,true);
 
-      const hGeo=new T.ExtrudeGeometry(hShape,{depth:0.012,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.005,bevelThickness:0.005});
-      hGeo.center();
+      const hGeo=new T.ExtrudeGeometry(hShape,{depth:0.01,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.004,bevelThickness:0.004});
       const body=new T.Mesh(hGeo,handleMat);
       body.rotation.y=-Math.PI/2;
-      body.position.set(0,0,0.115);
+      body.position.set(-0.005,0,0);
       grp.add(body);
 
-      const inlay=new T.Mesh(new T.CapsuleGeometry(0.0075,0.145,6,12),bladeMat);
+      const inlay=new T.Mesh(new T.CapsuleGeometry(0.006,0.125,6,12),bladeMat);
       inlay.rotation.x=Math.PI/2;
-      inlay.position.set(s*0.0085,0.004,0.115);
+      inlay.position.set(s*0.0065,0.002,0.10);
       grp.add(inlay);
 
-      const pin=new T.Mesh(new T.CylinderGeometry(0.013,0.013,0.026,14),metalRingMat);
+      const pin=new T.Mesh(new T.CylinderGeometry(0.011,0.011,0.022,14),metalRingMat);
       pin.rotation.z=Math.PI/2;
       grp.add(pin);
       return grp;
     }
 
-    const hL=makeButterflyHandle('L');hL.name='bf_hL';hL.position.set(0.002,0.095,-0.25);
-    const hR=makeButterflyHandle('R');hR.name='bf_hR';hR.position.set(0.038,0.095,-0.25);
-    const latch=new T.Mesh(new T.CapsuleGeometry(0.0045,0.026,4,8),metalRingMat);
-    latch.rotation.x=Math.PI/2;latch.position.set(0,-0.005,0.24);hR.add(latch);
-
+    const hL=makeButterflyHandle('L');hL.name='bf_hL';hL.position.set(-0.014,0.004,-0.085);
+    const hR=makeButterflyHandle('R');hR.name='bf_hR';hR.position.set(0.014,0.004,-0.085);
     bladeGrp.add(hL);bladeGrp.add(hR);
-    bladeGrp.rotation.set(0.06,-0.16,-0.22);
+
+    gripSocket.position.set(0,-0.01,-0.095);
+    gripSocket.rotation.set(-0.22,-0.38,0.48);
 
   } else if(kId==='m9'){
     const m9Shape=new T.Shape();
-    m9Shape.moveTo(0,-0.028);m9Shape.lineTo(0.32,-0.024);
-    m9Shape.quadraticCurveTo(0.38,-0.012,0.42,0.015);
-    m9Shape.quadraticCurveTo(0.35,0.032,0.30,0.028);
-    m9Shape.lineTo(0,0.028);
-    const m9Geo=new T.ExtrudeGeometry(m9Shape,bladeExtrude);m9Geo.center();
-    const blade=new T.Mesh(m9Geo,bladeMat);blade.rotation.y=Math.PI/2;blade.position.set(0,0.105,-0.46);bladeGrp.add(blade);
+    m9Shape.moveTo(0,-0.024);m9Shape.lineTo(0.28,-0.02);
+    m9Shape.quadraticCurveTo(0.34,-0.01,0.38,0.014);
+    m9Shape.quadraticCurveTo(0.31,0.028,0.26,0.024);
+    m9Shape.lineTo(0,0.024);
+    const m9Geo=new T.ExtrudeGeometry(m9Shape,bladeExtrude);
+    const blade=new T.Mesh(m9Geo,bladeMat);blade.rotation.y=Math.PI/2;blade.position.set(-0.004,0.01,-0.075);bladeGrp.add(blade);
 
-    const guard=new T.Mesh(new T.CapsuleGeometry(0.014,0.11,6,12),handleMat);guard.position.set(0,0.105,-0.24);bladeGrp.add(guard);
-    const handle=new T.Mesh(new T.CapsuleGeometry(0.023,0.17,8,16),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,0.085,-0.13);bladeGrp.add(handle);
+    const guard=new T.Mesh(new T.CapsuleGeometry(0.012,0.095,6,12),handleMat);guard.position.set(0,0.01,-0.075);bladeGrp.add(guard);
+    const handle=new T.Mesh(new T.CapsuleGeometry(0.02,0.15,8,16),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,0,0.01);bladeGrp.add(handle);
+    gripSocket.rotation.set(-0.22,-0.35,0.45);
 
   } else if(kId==='flip'||kId==='falchion'){
     const fShape=new T.Shape();
-    fShape.moveTo(0,-0.024);
-    fShape.bezierCurveTo(0.14,-0.028,0.26,-0.012,0.36,0.028);
-    fShape.bezierCurveTo(0.26,0.036,0.12,0.032,0,0.024);
-    const fGeo=new T.ExtrudeGeometry(fShape,bladeExtrude);fGeo.center();
-    const blade=new T.Mesh(fGeo,bladeMat);blade.rotation.y=Math.PI/2;blade.position.set(0,0.105,-0.43);bladeGrp.add(blade);
+    fShape.moveTo(0,-0.021);
+    fShape.bezierCurveTo(0.12,-0.024,0.23,-0.01,0.32,0.024);
+    fShape.bezierCurveTo(0.23,0.031,0.10,0.028,0,0.021);
+    const fGeo=new T.ExtrudeGeometry(fShape,bladeExtrude);
+    const blade=new T.Mesh(fGeo,bladeMat);blade.rotation.y=Math.PI/2;blade.position.set(-0.004,0.01,-0.075);bladeGrp.add(blade);
 
-    const handle=new T.Mesh(new T.CapsuleGeometry(0.022,0.17,8,16),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,0.078,-0.15);bladeGrp.add(handle);
+    const handle=new T.Mesh(new T.CapsuleGeometry(0.019,0.15,8,16),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,0,0.01);bladeGrp.add(handle);
+    gripSocket.rotation.set(-0.22,-0.35,0.45);
 
   } else {
     const sShape=new T.Shape();
-    sShape.moveTo(0,-0.022);sShape.lineTo(0.28,-0.018);sShape.quadraticCurveTo(0.34,0,0.36,0.018);sShape.lineTo(0,0.022);
-    const sGeo=new T.ExtrudeGeometry(sShape,bladeExtrude);sGeo.center();
-    const blade=new T.Mesh(sGeo,bladeMat);blade.rotation.y=Math.PI/2;blade.position.set(0,0.102,-0.42);bladeGrp.add(blade);
-    const handle=new T.Mesh(new T.CapsuleGeometry(0.021,0.16,8,16),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,0.076,-0.15);bladeGrp.add(handle);
+    sShape.moveTo(0,-0.019);sShape.lineTo(0.25,-0.015);sShape.quadraticCurveTo(0.30,0,0.32,0.015);sShape.lineTo(0,0.019);
+    const sGeo=new T.ExtrudeGeometry(sShape,bladeExtrude);
+    const blade=new T.Mesh(sGeo,bladeMat);blade.rotation.y=Math.PI/2;blade.position.set(-0.004,0.01,-0.075);bladeGrp.add(blade);
+    const handle=new T.Mesh(new T.CapsuleGeometry(0.018,0.14,8,16),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,0,0.01);bladeGrp.add(handle);
+    gripSocket.rotation.set(-0.22,-0.35,0.45);
   }
 
-  const hands=buildGloveHands('knife');
-  hands.position.y=0.055;
-  wgKnife.add(bladeGrp);
-  wgKnife.add(hands);
   animState.drawT=0.42;
   wg.add(wgKnife);
 }
+
 // ===== КАРТЫ (ПЛОТНЫЕ ЗИГЗАГИ, ЗАКРЫТЫЕ ТУННЕЛИ С ПОТОЛКАМИ, ПЛАТФОРМЫ И ЯЩИКИ) =====
 
 const MAPS=[
