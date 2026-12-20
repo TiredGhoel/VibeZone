@@ -597,10 +597,89 @@ function enterMenu(){
   sS('menuScreen');checkRot();
 }
 
-function loadImg(file,maxSize,cb){
+function vzMediaDB(mode,key,val){
+  return new Promise(res=>{
+    try{
+      const req=indexedDB.open('vz_media_db',1);
+      req.onupgradeneeded=e=>e.target.result.createObjectStore('m');
+      req.onsuccess=e=>{
+        const db=e.target.result;
+        const tx=db.transaction('m',mode==='get'?'readonly':'readwrite');
+        const st=tx.objectStore('m');
+        const r=mode==='get'?st.get(key):(mode==='del'?st.delete(key):st.put(val,key));
+        r.onsuccess=()=>res(r.result||null);
+        r.onerror=()=>res(null);
+      };
+      req.onerror=()=>res(null);
+    }catch(e){res(null)}
+  });
+}
+
+let customRadarType=LS.getItem('vz_radar_type')||'';
+async function applyBgMedia(target,mediaObj){
+  if(target==='menu'){
+    const scr=$('menuScreen'),vid=$('menuBgVid');
+    if(!scr||!vid)return;
+    if(!mediaObj){
+      vid.pause();vid.removeAttribute('src');vid.style.display='none';
+      scr.style.backgroundImage='linear-gradient(135deg,#0a0a1a,#1a1a2e,#0a0a1a)';
+      return;
+    }
+    if(mediaObj.type==='video'){
+      scr.style.backgroundImage='none';
+      vid.src=mediaObj.url;vid.style.display='block';vid.play().catch(()=>{});
+    } else {
+      vid.pause();vid.removeAttribute('src');vid.style.display='none';
+      scr.style.backgroundImage=`url(${mediaObj.url})`;
+    }
+  } else if(target==='radar'){
+    const mm=$('minimap'),vid=$('radarBgVid');
+    if(!mm||!vid)return;
+    if(!mediaObj){
+      vid.pause();vid.removeAttribute('src');vid.style.display='none';
+      mm.style.backgroundImage='none';
+      return;
+    }
+    if(mediaObj.type==='video'){
+      mm.style.backgroundImage='none';
+      vid.src=mediaObj.url;vid.style.display='block';vid.play().catch(()=>{});
+    } else {
+      vid.pause();vid.removeAttribute('src');vid.style.display='none';
+      mm.style.backgroundImage=`url(${mediaObj.url})`;
+    }
+  }
+}
+
+async function restoreSavedMedia(){
+  if(cu&&cu.bg==='idb'){
+    const blob=await vzMediaDB('get','bg_'+cu.n);
+    if(blob)applyBgMedia('menu',{type:blob.type.startsWith('video/')?'video':'image',url:URL.createObjectURL(blob)});
+  }
+  if(customRadarImg==='idb'){
+    const blob=await vzMediaDB('get','radar_bg');
+    if(blob)applyBgMedia('radar',{type:blob.type.startsWith('video/')?'video':'image',url:URL.createObjectURL(blob)});
+  }
+}
+
+function loadImg(file,maxSize,cb,idbKey){
   if(!file)return;
+  const isVid=file.type.startsWith('video/');
+  const isGif=file.type==='image/gif';
+  if(idbKey&&(isVid||isGif||file.size>250000)){
+    vzMediaDB('put',idbKey,file).then(()=>{
+      const url=URL.createObjectURL(file);
+      cb('idb',{type:isVid?'video':'image',url});
+    });
+    return;
+  }
+  if(isGif){
+    const r=new FileReader();
+    r.onload=ev=>cb(ev.target.result,{type:'image',url:ev.target.result});
+    r.readAsDataURL(file);
+    return;
+  }
   const r=new FileReader();
-  r.onload=ev=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');let w=img.width,h=img.height;if(w>maxSize||h>maxSize){if(w>h){h=Math.round(h*maxSize/w);w=maxSize}else{w=Math.round(w*maxSize/h);h=maxSize}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',0.78))};img.src=ev.target.result};
+  r.onload=ev=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');let w=img.width,h=img.height;if(w>maxSize||h>maxSize){if(w>h){h=Math.round(h*maxSize/w);w=maxSize}else{w=Math.round(w*maxSize/h);h=maxSize}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);const d=c.toDataURL('image/jpeg',0.78);cb(d,{type:'image',url:d})};img.src=ev.target.result};
   r.readAsDataURL(file);
 }
 
