@@ -1709,14 +1709,17 @@ function mkSky(){
 
 // ===== ПРИЦЕЛ AWP (БЕЗ ЗЕЛЁНОГО ПЕРЕКРЕСТИЯ БЕЗ СКОПА!) =====
 function updateCrosshairVisibility(){
-  const xh=$('xh');
+  const xh=$('xh'),scBtn=$('scb');
   if(!xh||!pl)return;
   if(pl.w==='awp'){
     xh.style.display='none';
+    if(scBtn)scBtn.style.display='flex';
   } else {
     xh.style.display=scoped?'none':'block';
+    if(scBtn)scBtn.style.display='none';
   }
 }
+
 function resetScope(){
   scoped=0;
   if(Cm){Cm.fov=fov;Cm.updateProjectionMatrix()}
