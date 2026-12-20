@@ -1773,6 +1773,39 @@ function getZoneName(x,z,map){
   }
   if(map==='mirage'||map==='mirage_xmas'){
     const sfx=map==='mirage_xmas'?' ❄':'';
+    if(x>50&&Math.abs(z)<22)return'T SPAWN / T-RAMP'+sfx;
+    if(x<-16&&z>34)return'CT SPAWN / TICKET BOOTH'+sfx;
+    if(x>26&&z>50)return'A PALACE (2F)'+sfx;
+    if(x>4&&z>30)return'A SITE / TETRIS / SANDWICH / TRIPLE'+sfx;
+    if(x>-18&&x<=10&&z>10&&z<=32)return'JUNGLE / STAIRS / CONNECTOR'+sfx;
+    if(x>=-20&&x<=-4&&z>=-10&&z<=10)return'WINDOW (SNIPER NEST)'+sfx;
+    if(x>=-30&&x<-18&&z>=-24&&z<=4)return'UNDERPASS / LADDER ROOM'+sfx;
+    if(x<-40&&z<-24)return'B SITE / VAN / BENCH / PILLAR'+sfx;
+    if(x>=-58&&x<=10&&z<-48)return'B APARTMENTS (2F)'+sfx;
+    if(x<-42&&z>=-24)return'MARKET / KITCHEN / B WINDOW'+sfx;
+    return'MID / CHAIR / CATWALK'+sfx;
+  }
+  return'КАРТА';
+}
+
+  }
+  if(map==='dust2'){
+    if(z>38)return'T SPAWN';
+    if(z<-34&&Math.abs(x)<15)return'CT SPAWN';
+    if(x>26&&z<-24)return'A SITE / PLAT';
+    if(x>26&&z>14)return'LONG DOORS / PIT';
+    if(x>26)return'LONG A / CAR';
+    if(x>10&&z<-18)return'SHORT A';
+    if(x>8&&z>=-18&&z<4)return'CATWALK';
+    if(x<-26&&z<-22)return'B SITE / PLAT';
+    if(x<-22&&z<14)return'UPPER / LOWER B TUNNELS';
+    if(x<-22)return'OUTSIDE TUNNELS';
+    if(z<-16)return'CT MID / MID DOORS';
+    if(z>18)return'TOP MID / SUICIDE';
+    return'MID / XBOX';
+  }
+  if(map==='mirage'||map==='mirage_xmas'){
+    const sfx=map==='mirage_xmas'?' ❄':'';
     if(x>92&&Math.abs(z)<44)return'T SPAWN / T-RAMP'+sfx;
     if(x<-30&&z>60)return'CT SPAWN / TICKET BOOTH'+sfx;
     if(x>48&&z>88)return'A PALACE (2F)'+sfx;
