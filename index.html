@@ -820,8 +820,9 @@ function renderProfile(name){
         </div>
         <div style="font-size:11px;color:#0f8;font-weight:bold;margin:8px 0 4px">🎨 ОФОРМЛЕНИЕ:</div>
         <label class="file-lbl g">🖼️ ЗАГРУЗИТЬ АВАТАРКУ<input type="file" id="avUpload" accept="image/*" style="display:none"></label>
-        <label class="file-lbl g">🌄 ЗАГРУЗИТЬ ФОН МЕНЮ<input type="file" id="bgUpload" accept="image/*" style="display:none"></label>
+                <label class="file-lbl g">🎬 ФОН МЕНЮ (ФОТО / GIF / ВИДЕО)<input type="file" id="bgUpload" accept="image/*,video/*" style="display:none"></label>
         ${cu.bg?`<button id="bgResetBtn" class="g" style="font-size:10px;padding:6px">✖ УБРАТЬ ФОН</button>`:''}
+
       </div>
     `:''}
   `;
