@@ -2510,8 +2510,9 @@ function updateBomb(dt){
 function startRound(){
   round++;
   roundAct=1;
-  roundTimer=120;
+  roundTimer=gm==='casual'?3600:120;
   buyTimer=20;
+
   bombState={st:'none',prog:0,def:0};
   if(bombMesh)bombMesh.visible=false;
   $('bh').style.display='none';
