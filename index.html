@@ -1275,14 +1275,6 @@ function buildKnifeModel(){
     bladeMesh.rotation.x=-Math.PI/2;
     bladeMesh.position.set(0.082,0.004,-0.002);
     bladeGrp.add(bladeMesh);
-
-    // Глубокий изогнутый дол вдоль спинки клинка
-    const fuller=new T.Mesh(new T.TorusGeometry(0.155,0.0055,10,36,Math.PI*0.58),accentMat);
-    fuller.rotation.x=Math.PI/2;
-    fuller.rotation.z=-0.55;
-    fuller.position.set(0.115,0.009,0.125);
-    bladeGrp.add(fuller);
-
     // Позиция кисти и керамбита в кадре как на 3-м скриншоте CS:GO
     if(rArm){
       rArm.position.set(0.01,-0.015,-0.16);
