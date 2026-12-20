@@ -1974,7 +1974,8 @@ function init(){
     R.toneMappingExposure=1.15;
     document.body.appendChild(R.domElement);
     Sc=new T.Scene();
-    Cm=new T.PerspectiveCamera(fov,innerWidth/innerHeight,.08,320);
+        Cm=new T.PerspectiveCamera(fov,innerWidth/innerHeight,.08,520);
+
     Cm.rotation.order='YXZ';Sc.add(Cm);
     window.Cm=Cm;
     Sc.add(new T.HemisphereLight(0xffffff,0x8b6f47,1.4));
