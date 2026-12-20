@@ -2393,11 +2393,6 @@ function updC(dt){
           bladeGrp.rotation.x=evalKeys([[0,0],[0.25,Math.PI*2],[0.6,Math.PI*2],[0.85,Math.PI*4],[1,Math.PI*4]],p);
           bladeGrp.position.y=Math.sin(p*Math.PI)*0.06;
         }
-
-        targetRX=inOut*0.34;
-        targetRY=Math.sin(p*Math.PI*2)*1.1*inOut;
-        targetRZ=inOut*0.6;
-        if(bladeGrp)bladeGrp.rotation.z=smoothstep(p)*Math.PI*2;
       }
       inspShiftX=-inOut*0.065;
       inspShiftY=inOut*0.05;
