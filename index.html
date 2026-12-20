@@ -2301,9 +2301,10 @@ function updC(dt){
     if(!W[pl.w]&&wgKnife){
       const bladeGrp=wgKnife.getObjectByName('knifeBladeGrp');
       const kId=cu.knife||'karambit';
-      if(bladeGrp&&kId==='karambit'){
-        bladeGrp.rotation.z=(1-easeOutCubic(tDraw))*Math.PI*4;
+           if(bladeGrp&&kId==='karambit'){
+        bladeGrp.rotation.z=(1-easeOutCubic(tDraw))*Math.PI*2;
       } else if(kId==='butterfly'){
+
         const hL=wgKnife.getObjectByName('bf_hL'),hR=wgKnife.getObjectByName('bf_hR');
         const fan=evalKeys([[0,2.4],[0.35,-1.5],[0.7,0.8],[1,0]],tDraw);
         if(hL)hL.rotation.y=fan;
