@@ -2252,8 +2252,9 @@ function updC(dt){
         if(hL)hL.rotation.y=fan;
         if(hR)hR.rotation.y=-fan;
         if(bladeGrp)bladeGrp.rotation.z=(1-easeOutCubic(tDraw))*Math.PI*2;
-      } else if(bladeGrp){
-        bladeGrp.rotation.x=Math.sin(tDraw*Math.PI)*Math.PI*2;
+         } else if(bladeGrp){
+        bladeGrp.rotation.x=(1-easeOutCubic(tDraw))*Math.PI*2;
+        bladeGrp.position.y=Math.sin(tDraw*Math.PI)*0.08;
       }
     }
   }
