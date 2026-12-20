@@ -838,8 +838,9 @@ function renderProfile(name){
         else alert('Неверный код синхронизации');
       };
       $('avUpload').onchange=e=>{loadImg(e.target.files[0],180,dataUrl=>{cu.avatar=dataUrl;saveCu();renderProfile(cu.n)})};
-      $('bgUpload').onchange=e=>{loadImg(e.target.files[0],960,dataUrl=>{cu.bg=dataUrl;saveCu();alert('Фон обновлён!')})};
-      if($('bgResetBtn'))$('bgResetBtn').onclick=()=>{cu.bg='';saveCu();renderProfile(cu.n)};
+           $('bgUpload').onchange=e=>{loadImg(e.target.files[0],960,(val,media)=>{cu.bg=val;saveCu();applyBgMedia('menu',media);alert('Фон меню обновлён!')},'bg_'+cu.n)};
+      if($('bgResetBtn'))$('bgResetBtn').onclick=()=>{cu.bg='';vzMediaDB('del','bg_'+cu.n);applyBgMedia('menu',null);saveCu();renderProfile(cu.n)};
+
     },10);
   }
 }
