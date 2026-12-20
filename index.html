@@ -3038,16 +3038,22 @@ function updateBots(dt){
       }
     } else {
       b.crouch=0;setCharacterCrouch(b.g,false);
-      const site=mapDef.sites[b.id%mapDef.sites.length];
-      const gx=bombState.st==='planted'?bombState.x:site.x;
-      const gz=bombState.st==='planted'?bombState.z:site.z;
+           const site=mapDef.sites[b.id%mapDef.sites.length];
+      let gx=bombState.st==='planted'?bombState.x:site.x;
+      let gz=bombState.st==='planted'?bombState.z:site.z;
+      if(bombState.st!=='planted'&&mapDef.waypoints&&mapDef.waypoints.length){
+        const wp=mapDef.waypoints[(b.id*3+(b._wpStep||0))%mapDef.waypoints.length];
+        if(Math.hypot(wp[0]-b.g.position.x,wp[1]-b.g.position.z)<4.5)b._wpStep=(b._wpStep||0)+1;
+        gx=wp[0];gz=wp[1];
+      }
       const dx=gx-b.g.position.x,dz=gz-b.g.position.z;
       const dist=Math.hypot(dx,dz);
-      if(dist>2.5){
-        const ang=Math.atan2(dx,dz)+Math.sin(performance.now()*0.001+b.id)*0.35;
+      if(dist>2.2){
+        const ang=Math.atan2(dx,dz)+Math.sin(performance.now()*0.001+b.id)*0.28;
         b.g.rotation.y=ang;
         moveWithSlide(b.g.position,Math.sin(ang)*b.sp*dt,Math.cos(ang)*b.sp*dt,b.g.position.y,0.45);
       }
+
     }
     const fh=getFloorHeightAt(b.g.position.x,b.g.position.z,b.g.position.y);
     b.g.position.y+=(fh-b.g.position.y)*(1-Math.exp(-12*dt));
