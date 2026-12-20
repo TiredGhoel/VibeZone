@@ -3108,7 +3108,8 @@ function updHUD(){
 function drawRadar(){
   const cv=$('radarCv');if(!cv||!pl)return;
   const ctx=cv.getContext('2d');
-  const sz=136,sc=sz/116;
+    const sz=136,sc=sz/132;
+
   ctx.clearRect(0,0,sz,sz);
   if(customRadarImg)return;
   if(!customRadarImg){
