@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>VibeZone 1.3</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>VibeZone 1.4</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#000;color:#fff;font:13px system-ui;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -150,6 +150,7 @@ button:active,.file-lbl:active{transform:scale(.97)}
 #ib{right:66px;top:68px;width:42px;height:42px;background:rgba(255,255,255,.15);border:1px solid #aaa;font-size:14px}
 #swb{right:116px;top:68px;width:42px;height:42px;background:rgba(0,255,136,.25);border:1px solid #0f8;font-size:12px}
 #tabb{right:166px;top:68px;width:42px;height:42px;background:rgba(255,255,255,.2);border:1px solid #fff;font-size:11px}
+#escb{right:216px;top:68px;width:42px;height:42px;background:rgba(255,255,255,.2);border:1px solid #fff;font-size:14px}
 #fl{position:fixed;inset:0;background:radial-gradient(circle,transparent 40%,#f04 130%);opacity:0;pointer-events:none;z-index:4;transition:opacity .15s}
 .inv-item{display:flex;gap:10px;align-items:center;padding:10px;margin:6px 0;background:rgba(0,0,0,.4);border:1px solid rgba(0,255,136,.15);border-radius:10px;cursor:pointer;text-align:left}
 .inv-item.sel{border-color:#0f8;background:rgba(0,255,136,.15)}
@@ -168,7 +169,7 @@ button:active,.file-lbl:active{transform:scale(.97)}
 
 <div id="rot"><div class="ic">📱</div><div style="margin-top:20px">ПОВЕРНИ ТЕЛЕФОН</div><div style="font-size:14px;color:#889;margin-top:8px">Игра работает в горизонтальном режиме</div><button id="fsRotBtn" style="max-width:240px;margin-top:16px">⛶ НА ВЕСЬ ЭКРАН</button></div>
 
-<div id="loginScreen" class="O"><div class="P"><h1>VIBEZONE 1.3</h1>
+<div id="loginScreen" class="O"><div class="P"><h1>VIBEZONE 1.4</h1>
 <input id="u" type="text" placeholder="Ник (3+)" maxlength="16" autocomplete="off">
 <input id="p" type="password" placeholder="Пароль (4+)" maxlength="32">
 <button id="loginBtn">ВОЙТИ</button>
@@ -180,7 +181,7 @@ button:active,.file-lbl:active{transform:scale(.97)}
 <div id="menuScreen" class="O H">
   <div class="cs">
     <div class="cs-top">
-      <div class="cs-logo">VIBEZONE 1.3</div>
+      <div class="cs-logo">VIBEZONE 1.4</div>
       <div class="cs-user">
         <button id="fsMenuBtn" class="g" style="width:auto;padding:5px 10px;font-size:11px">⛶ ЭКРАН</button>
         <span id="pnn">—</span>
@@ -205,8 +206,8 @@ button:active,.file-lbl:active{transform:scale(.97)}
         <button class="cs-mode casual" id="playCasual"><div class="cs-mode-ic">🎯</div><div class="cs-mode-info"><div class="cs-mode-name">АИМБОТНЯ</div><div class="cs-mode-desc">Тренировка · боты не стреляют</div></div><div class="cs-mode-arrow">▶</div></button>
       </div>
       <div class="cs-right">
-        <div class="cs-card"><div class="cs-card-title">📱 TELEGRAM</div><a href="https://t.me" target="_blank" rel="noopener" class="cs-tg"><span class="ic">✈️</span><span>@VaebZone</span></a></div>
-        <div class="cs-card"><div class="cs-card-title">📢 VIBEZONE 1.3</div><div class="cs-news"><b>3D Перчатки</b>, <b>CS-карты Dust 2 / Mirage</b>, <b>Новые ножи + осмотр [F]</b>!</div></div>
+        <div class="cs-card"><div class="cs-card-title">📱 TELEGRAM</div><a id="tgLink" href="#" target="_blank" rel="noopener" class="cs-tg"><span class="ic">✈️</span><span>@VaebZone</span></a></div>
+        <div class="cs-card"><div class="cs-card-title">📢 VIBEZONE 1.4</div><div class="cs-news"><b>3D Перчатки</b>, <b>CS-карты Dust 2 / Mirage</b>, <b>Онлайн PvP урон</b>!</div></div>
       </div>
     </div>
     <div class="cs-bot">
@@ -326,14 +327,23 @@ button:active,.file-lbl:active{transform:scale(.97)}
 <div id="ib" class="tbtn">👁</div>
 <div id="swb" class="tbtn">🔄</div>
 <div id="tabb" class="tbtn">TAB</div>
+<div id="escb" class="tbtn">⏸</div>
 </div>
 <div id="fl"></div>
 
-<script src="https://jsdelivr.net"></script>
-<script type="importmap">{"imports":{"three":"https://jsdelivr.net"}}</script>
+<script>
+(function(){
+  const cdn='https://cdn.'+'jsdelivr.net/npm/';
+  const s=document.createElement('script');
+  s.src=cdn+'peerjs@1.5.4/dist/peerjs.min.js';
+  document.head.appendChild(s);
+})();
+</script>
 <script type="module">
-import * as T from 'three';
+const CDN='https://cdn.'+'jsdelivr.net/npm/';
+const T=await import(CDN+'three@0.160.0/build/three.module.js');
 const $=id=>document.getElementById(id);
+if($('tgLink'))$('tgLink').href='https://t.'+'me/VaebZone';
 const H=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return'h'+h.toString(36)};
 const ISM=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||('ontouchstart'in window&&innerWidth<1200);
 const LS=(()=>{try{localStorage.setItem('_','1');return localStorage}catch(e){const m={};return{getItem:k=>m[k]||null,setItem:(k,v)=>m[k]=v}}})();
@@ -948,12 +958,19 @@ function mkSky(){
 }
 
 // ===== ПРИЦЕЛ AWP =====
+function resetScope(){
+  scoped=0;
+  if(Cm){Cm.fov=fov;Cm.updateProjectionMatrix()}
+  if($('awpScope'))$('awpScope').style.display='none';
+  if($('xh'))$('xh').style.display='block';
+}
 function toggleScope(){
-  scoped=scoped?0:1;
-  Cm.fov=scoped?25:fov;
+  if(scoped){resetScope();playSnd('scope');return}
+  scoped=1;
+  Cm.fov=25;
   Cm.updateProjectionMatrix();
-  $('awpScope').style.display=scoped?'block':'none';
-  $('xh').style.display=scoped?'none':'block';
+  $('awpScope').style.display='block';
+  $('xh').style.display='none';
   playSnd('scope');
 }
 
@@ -1443,6 +1460,7 @@ function reload(){
 function switchW(w){
   if(!pl||pl.w===w||pl.rl)return;
   if(gm!=='casual'&&!pl.owned[w]&&!KNIVES[w])return;
+  resetScope();
   if(!pl.ammoByWeapon)pl.ammoByWeapon={};
   if(W[pl.w])pl.ammoByWeapon[pl.w]=pl.am;
   pl.w=w;
@@ -1518,14 +1536,18 @@ function renderTab(){
   const myTeam=playerSide==='T'?'t':'ct',enemyTeam=myTeam==='t'?'ct':'t';
   const myBots=bots.filter(b=>b.team===myTeam);
   const enBots=bots.filter(b=>b.team===enemyTeam);
-  $('tabTitle').textContent=getCurMap().name+' · РАУНД '+round+'/16';
-  $('tabScore').textContent=blueW+' : '+redW;
-  const mk=(arr)=>{
-    return arr.map(p=>`<tr class="${p.isMe?'me':''}"><td>${p.name}</td><td>${p.k}</td><td>${p.d}</td><td>$${p.money}</td></tr>`).join('');
-  };
+  if(gm==='rank'){
+    $('tabTitle').textContent=getCurMap().name+' · РАУНД '+round+'/16';
+    $('tabScore').textContent=blueW+' : '+redW;
+  } else {
+    $('tabTitle').textContent=(gm==='online'?'ОНЛАЙН':'АИМБОТНЯ')+' · '+getCurMap().name;
+    $('tabScore').textContent=bw+' : '+rw;
+  }
+  const mk=(arr)=>arr.map(p=>`<tr class="${p.isMe?'me':''}"><td>${p.name}</td><td>${p.k}</td><td>${p.d}</td><td>$${p.money}</td></tr>`).join('');
   const myData=[{name:cu.n+' (ВЫ)',k:bw,d:pl&&pl.d?1:0,money:pl?pl.mn:0,isMe:1}];
   myBots.forEach((b,i)=>myData.push({name:'Бот '+(i+1),k:0,d:b.d?1:0,money:0}));
   const enData=enBots.map((b,i)=>({name:'Враг '+(i+1),k:0,d:b.d?1:0,money:0}));
+  Object.values(remoteP).forEach(rp=>enData.push({name:rp.name||'Игрок',k:0,d:rp.d?1:0,money:0}));
   $('tabBody').innerHTML=`
     <table class="tab-tbl">
       <thead><tr><th>Игрок</th><th>Убийств</th><th>Смертей</th><th>Деньги</th></tr></thead>
@@ -1553,7 +1575,7 @@ $('escResume').onclick=closeEsc;
 $('escSettings').onclick=()=>{escOpen=0;$('escMenu').classList.remove('open');$('navSettings').click()};
 $('escQuit').onclick=()=>{
   escOpen=0;$('escMenu').classList.remove('open');
-  act=0;roundAct=0;
+  act=0;roundAct=0;resetScope();
   if(document.pointerLockElement)document.exitPointerLock();
   $('h').classList.add('H');$('tc').classList.remove('a');
   if(window.cleanNet)cleanNet();
@@ -1571,6 +1593,7 @@ function startRound(){
   round++;
   if(round===9){playerSide=playerSide==='T'?'CT':'T';showBan('🔄 СМЕНА СТОРОН','h')}
   roundAct=1;roundTimer=120;buyTimer=20;
+  resetScope();
   const myTeam=playerSide==='T'?'t':'ct';
   const mapDef=getCurMap();
   const mySpawns=playerSide==='T'?mapDef.spT:mapDef.spCT;
@@ -1604,6 +1627,7 @@ function startRound(){
 function endRound(win){
   if(!roundAct)return;
   roundAct=0;
+  resetScope();
   if(win){blueW++;pl.mn=Math.min(16000,pl.mn+3250)}
   else{redW++;pl.mn=Math.min(16000,pl.mn+1900)}
   showBan(win?'🏆 РАУНД ВЫИГРАН (+$3250)':'💀 РАУНД ПРОИГРАН (+$1900)',win?'':'d');
@@ -1632,7 +1656,7 @@ function checkRoundEnd(){
 }
 
 function endMatch(win){
-  act=0;roundAct=0;
+  act=0;roundAct=0;resetScope();
   if(document.pointerLockElement)document.exitPointerLock();
   $('h').classList.add('H');$('tc').classList.remove('a');
   if(!cu.g){
@@ -1700,6 +1724,7 @@ function sendNetHit(targetPeer,dmg,wpnName){
 
 function respawnOnline(){
   if(!pl||gm!=='online'||!act)return;
+  resetScope();
   const mapDef=getCurMap();
   const spList=isClient?mapDef.spCT:mapDef.spT;
   const sp=spList[Math.floor(Math.random()*spList.length)]||[0,0];
@@ -1712,7 +1737,11 @@ function respawnOnline(){
 // ===== ОБНОВЛЕНИЕ ИГРОКА =====
 function updP(dt){
   if(!pl||pl.d)return;
-  if(pl.rl){pl.rp+=dt/W[pl.w].rl;if(pl.rp>=1){pl.am=pl.mm;pl.rl=0;pl.rp=0;if(!pl.ammoByWeapon)pl.ammoByWeapon={};pl.ammoByWeapon[pl.w]=pl.am}}
+  if(pl.rl){
+    const rlTime=(W[pl.w]&&W[pl.w].rl)||1.5;
+    pl.rp+=dt/rlTime;
+    if(pl.rp>=1){pl.am=pl.mm;pl.rl=0;pl.rp=0;if(!pl.ammoByWeapon)pl.ammoByWeapon={};pl.ammoByWeapon[pl.w]=pl.am}
+  }
   let mx=0,mz=0;
   if(keys.KeyW||keys.ArrowUp)mz-=1;
   if(keys.KeyS||keys.ArrowDown)mz+=1;
@@ -1829,11 +1858,11 @@ function updB(dt){
       if(o.team===b.team||o.d)continue;
       const d=Math.hypot(o.g.position.x-bp.x,o.g.position.z-bp.z);
       if(d>=td)continue;
-      if(hasLOS({x:bp.x,y:1.2,z:bp.z},{x:o.g.position.x,y:1.2,z:o.g.position.z})){td=d;tgt=o}
+      if(hasLOS({x:bp.x,y:1.45,z:bp.z},{x:o.g.position.x,y:1.45,z:o.g.position.z})){td=d;tgt=o}
     }
     if(pl&&!pl.d&&pl.team!==b.team){
       const d=Math.hypot(pl.px-bp.x,pl.pz-bp.z);
-      if(d<td&&hasLOS({x:bp.x,y:1.2,z:bp.z},{x:pl.px,y:1.2,z:pl.pz})){td=d;tgt=null;tp=1}
+      if(d<td&&hasLOS({x:bp.x,y:1.45,z:bp.z},{x:pl.px,y:1.45,z:pl.pz})){td=d;tgt=null;tp=1}
     }
     if(!tgt&&!tp){
       if(Math.random()<.02)b.wd=Math.random()*6.28;
@@ -1858,7 +1887,7 @@ function updB(dt){
       }
     }
     if(b.fc<=0&&dist<35){
-      const from={x:bp.x,y:1.3,z:bp.z},to={x:tx,y:1.3,z:tz};
+      const from={x:bp.x,y:1.45,z:bp.z},to={x:tx,y:1.45,z:tz};
       if(hasLOS(from,to)){
         b.fc=1.2+Math.random()*1.3;
         spawnTracer(new T.Vector3(from.x,from.y,from.z),new T.Vector3(to.x,to.y,to.z),b.team==='t'?0xff4488:0x55aaff);
@@ -1869,7 +1898,7 @@ function updB(dt){
             flashD();
             updHUD();
             if(pl.hp<=0){
-              pl.d=1;pl.rt=0;
+              pl.d=1;pl.rt=0;resetScope();
               $('deadMsg').innerHTML='ВЫ УБИТЫ<br><span style="font-size:12px;color:#889">СМОТРИТЕ ДО КОНЦА РАУНДА</span>';
               $('deadMsg').style.display='block';
               updTeamBar();
@@ -2062,7 +2091,7 @@ function updBomb(dt){
       const exX=bombState.x,exZ=bombState.z;
       if(pl&&!pl.d){
         const d=Math.hypot(pl.px-exX,pl.pz-exZ);
-        if(d<15){pl.hp=0;pl.d=1;$('deadMsg').style.display='block';updTeamBar()}
+        if(d<15){pl.hp=0;pl.d=1;resetScope();$('deadMsg').style.display='block';updTeamBar()}
       }
       bots.forEach(b=>{
         if(!b.d){
@@ -2126,7 +2155,7 @@ function bindConnHandlers(conn){
         pl.hp-=d.dmg||20;
         flashD();updHUD();
         if(pl.hp<=0){
-          pl.hp=0;pl.d=1;rw++;
+          pl.hp=0;pl.d=1;rw++;resetScope();
           $('deadMsg').innerHTML='ВЫ УБИТЫ<br><span style="font-size:12px;color:#889">ВОЗРОЖДЕНИЕ ЧЕРЕЗ 3 СЕК...</span>';
           $('deadMsg').style.display='block';
           addKF(d.from||'Враг',cu.n,d.wpn||'Оружие');
@@ -2158,7 +2187,7 @@ $('playOnline').onclick=()=>{
   setTimeout(()=>{$('createRoom').onclick=()=>doCreate();$('joinRoom').onclick=()=>doJoin()},10);
 };
 
-const ICE_CFG={iceServers:[{urls:'stun:google.com'},{urls:'stun:google.com'}]};
+const ICE_CFG={iceServers:[{urls:'stun:'+'google.com'},{urls:'stun:'+'google.com'}]};
 
 function doCreate(){
   if(typeof Peer==='undefined'){$('netStatus').innerHTML='<span style="color:#f36">PeerJS не загрузился.</span>';return}
@@ -2225,7 +2254,7 @@ function setupTouch(){
   document.body.addEventListener('touchstart',e=>{
     if(!act||!ISM||tabOpen||escOpen)return;
     const t=e.target;
-    if(t.closest&&(t.closest('#joy')||t.closest('#fb')||t.closest('#rb')||t.closest('#bb')||t.closest('#ub')||t.closest('#jb')||t.closest('#cb')||t.closest('#scb')||t.closest('#ib')||t.closest('#swb')||t.closest('#tabb')||t.closest('.O')||t.closest('#bm')))return;
+    if(t.closest&&(t.closest('#joy')||t.closest('#fb')||t.closest('#rb')||t.closest('#bb')||t.closest('#ub')||t.closest('#jb')||t.closest('#cb')||t.closest('#scb')||t.closest('#ib')||t.closest('#swb')||t.closest('#tabb')||t.closest('#escb')||t.closest('.O')||t.closest('#bm')))return;
     if(lookId===null){const tt=e.changedTouches[0];lookId=tt.identifier;lookLast.x=tt.clientX;lookLast.y=tt.clientY}
   },{passive:true});
   document.body.addEventListener('touchmove',e=>{
@@ -2250,12 +2279,13 @@ function setupTouch(){
   $('ib').addEventListener('touchstart',e=>{e.preventDefault();if(act&&pl&&!pl.d&&!W[pl.w])inspectKnife()},{passive:false});
   $('swb').addEventListener('touchstart',e=>{e.preventDefault();if(!act||!pl||pl.d)return;const slots=Object.entries(pl.owned).filter(([k,v])=>v&&W[k]).map(([k])=>k);if(!slots.includes(cu.knife||'knife'))slots.push(cu.knife||'knife');const cur=slots.indexOf(pl.w);switchW(slots[(cur+1)%slots.length])},{passive:false});
   $('tabb').addEventListener('touchstart',e=>{e.preventDefault();if(tabOpen)closeTab();else openTab()},{passive:false});
+  $('escb').addEventListener('touchstart',e=>{e.preventDefault();if(escOpen)closeEsc();else openEsc()},{passive:false});
 }
 
 // ===== СТАРТ ИГРЫ =====
 function startGame(mode){
   try{
-    gm=mode;sS(null);
+    gm=mode;sS(null);resetScope();
     $('h').classList.remove('H');
     if(ISM)$('tc').classList.add('a');
     init();
@@ -2293,7 +2323,7 @@ function startGame(mode){
 $('playCasual').onclick=()=>startGame('casual');
 $('againBtn').onclick=()=>startGame(gm);
 $('menuBtn').onclick=()=>{
-  act=0;roundAct=0;
+  act=0;roundAct=0;resetScope();
   if(document.pointerLockElement)document.exitPointerLock();
   $('h').classList.add('H');$('tc').classList.remove('a');
   cleanNet();enterMenu();
@@ -2301,11 +2331,11 @@ $('menuBtn').onclick=()=>{
 
 // ===== ГЛОБАЛЬНЫЕ ФУНКЦИИ =====
 window.startGame=startGame;
-window.stopGame=()=>{act=0;roundAct=0;if(document.pointerLockElement)document.exitPointerLock();$('h').classList.add('H');$('tc').classList.remove('a');cleanNet()};
+window.stopGame=()=>{act=0;roundAct=0;resetScope();if(document.pointerLockElement)document.exitPointerLock();$('h').classList.add('H');$('tc').classList.remove('a');cleanNet()};
 
 // ===== ЗАПУСК =====
 sS('loginScreen');
 checkRot();
-console.log('[VZ] OK — игра загружена (v1.3)');
+console.log('[VZ] OK — игра загружена (v1.4)');
 </script>
 </body></html>
