@@ -2833,14 +2833,17 @@ function startRound(){
   $('bh').style.display='none';
   $('deadMsg').style.display='none';
 
-  if(round===9&&gm==='rank'){
+   if(round===9&&gm==='rank'){
     playerSide=playerSide==='T'?'CT':'T';
     pl.team=playerSide.toLowerCase();
+    // Меняем стороны всем ботам тоже, чтобы состав команд сохранился, а очки остались у своих!
+    bots.forEach(b=>{b.team=b.team==='ct'?'t':'ct'});
     pl.mn=800;
     pl.owned={glock:1};
     pl.w='glock';
-    showBanner('🔄 СМЕНА СТОРОН! ОРУЖИЕ СБРОШЕНО','#fd0',2800);
+    showBanner('🔄 СМЕНА СТОРОН! ВЫ ТЕПЕРЬ '+playerSide,'#fd0',2800);
   }
+
 
   if(gm==='duel'){
     pl.owned={awp:1,deag:1};
