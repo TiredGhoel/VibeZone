@@ -2881,8 +2881,9 @@ function endRound(winTeam,reason){
   if(!roundAct)return;
   roundAct=0;
   if(buyOp){buyOp=0;$('bm').classList.remove('open')}
-  if(winTeam==='ct')blueW++;else redW++;
   const iWon=winTeam===pl.team;
+  // blueW = победы команды игрока, redW = победы команды противника (не сбрасываются при смене сторон!)
+  if(iWon)blueW++;else redW++;
   pl.mn=Math.min(16000,pl.mn+(iWon?3250:1900));
   showBanner((iWon?'ПОБЕДА В РАУНДЕ! ':'РАУНД ПРОИГРАН! ')+reason,iWon?'#0f8':'#f36',2600);
   updHUD();
@@ -2902,8 +2903,9 @@ function finishMatch(){
   resetScope();
   $('h').classList.add('H');
   $('tc').classList.remove('a');
-  const myScore=pl.team==='ct'?blueW:redW;
-  const enScore=pl.team==='ct'?redW:blueW;
+  const myScore=blueW;
+  const enScore=redW;
+
   const won=myScore>=enScore;
   const mmrDelta=(gm==='rank'||gm==='duel')?(won?28:-20):0;
   cu.k=Math.max(0,(cu.k||0)+mmrDelta);
