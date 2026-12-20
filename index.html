@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>VibeZone 1.31</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>VibeZone 1.3</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#000;color:#fff;font:13px system-ui;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -112,7 +112,7 @@ button:active,.file-lbl:active{transform:scale(.97)}
 #deadMsg{top:45%;left:50%;transform:translate(-50%,-50%);font-size:20px;font-weight:800;color:#f36;text-align:center;display:none;padding:14px 24px;background:rgba(0,0,0,.8);border-radius:12px;border:2px solid #f36}
 #killfeed{top:8px;right:14px;display:flex;flex-direction:column;gap:3px;align-items:flex-end;z-index:6}
 .kf{background:rgba(0,0,0,.82);padding:4px 9px;border-radius:5px;font-size:11px;border-left:3px solid #0f8;display:flex;align-items:center;gap:4px}
-.kf b{color:#0f8}.kf .v{color:#f36}.kf .w{color:#fd0;font-weight:bold}
+.kf b{color:#0f8}.kf .v{color:#f36}.kf .w{color:#fd0;font-weight:bold}.kf .ns{color:#00f5ff;font-weight:900}
 #minimap{top:84px;left:14px;width:136px;height:136px;background:rgba(0,0,0,.82);border:1px solid #0f8;border-radius:8px;overflow:hidden;transform-origin:top left;background-size:cover;background-position:center}
 #minimap canvas{position:relative!important;z-index:auto!important;width:100%!important;height:100%!important;inset:auto!important}
 #bm{position:fixed;inset:0;background:rgba(5,5,15,.9);z-index:20;display:none;align-items:center;justify-content:center}
@@ -212,7 +212,7 @@ button:active,.file-lbl:active{transform:scale(.97)}
       </div>
       <div class="cs-right">
         <div class="cs-card"><div class="cs-card-title">📱 TELEGRAM</div><a id="tgLink" href="#" target="_blank" rel="noopener" class="cs-tg"><span class="ic">✈️</span><span>@VaebZone</span></a></div>
-        <div class="cs-card"><div class="cs-card-title">📢 VIBEZONE 1.5</div><div class="cs-news"><b>Пиксельные и PBR-скины</b>, <b>Керамбит и Бабочка как в CS:GO [F]</b>, <b>AWP Lego 1v1</b>!</div></div>
+        <div class="cs-card"><div class="cs-card-title">📢 VIBEZONE 1.5</div><div class="cs-news"><b>Закруглённые ножи CS:GO</b>, <b>[⚡ NOSCOPE] на AWP</b>, <b>Туннели, зигзаги и платформы без проваливаний</b>!</div></div>
       </div>
     </div>
     <div class="cs-bot">
@@ -398,7 +398,6 @@ function playSnd(type){
   try{
     if(AC.state==='suspended')AC.resume();
     const now=AC.currentTime;
-    // Выстрелы с шумовым хлопком + низкочастотным ударом
     if(type==='awp'||type==='ak'||type==='deag'||type==='glock'){
       const src=AC.createBufferSource();src.buffer=getNoise();
       const flt=AC.createBiquadFilter();flt.type='lowpass';
@@ -479,7 +478,6 @@ if(Object.keys(clans).length===0){
   try{LS.setItem('vzc',JSON.stringify(clans));LS.setItem('vzu',JSON.stringify(users))}catch(e){}
 }
 
-// Автоматическая синхронизация мирового топа через PeerJS-хаб
 function syncGlobalLeaderboard(){
   if(typeof Peer==='undefined')return;
   try{
@@ -942,7 +940,6 @@ function getSkinMat(skId,part){
   bx.fillStyle='#808080';bx.fillRect(0,0,sz,sz);
 
   if(s.pixel){
-    // Чёткий пиксель-арт паттерн (16x16 крупных пикселей)
     const step=16;
     for(let y=0;y<sz;y+=step){
       for(let xx=0;xx<sz;xx+=step){
@@ -1046,7 +1043,7 @@ $('navInv').onclick=()=>{
     <div style="color:#0f8;font-weight:bold;margin-bottom:4px">2. МОДЕЛЬ НОЖА:</div>
     ${Object.entries(KNIVES).map(([k,v])=>{
       const sel=cu.knife===k;
-      return `<div class="inv-item ${sel?'sel':''}" data-k="${k}"><div class="inv-icon">${v.icon}</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${v.n}</div><div style="font-size:10px;color:#889">Урон ${v.d} · Осмотр на [F] как в CS:GO</div></div><div style="color:${sel?'#0f8':'#fd0'};font-weight:bold">${sel?'✓':'ВЫБРАТЬ'}</div></div>`;
+      return `<div class="inv-item ${sel?'sel':''}" data-k="${k}"><div class="inv-icon">${v.icon}</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${v.n}</div><div style="font-size:10px;color:#889">Урон ${v.d} · Закруглённый клинок · Осмотр на [F]</div></div><div style="color:${sel?'#0f8':'#fd0'};font-weight:bold">${sel?'✓':'ВЫБРАТЬ'}</div></div>`;
     }).join('')}
     <div style="color:#0f8;font-weight:bold;margin:12px 0 6px">3. СКИНЫ ОРУЖИЯ И НОЖЕЙ (PBR + ПИКСЕЛЬНЫЕ):</div>
     ${wList.map(([wk,wn])=>`
@@ -1064,7 +1061,7 @@ $('navInv').onclick=()=>{
   },10);
 };
 
-// ===== ВИД РУК И ПЕРЧАТОК ОТ 1-ГО ЛИЦА КАК В CS:GO (ПО ТВОИМ СКРИНШОТАМ) =====
+// ===== ВИД РУК И ПЕРЧАТОК ОТ 1-ГО ЛИЦА КАК В CS:GO =====
 function buildGloveHands(mode){
   const hands=new T.Group();
   const gId=(cu&&cu.glove)||'pandora';
@@ -1133,7 +1130,6 @@ function buildGloveHands(mode){
   const lArm=makeArm('L');lArm.name='armL';
 
   if(mode==='knife'){
-    // Хват как на 1-м скриншоте CS:GO: правая держит нож внизу справа, левая приоткрыта впереди слева
     rArm.position.set(0.03,-0.025,-0.06);
     rArm.rotation.set(0.08,-0.15,-0.16);
     lArm.position.set(-0.38,-0.045,-0.24);
@@ -1201,163 +1197,281 @@ function buildWeaponModel(w){
   wg.add(wgGun);
 }
 
-// ===== ТОЧНЫЕ 3D-МОДЕЛИ НОЖЕЙ КАК В CS:GO (ПО ТВОИМ ФОТО) =====
+// ===== ЗАКРУГЛЁННЫЕ 3D-МОДЕЛИ НОЖЕЙ КАК В CS:GO (EXTRUDE + BEVEL) =====
 function buildKnifeModel(){
   wgKnife=new T.Group();wgGun=null;
   const kId=cu.knife||'karambit';
   const sk=(cu.skins&&cu.skins.knife)||'fade';
   const bladeMat=getSkinMat(sk,'main');
-  const handleMat=new T.MeshStandardMaterial({color:0x16181d,roughness:0.42,metalness:0.35});
   const accentMat=getSkinMat(sk,'dark');
+  const handleMat=new T.MeshStandardMaterial({color:0x15171c,roughness:0.38,metalness:0.32});
+  const metalRingMat=new T.MeshStandardMaterial({color:0x8e96a3,roughness:0.22,metalness:0.9});
   const bladeGrp=new T.Group();
   bladeGrp.name='knifeBladeGrp';
 
+  const bladeExtrude={depth:0.008,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.004,bevelThickness:0.004};
+  const gripExtrude={depth:0.022,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:0.009,bevelThickness:0.009};
+
   if(kId==='karambit'){
-    // Как на 1-м и 4-м скриншоте: изогнутый коготь с долом, выемками под пальцы и кольцом сзади
-    const outerArc=new T.Mesh(new T.TorusGeometry(.16,.024,14,38,Math.PI*1.12),bladeMat);
-    outerArc.position.set(.065,.038,-.27);outerArc.rotation.x=Math.PI/2;outerArc.rotation.z=Math.PI*0.32;bladeGrp.add(outerArc);
+    // 1. Закруглённый серповидный клинок Керамбита
+    const bShape=new T.Shape();
+    bShape.moveTo(0,0.028);
+    bShape.bezierCurveTo(0.08,0.036,0.165,0.005,0.215,-0.085);
+    bShape.bezierCurveTo(0.16,-0.035,0.085,-0.018,0.01,-0.024);
+    bShape.quadraticCurveTo(-0.008,0.002,0,0.028);
 
-    const innerFuller=new T.Mesh(new T.TorusGeometry(.138,.012,10,32,Math.PI*1.05),accentMat);
-    innerFuller.position.set(.065,.041,-.27);innerFuller.rotation.x=Math.PI/2;innerFuller.rotation.z=Math.PI*0.34;bladeGrp.add(innerFuller);
+    const bladeGeo=new T.ExtrudeGeometry(bShape,bladeExtrude);
+    bladeGeo.center();
+    const bladeMesh=new T.Mesh(bladeGeo,bladeMat);
+    bladeMesh.rotation.x=-Math.PI/2;
+    bladeMesh.rotation.z=-0.38;
+    bladeMesh.position.set(0.085,0.038,-0.33);
+    bladeGrp.add(bladeMesh);
 
-    const tip=new T.Mesh(new T.ConeGeometry(.026,.145,12),bladeMat);
-    tip.position.set(.212,.038,-.345);tip.rotation.z=-Math.PI*0.64;tip.rotation.y=0.28;bladeGrp.add(tip);
+    const fuller=new T.Mesh(new T.TorusGeometry(0.145,0.006,10,36,Math.PI*0.62),accentMat);
+    fuller.rotation.x=Math.PI/2;
+    fuller.rotation.z=0.35;
+    fuller.position.set(0.072,0.045,-0.255);
+    bladeGrp.add(fuller);
 
-    // Анатомическая чёрная рукоять с выемками под пальцы и насечками
-    const gripMain=new T.Mesh(new T.BoxGeometry(.044,.048,.185),handleMat);
-    gripMain.position.set(-.012,.015,-.135);gripMain.rotation.y=-0.18;bladeGrp.add(gripMain);
-    for(let i=0;i<3;i++){
-      const notch=new T.Mesh(new T.CylinderGeometry(.013,.013,.046,10),accentMat);
-      notch.rotation.z=Math.PI/2;notch.position.set(.008,.015,-.17+i*0.042);bladeGrp.add(notch);
+    // 2. Анатомическая закруглённая рукоять с 3 выемками под пальцы
+    const hShape=new T.Shape();
+    hShape.moveTo(0,0.026);
+    hShape.bezierCurveTo(0.055,0.038,0.125,0.035,0.175,0.014);
+    hShape.quadraticCurveTo(0.185,0,0.172,-0.018);
+    hShape.bezierCurveTo(0.145,-0.008,0.132,-0.008,0.118,-0.022);
+    hShape.bezierCurveTo(0.095,-0.008,0.082,-0.008,0.068,-0.022);
+    hShape.bezierCurveTo(0.045,-0.008,0.028,-0.008,0.006,-0.024);
+    hShape.quadraticCurveTo(-0.008,0,0,0.026);
+
+    const gripGeo=new T.ExtrudeGeometry(hShape,gripExtrude);
+    gripGeo.center();
+    const gripMesh=new T.Mesh(gripGeo,handleMat);
+    gripMesh.rotation.x=-Math.PI/2;
+    gripMesh.rotation.z=Math.PI*0.44;
+    gripMesh.position.set(-0.008,0.02,-0.155);
+    bladeGrp.add(gripMesh);
+
+    // 3. Закруглённое кольцо с ушком
+    const ring=new T.Mesh(new T.TorusGeometry(0.033,0.0085,16,32),bladeMat);
+    ring.rotation.x=Math.PI/2;
+    ring.position.set(-0.036,0.022,-0.042);
+    bladeGrp.add(ring);
+
+    const ringHorn=new T.Mesh(new T.ConeGeometry(0.011,0.026,10),metalRingMat);
+    ringHorn.rotation.z=Math.PI*0.72;
+    ringHorn.position.set(-0.058,0.022,-0.022);
+    bladeGrp.add(ringHorn);
+
+  } else if(kId==='butterfly'){
+    // 1. Клинок Bowie с изогнутым остриём
+    const bfShape=new T.Shape();
+    bfShape.moveTo(0,-0.022);
+    bfShape.lineTo(0.24,-0.02);
+    bfShape.bezierCurveTo(0.30,-0.015,0.34,0.008,0.365,0.038);
+    bfShape.bezierCurveTo(0.32,0.022,0.28,0.015,0.245,0.028);
+    bfShape.lineTo(0,0.024);
+    bfShape.quadraticCurveTo(-0.012,0,0,-0.022);
+
+    const bfGeo=new T.ExtrudeGeometry(bfShape,bladeExtrude);
+    bfGeo.center();
+    const bfBlade=new T.Mesh(bfGeo,bladeMat);
+    bfBlade.rotation.y=Math.PI/2;
+    bfBlade.position.set(0,0.052,-0.44);
+    bladeGrp.add(bfBlade);
+
+    // 2. Две скруглённые шарнирные рукоятки со вставками
+    function makeButterflyHandle(side){
+      const grp=new T.Group();
+      const s=side==='L'?-1:1;
+      const hShape=new T.Shape();
+      hShape.moveTo(0,0.016);
+      hShape.bezierCurveTo(0.08,0.024,0.16,0.022,0.23,0.008);
+      hShape.arc(0,-0.012,0.014,Math.PI/2,-Math.PI/2,true);
+      hShape.bezierCurveTo(0.16,-0.006,0.08,-0.004,0,-0.014);
+      hShape.arc(0,0.015,0.015,-Math.PI/2,Math.PI/2,true);
+
+      const hGeo=new T.ExtrudeGeometry(hShape,{depth:0.012,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.005,bevelThickness:0.005});
+      hGeo.center();
+      const body=new T.Mesh(hGeo,handleMat);
+      body.rotation.y=-Math.PI/2;
+      body.position.set(0,0,0.115);
+      grp.add(body);
+
+      const inlay=new T.Mesh(new T.CapsuleGeometry(0.007,0.14,6,12),accentMat);
+      inlay.rotation.x=Math.PI/2;
+      inlay.position.set(s*0.008,0.004,0.115);
+      grp.add(inlay);
+
+      const pin=new T.Mesh(new T.CylinderGeometry(0.013,0.013,0.024,14),metalRingMat);
+      pin.rotation.z=Math.PI/2;
+      grp.add(pin);
+      return grp;
     }
 
-    // Кольцо керамбита (выступает перед указательным пальцем как на 1-м фото)
-    const ring=new T.Mesh(new T.TorusGeometry(.034,.009,12,24),bladeMat);
-    ring.position.set(-.038,.018,-.035);ring.rotation.x=Math.PI/2;bladeGrp.add(ring);
-  } else if(kId==='butterfly'){
-    // Как на 2-м и 3-м скриншоте: изогнутый клинок Bowie + две шарнирные рукоятки с цветными вставками и защёлкой
-    const blade=new T.Mesh(new T.BoxGeometry(.016,.056,.34),bladeMat);blade.position.set(0,.048,-.42);bladeGrp.add(blade);
-    const clipPoint=new T.Mesh(new T.ConeGeometry(.028,.11,4),bladeMat);clipPoint.rotation.x=-Math.PI/2;clipPoint.position.set(0,.052,-.64);bladeGrp.add(clipPoint);
-    const guardPin=new T.Mesh(new T.CylinderGeometry(.016,.016,.042,10),handleMat);guardPin.rotation.z=Math.PI/2;guardPin.position.set(0,.048,-.24);bladeGrp.add(guardPin);
-
-    // Левая и правая шарнирные рукоятки с цветными вставками
-    const hL=new T.Group();hL.name='bf_hL';hL.position.set(-.018,.032,-.23);
-    const bL=new T.Mesh(new T.BoxGeometry(.018,.032,.23),handleMat);bL.position.set(0,0,.11);hL.add(bL);
-    const inL=new T.Mesh(new T.BoxGeometry(.021,.015,.17),accentMat);inL.position.set(0,0,.11);hL.add(inL);
-
-    const hR=new T.Group();hR.name='bf_hR';hR.position.set(.018,.032,-.23);
-    const bR=new T.Mesh(new T.BoxGeometry(.018,.032,.23),handleMat);bR.position.set(0,0,.11);hR.add(bR);
-    const inR=new T.Mesh(new T.BoxGeometry(.021,.015,.17),accentMat);inR.position.set(0,0,.11);hR.add(inR);
-    const latch=new T.Mesh(new T.BoxGeometry(.01,.01,.035),handleMat);latch.position.set(0,0,.235);hR.add(latch);
+    const hL=makeButterflyHandle('L');hL.name='bf_hL';hL.position.set(-0.017,0.036,-0.25);
+    const hR=makeButterflyHandle('R');hR.name='bf_hR';hR.position.set(0.017,0.036,-0.25);
+    const latch=new T.Mesh(new T.CapsuleGeometry(0.004,0.026,4,8),metalRingMat);
+    latch.rotation.x=Math.PI/2;latch.position.set(0,-0.005,0.24);hR.add(latch);
 
     bladeGrp.add(hL);bladeGrp.add(hR);
+
   } else if(kId==='m9'){
-    const blade=new T.Mesh(new T.BoxGeometry(.024,.072,.42),bladeMat);blade.position.set(0,.05,-.44);bladeGrp.add(blade);
-    const tip=new T.Mesh(new T.ConeGeometry(.036,.11,4),bladeMat);tip.rotation.x=-Math.PI/2;tip.position.set(0,.05,-.7);bladeGrp.add(tip);
-    const guard=new T.Mesh(new T.BoxGeometry(.028,.135,.024),handleMat);guard.position.set(0,.05,-.23);bladeGrp.add(guard);
-    const handle=new T.Mesh(new T.CylinderGeometry(.026,.028,.21,14),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,.03,-.12);bladeGrp.add(handle);
-  } else if(kId==='flip'){
-    const blade=new T.Mesh(new T.BoxGeometry(.022,.062,.34),bladeMat);blade.position.set(0,.05,-.4);bladeGrp.add(blade);
-    const tip=new T.Mesh(new T.ConeGeometry(.03,.1,4),bladeMat);tip.rotation.x=-Math.PI/2;tip.position.set(0,.05,-.62);bladeGrp.add(tip);
-    const handle=new T.Mesh(new T.BoxGeometry(.042,.052,.21),handleMat);handle.position.set(0,.02,-.14);bladeGrp.add(handle);
-  } else if(kId==='falchion'){
-    const blade=new T.Mesh(new T.BoxGeometry(.026,.076,.4),bladeMat);blade.position.set(0,.055,-.44);bladeGrp.add(blade);
-    const tip=new T.Mesh(new T.ConeGeometry(.038,.11,4),bladeMat);tip.rotation.x=-Math.PI/2;tip.position.set(0,.055,-.69);bladeGrp.add(tip);
-    const handle=new T.Mesh(new T.BoxGeometry(.048,.058,.21),handleMat);handle.position.set(0,.02,-.14);bladeGrp.add(handle);
+    const m9Shape=new T.Shape();
+    m9Shape.moveTo(0,-0.028);m9Shape.lineTo(0.32,-0.024);
+    m9Shape.quadraticCurveTo(0.38,-0.012,0.42,0.015);
+    m9Shape.quadraticCurveTo(0.35,0.032,0.30,0.028);
+    m9Shape.lineTo(0,0.028);
+    const m9Geo=new T.ExtrudeGeometry(m9Shape,bladeExtrude);m9Geo.center();
+    const blade=new T.Mesh(m9Geo,bladeMat);blade.rotation.y=Math.PI/2;blade.position.set(0,0.052,-0.46);bladeGrp.add(blade);
+
+    const guard=new T.Mesh(new T.CapsuleGeometry(0.014,0.11,6,12),handleMat);guard.position.set(0,0.052,-0.24);bladeGrp.add(guard);
+    const handle=new T.Mesh(new T.CapsuleGeometry(0.023,0.17,8,16),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,0.032,-0.13);bladeGrp.add(handle);
+
+  } else if(kId==='flip'||kId==='falchion'){
+    const fShape=new T.Shape();
+    fShape.moveTo(0,-0.024);
+    fShape.bezierCurveTo(0.14,-0.028,0.26,-0.012,0.36,0.028);
+    fShape.bezierCurveTo(0.26,0.036,0.12,0.032,0,0.024);
+    const fGeo=new T.ExtrudeGeometry(fShape,bladeExtrude);fGeo.center();
+    const blade=new T.Mesh(fGeo,bladeMat);blade.rotation.y=Math.PI/2;blade.position.set(0,0.052,-0.43);bladeGrp.add(blade);
+
+    const handle=new T.Mesh(new T.CapsuleGeometry(0.022,0.17,8,16),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,0.025,-0.15);bladeGrp.add(handle);
+
   } else {
-    const blade=new T.Mesh(new T.BoxGeometry(.02,.062,.34),bladeMat);blade.position.set(0,.05,-.4);bladeGrp.add(blade);
-    const handle=new T.Mesh(new T.BoxGeometry(.042,.052,.19),handleMat);handle.position.set(0,.02,-.14);bladeGrp.add(handle);
+    const sShape=new T.Shape();
+    sShape.moveTo(0,-0.022);sShape.lineTo(0.28,-0.018);sShape.quadraticCurveTo(0.34,0,0.36,0.018);sShape.lineTo(0,0.022);
+    const sGeo=new T.ExtrudeGeometry(sShape,bladeExtrude);sGeo.center();
+    const blade=new T.Mesh(sGeo,bladeMat);blade.rotation.y=Math.PI/2;blade.position.set(0,0.05,-0.42);bladeGrp.add(blade);
+    const handle=new T.Mesh(new T.CapsuleGeometry(0.021,0.16,8,16),handleMat);handle.rotation.x=Math.PI/2;handle.position.set(0,0.024,-0.15);bladeGrp.add(handle);
   }
+
   wgKnife.add(bladeGrp);
   wgKnife.add(buildGloveHands('knife'));
   animState.drawT=0.42;
   wg.add(wgKnife);
 }
-// ===== КАРТЫ (УНИКАЛЬНЫЕ ПОЗИЦИИ ПО СХЕМАМ CS:GO + AWP LEGO 1v1) =====
+// ===== КАРТЫ (ПЛОТНЫЕ ЗИГЗАГИ, ЗАКРЫТЫЕ ТУННЕЛИ С ПОТОЛКАМИ, ПЛАТФОРМЫ И ЯЩИКИ) =====
 const MAPS=[
-  {id:'dust2',name:'DUST 2',desc:'Схема CS:GO · зигзаги Catwalk/Short · Pit · A/B Plat · Tunnels',
+  {id:'dust2',name:'DUST 2',desc:'Схема CS:GO · зигзаги Catwalk/Short · закрытые B Tunnels · Pit · A/B Plat',
    sites:[{n:'A',x:38,z:-36,y:2.4},{n:'B',x:-39,z:-36,y:1.2}],
    spT:[[-12,48],[-4,48],[4,48],[12,48],[0,44]],
    spCT:[[-6,-42],[2,-42],[10,-42],[-12,-38],[6,-36]],
-   build:(addW,addPlat,addRamp,addDeco)=>{
+   build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
      addW(0,-56,116,3,9);addW(0,56,116,3,9);addW(-56,0,3,116,9);addW(56,0,3,116,9);
-     // T Spawn & Suicide & Outside Long
-     addW(-24,38,16,8,5);addW(11,34,12,18,5);addW(32,38,12,8,5);
-     // Long Doors -> Long A -> Pit -> A Ramp -> A Plat
-     addW(22,22,4,20,5);addW(35,24,10,3,5);addW(48,26,6,22,4.5);
-     addPlat(41,14,10,12,0.55);addW(22,-8,4,24,5);addW(47,-14,7,4,2.6);
+
+     // T Spawn, Suicide и зигзаг к Outside Long
+     addW(-24,38,16,8,5.5);addW(11,34,12,18,5.5);addW(32,38,12,8,5.5);
+     addDeco('crate',-16,42,0);addDeco('crate',2,42,0);addDeco('crate',22,42,0);
+
+     // Long Doors (закрытый шлюз с крышей) -> Long A -> Pit -> A Ramp -> A Plat
+     addW(22,22,4,22,5.5);addW(35,24,10,3,5.5);addW(48,26,6,24,5.5);
+     addRoof(35,22,24,12,4.6); // Потолок над Long Doors / Blue
+     addPlat(41,14,10,12,0.55);addW(22,-8,4,24,5.5);addW(47,-14,7,4,2.6);
+     addDeco('crate',30,10,0);addDeco('crate',44,2,0);addDeco('crate',34,-12,0);
+
+     // Плент A (A Plat) + подъём A Ramp + зигзаг-укрытия
      addPlat(38,-37,24,20,2.4);addRamp(43,-22,12,10,0,2.4,'z-');
-     addW(46,-48,10,6,5.5);addW(33,-33,3.5,3.5,4.2);addW(20,-28,10,4,5);
+     addW(46,-48,10,6,5.5);addW(33,-33,3.5,3.5,4.2);addW(20,-28,10,4,5.5);
+     addDeco('crate',36,-35,2.4);addDeco('crate',42,-40,2.4);addDeco('crate',29,-41,2.4);
+
      // Зигзаги Mid -> Catwalk -> Xbox -> Short A
-     addW(-10,12,5,32,5.5);addPlat(4,-6,3.2,3.2,1.6);
+     addW(-10,12,5,34,5.5);addPlat(4,-6,3.2,3.2,1.6);
      addPlat(13,-14,8,14,1.2);addRamp(13,-3,8,8,0,1.2,'z-');
      addPlat(17,-35,10,14,2.4);addRamp(15,-24,8,8,1.2,2.4,'z-');
-     addW(-5,-18,7,3,5);addW(7,-18,7,3,5);
-     // Upper B -> Lower B -> B Plat
-     addW(-36,24,18,10,5.5);addW(-48,-4,6,30,5.5);
-     addW(-22,-4,10,20,5.5);addW(-34,-12,8,4,5);
+     addW(11,-24,3,6,3.4); // Зигзаг-укрытие на Short A
+     addW(-5,-18,7,3,5.5);addW(7,-18,7,3,5.5);
+     addRoof(1,-18,18,6,4.8); // Арка над Mid Doors
+     addDeco('crate',-3,18,0);addDeco('crate',5,10,0);addDeco('crate',-3,-8,0);
+
+     // Закрытые Upper B & Lower B Tunnels (с потолками и зигзагами!)
+     addW(-36,24,18,10,5.5);addW(-48,-4,6,32,5.5);
+     addW(-22,-4,10,22,5.5);addW(-34,-12,8,4,5.5);
+     addW(-40,4,8,4,5.5); // Внутренний зигзаг в туннеле Upper B
+     addRoof(-36,4,26,34,4.6); // Потолок над Upper B Tunnels
+     addRoof(-16,-4,14,12,4.2); // Потолок над Lower B Tunnels
+     addDeco('crate',-32,12,0);addDeco('crate',-43,-6,0);
+
+     // Плент B (B Plat, Window, B Doors, Double Stack, Big Box, Car)
      addPlat(-40,-37,22,20,1.2);addRamp(-39,-24,10,6,0,1.2,'z-');
-     addW(-25,-26,7,3,5);addW(-17,-26,6,3,3.5);
+     addW(-25,-26,7,3,5.5);addW(-17,-26,6,3,3.5);
+     addRoof(-21,-26,14,6,4.8); // Потолок над B Doors / Window
      addW(-35,-33,3.5,3.5,3.2);addW(-45,-28,4,5,3.2);
-     addW(-47,-45,10,8,5);addW(-20,-15,5,3,2.4);
-     addDeco('crate',36,-35,2.4);addDeco('crate',-38,-35,1.2);addDeco('crate',-3,18,0);
+     addW(-47,-45,10,8,5.5);addW(-20,-15,5,3,2.4);
+     addDeco('crate',-38,-35,1.2);addDeco('crate',-31,-42,1.2);addDeco('crate',-44,-38,1.2);
      addDeco('barrel',48,-45,2.4);addDeco('barrel',-48,-22,0);
      addDeco('door',1,-18,0);addDeco('door',-21,-26,0);
      addDeco('sign',38,-48,'A');addDeco('sign',-39,-48,'B');
    }
   },
-  {id:'mirage',name:'MIRAGE',desc:'Схема CS:GO · Window · Underpass · Palace · Connector · Jungle · B Apps',
+  {id:'mirage',name:'MIRAGE',desc:'Схема CS:GO · закрытые Palace & B Apps · Underpass · Window · зигзаги',
    sites:[{n:'A',x:12,z:34,y:1.0},{n:'B',x:-38,z:-28,y:1.2}],
    spT:[[44,-8],[44,0],[44,8],[40,-4],[40,4]],
    spCT:[[-26,30],[-20,36],[-14,30],[-24,22],[-16,24]],
-   build:(addW,addPlat,addRamp,addDeco)=>{
+   build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
      addW(0,-56,116,3,9);addW(0,56,116,3,9);addW(-56,0,3,116,9);addW(56,0,3,116,9);
-     // T Spawn -> Top Mid / A Ramp / T Apps
+
+     // T Spawn -> Top Mid / A Ramp / T Apps (с зигзагами)
      addW(30,-22,10,18,5.5);addW(30,14,10,14,5.5);
-     // A Site: Palace (2 этаж), Ramp, Tetris, Sandwich, Triple, Firebox, Ticket
-     addPlat(32,42,26,12,2.8);addRamp(46,30,8,12,0,2.8,'z+');addW(32,35,20,3,3.8);
+     addW(36,2,4,8,3.6); // Зигзаг на выходе с T Spawn
+     addDeco('crate',26,-6,0);addDeco('crate',38,-14,0);
+
+     // A Site: закрытый Palace (2 этаж с крышей), Ramp, Tetris, Sandwich, Triple, Firebox
+     addPlat(32,42,26,12,2.8);addRamp(46,30,8,12,0,2.8,'z+');addW(32,35,20,3,4.2);
+     addRoof(32,42,26,14,5.8); // Крыша над Palace
      addPlat(12,35,22,22,1.0);addRamp(24,26,8,8,0,1.0,'x-');
      addPlat(19,21,4,4,2.2);addW(15,20,2.5,3,2.2);
      addW(10,33,3.5,3.5,3.2);addW(17,45,3,3,2.8);addW(-4,43,6,6,4.2);
-     // Mid: Chair, Window, Underpass, Connector, Jungle, Stairs
+     addDeco('crate',12,36,1.0);addDeco('crate',6,28,1.0);addDeco('crate',18,38,1.0);
+
+     // Mid: Chair, закрытый Window, Underpass-туннель, Connector, Jungle, Stairs
      addW(8,-14,16,7,5.5);addW(6,-4,3,3,2.2);
      addPlat(-7,-2,9,10,2.4);addRamp(-14,6,6,8,0,2.4,'z-');addW(-7,4,9,2,3.4);
+     addRoof(-7,-2,10,12,5.4); // Потолок над Sniper's Nest (Window)
      addW(4,12,5,14,5.5);addW(-9,16,7,14,5.5);addPlat(-16,-10,8,8,0.8);
-     // B Site: B Apartments (2 этаж), Balcony, Van, Bench, Market, B Window
-     addPlat(-22,-38,32,10,2.6);addRamp(-4,-38,10,8,0,2.6,'x-');addW(-22,-32,26,3,3.6);
+     addRoof(-16,-10,10,10,4.2); // Потолок над Ladder / Underpass
+     addDeco('crate',16,-4,0);addDeco('crate',1,-8,0);addDeco('crate',-15,18,0);
+
+     // B Site: закрытые B Apartments с потолком, Balcony, Van, Bench, Market
+     addPlat(-22,-38,32,10,2.6);addRamp(-4,-38,10,8,0,2.6,'x-');addW(-22,-32,26,3,3.8);
+     addRoof(-20,-38,36,12,5.6); // Крыша над B Apartments и T Apps
+     addW(-14,-40,3,5,4.2); // Зигзаг-перегородка внутри B Apps
      addPlat(-38,-26,18,18,1.2);addPlat(-44,-16,5,3.5,2.2);
      addW(-48,-36,6,4,2.8);addW(-18,-18,14,8,5.5);
      addW(-44,8,14,16,5.5);addW(-30,10,3,6,3.8);
-     addDeco('crate',12,36,1.0);addDeco('crate',-37,-26,1.2);addDeco('crate',16,-4,0);
+     addRoof(-44,8,16,18,5.0); // Крыша над Market (Kitchen)
+     addDeco('crate',-37,-26,1.2);addDeco('crate',-32,-21,1.2);addDeco('crate',-42,-31,1.2);
      addDeco('barrel',22,-6,0);addDeco('door',-36,16,0);
      addDeco('sign',12,48,'A');addDeco('sign',-38,-46,'B');
    }
   },
-  {id:'mirage_xmas',name:'MIRAGE 🎄',desc:'Новогодний Mirage · снег, сугробы, гирлянды и все позиции',
+  {id:'mirage_xmas',name:'MIRAGE 🎄',desc:'Новогодний Mirage · снег, сугробы, закрытые туннели и все позиции',
    sites:[{n:'A',x:12,z:34,y:1.0},{n:'B',x:-38,z:-28,y:1.2}],
    spT:[[44,-8],[44,0],[44,8],[40,-4],[40,4]],
    spCT:[[-26,30],[-20,36],[-14,30],[-24,22],[-16,24]],
-   build:(addW,addPlat,addRamp,addDeco)=>{
-     MAPS[1].build(addW,addPlat,addRamp,addDeco);
+   build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
+     MAPS[1].build(addW,addPlat,addRamp,addDeco,addRoof);
      addDeco('tree',22,0,0);addDeco('tree',-22,20,0);addDeco('tree',12,35,1.0);addDeco('tree',-38,-26,1.2);
    }
   },
-  {id:'awp_lego',name:'AWP LEGO 1v1',desc:'Дуэльная арена из блоков Lego · вышки, мосты и укрытия для 1 на 1',
+  {id:'awp_lego',name:'AWP LEGO 1v1',desc:'Дуэльная арена из блоков Lego · зигзаги, мосты, туннель и укрытия',
    sites:[{n:'MID',x:0,z:0,y:1.6}],
    spT:[[0,34],[6,34],[-6,34],[0,32],[4,32]],
    spCT:[[0,-34],[-6,-34],[6,-34],[0,-32],[-4,-32]],
-   build:(addW,addPlat,addRamp,addDeco)=>{
+   build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
      addW(0,-42,64,3,8);addW(0,42,64,3,8);addW(-32,0,3,84,8);addW(32,0,3,84,8);
-     // Центральная вышка Lego и боковые мосты
      addPlat(0,0,10,10,1.6);
      addRamp(0,8,6,6,0,1.6,'z-');addRamp(0,-8,6,6,0,1.6,'z+');
      addW(0,0,3.2,3.2,4.2);
-     // Симметричные укрытия и снайперские башни на обоих спавнах
+     addRoof(0,0,12,12,5.2); // Крыша центральной башни Lego
      addPlat(-16,18,8,8,2.2);addRamp(-16,25,6,6,0,2.2,'z-');
      addPlat(16,-18,8,8,2.2);addRamp(16,-25,6,6,0,2.2,'z+');
      addW(-10,24,4,3,3.2);addW(10,24,4,3,3.2);
      addW(-10,-24,4,3,3.2);addW(10,-24,4,3,3.2);
-     addW(-18,0,4,12,3.6);addW(18,0,4,12,3.6);
+     addW(-18,0,4,14,3.8);addW(18,0,4,14,3.8);
+     // Зигзаг-коридоры по флангам
+     addW(-24,10,6,3,3.6);addW(-24,-10,6,3,3.6);
+     addW(24,10,6,3,3.6);addW(24,-10,6,3,3.6);
      addDeco('lego_block',-7,12,0);addDeco('lego_block',7,-12,0);
      addDeco('lego_block',-14,-14,0);addDeco('lego_block',14,14,0);
    }
@@ -1391,7 +1505,7 @@ function getZoneName(x,z,map){
     if(Math.abs(x)<7&&Math.abs(z)<7)return'LEGO TOWER MID';
     if(z>22)return'T SPAWN LEGO';
     if(z<-22)return'CT SPAWN LEGO';
-    return x<0?'LEFT BRIDGE':'RIGHT BRIDGE';
+    return x<0?'LEFT ZIGZAG LEGO':'RIGHT ZIGZAG LEGO';
   }
   if(map==='dust2'){
     if(z>38)return'T SPAWN';
@@ -1418,7 +1532,7 @@ function getZoneName(x,z,map){
     if(x<-26&&z<-16)return'B SITE / VAN'+sfx;
     if(x>=-26&&z<-28)return'B APARTMENTS'+sfx;
     if(x<-28&&z>=-16)return'MARKET / KITCHEN'+sfx;
-    if(x<-2&&z>=-14&&z<=6)return'WINDOW / LADDER'+sfx;
+    if(x<-2&&z>=-14&&z<=6)return'WINDOW / UNDERPASS'+sfx;
     return'MID / CATWALK'+sfx;
   }
   return'КАРТА';
@@ -1493,11 +1607,12 @@ function triggerInspect(){
   if(!W[pl.w])playSnd('knife_spin');
 }
 
-// ===== ВЫСОТА ПОЛА / ПЛАТФОРМ / ЛЕСТНИЦ =====
+// ===== ЖЕЛЕЗНАЯ ФИЗИКА ПОЛА, ПЛАТФОРМ, РАМП И ЯЩИКОВ (БЕЗ ПРОВАЛИВАНИЯ) =====
 function getFloorHeightAt(x,z,curY){
   let h=0;
+  const footReach=curY+0.82;
   for(const rp of ramps){
-    if(x>=rp.minX&&x<=rp.maxX&&z>=rp.minZ&&z<=rp.maxZ){
+    if(x>=rp.minX-0.25&&x<=rp.maxX+0.25&&z>=rp.minZ-0.25&&z<=rp.maxZ+0.25){
       let t=0;
       if(rp.dir==='z-')t=(rp.maxZ-z)/(rp.maxZ-rp.minZ);
       else if(rp.dir==='z+')t=(z-rp.minZ)/(rp.maxZ-rp.minZ);
@@ -1505,12 +1620,13 @@ function getFloorHeightAt(x,z,curY){
       else if(rp.dir==='x+')t=(x-rp.minX)/(rp.maxX-rp.minX);
       t=Math.max(0,Math.min(1,t));
       const rh=rp.h0+(rp.h1-rp.h0)*t;
-      if(rh>h&&curY+0.65>=rh)h=rh;
+      if(rh>h&&footReach>=rh)h=rh;
     }
   }
   for(const w of walls){
-    if(w.isPlat&&x>=w.minX-0.3&&x<=w.maxX+0.3&&z>=w.minZ-0.3&&z<=w.maxZ+0.3){
-      if(w.maxY>h&&curY+0.6>=w.maxY)h=w.maxY;
+    if(w.isRoof)continue;
+    if(x+0.34>=w.minX&&x-0.34<=w.maxX&&z+0.34>=w.minZ&&z-0.34<=w.maxZ){
+      if(w.maxY>h&&footReach>=w.maxY)h=w.maxY;
     }
   }
   return h;
@@ -1537,6 +1653,7 @@ function rebuildMapWorld(){
   const wm=new T.MeshStandardMaterial({map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':'sand_wall')),color:isLego?0x3b82f6:0xffffff,roughness:.72});
   const am=new T.MeshStandardMaterial({map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':'sand_wall')),roughness:.5,emissive:isSnow?0x3a6a9a:(isLego?0x000000:0x8b4a1a),emissiveIntensity:.18,color:isSnow?0xc8e0f8:(isLego?0xef4444:0xd4883a)});
   const platMat=new T.MeshStandardMaterial({map:getEnvTex(isSnow?'snow_floor':(isLego?'lego_studs':'sand_floor')),roughness:.8,color:isSnow?0xe4f0ff:(isLego?0xfacc15:0xbfa372)});
+  const roofMat=new T.MeshStandardMaterial({map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':'sand_wall')),roughness:.85,color:isSnow?0xc0d8f0:(isLego?0x2563eb:0x9c7d52)});
   const mapDef=getCurMap();
 
   function addW(x,z,w,d,h){
@@ -1549,8 +1666,13 @@ function rebuildMapWorld(){
     m.position.set(x,h/2,z);Sc.add(m);
     walls.push({minX:x-w/2,maxX:x+w/2,minY:0,maxY:h,minZ:z-d/2,maxZ:z+d/2,isPlat:true});
   }
+  function addRoof(x,z,w,d,h){
+    const m=new T.Mesh(new T.BoxGeometry(w,0.4,d),roofMat);
+    m.position.set(x,h+0.2,z);Sc.add(m);
+    walls.push({minX:x-w/2,maxX:x+w/2,minY:h,maxY:h+0.4,minZ:z-d/2,maxZ:z+d/2,isRoof:true});
+  }
   function addRamp(x,z,w,d,h0,h1,dir){
-    const steps=10;
+    const steps=12;
     for(let i=0;i<steps;i++){
       const t1=(i+1)/steps;
       const sh=h0+(h1-h0)*t1;
@@ -1573,9 +1695,9 @@ function rebuildMapWorld(){
     } else if(type==='lego_block'){
       const cols=[0xef4444,0x3b82f6,0xfacc15,0x22c55e];
       const col=cols[Math.abs(Math.round(x+z))%cols.length];
-      const m=new T.Mesh(new T.BoxGeometry(2.4,1.6,2.4),new T.MeshStandardMaterial({map:getEnvTex('lego_studs'),color:col,roughness:.4}));
-      m.position.set(x,by+.8,z);Sc.add(m);
-      walls.push({minX:x-1.2,maxX:x+1.2,minY:by,maxY:by+1.6,minZ:z-1.2,maxZ:z+1.2,isPlat:true});
+      const m=new T.Mesh(new T.BoxGeometry(2.4,1.4,2.4),new T.MeshStandardMaterial({map:getEnvTex('lego_studs'),color:col,roughness:.4}));
+      m.position.set(x,by+.7,z);Sc.add(m);
+      walls.push({minX:x-1.2,maxX:x+1.2,minY:by,maxY:by+1.4,minZ:z-1.2,maxZ:z+1.2,isPlat:true});
     } else if(type==='tree'){
       const tr=new T.Mesh(new T.CylinderGeometry(.25,.35,1.2,8),new T.MeshStandardMaterial({color:0x5c3a21}));
       tr.position.set(x,by+.6,z);Sc.add(tr);
@@ -1594,7 +1716,7 @@ function rebuildMapWorld(){
       m.position.set(x,by+1.6,z);Sc.add(m);
     }
   }
-  mapDef.build(addW,addPlat,addRamp,addDeco);
+  mapDef.build(addW,addPlat,addRamp,addDeco,addRoof);
   if(gm==='rank'){
     mapDef.sites.forEach(s=>{
       const sy=s.y||0;
@@ -1678,7 +1800,7 @@ function init(){
 function jump(){
   if(!pl||pl.d)return;
   const fh=getFloorHeightAt(pl.px,pl.pz,playerY);
-  if(playerY<=fh+.08)playerVY=6.4;
+  if(playerY<=fh+.08)playerVY=6.6;
 }
 
 function segAABB(o,d,w){
@@ -1722,7 +1844,6 @@ function renderBuy(){
       if(owned){switchW(k);renderBuy()}
       else if(can){
         pl.mn-=w.p;
-        // Условие: только 1 основное (slot 1) и 1 второстепенное (slot 2)
         Object.keys(pl.owned).forEach(ok=>{if(W[ok]&&W[ok].slot===w.slot)delete pl.owned[ok]});
         pl.owned[k]=1;
         pl.am[k]=w.m;
@@ -1813,22 +1934,23 @@ function reload(){
   playSnd('reload');
 }
 
-// ===== КОЛЛИЗИИ И ПЕРЕМЕЩЕНИЕ =====
-function canMoveTo(nx,nz,curY,rad=0.45){
+// ===== ЖЕЛЕЗНЫЕ КОЛЛИЗИИ И ПЕРЕМЕЩЕНИЕ (БЕЗ ПРОВАЛИВАНИЯ ПОД БЛОКИ) =====
+function canMoveTo(nx,nz,curY,rad=0.42){
   const lim=selMap==='awp_lego'?30:53.5;
   const limZ=selMap==='awp_lego'?40:53.5;
   if(nx<-lim||nx>lim||nz<-limZ||nz>limZ)return false;
-  const stepH=getFloorHeightAt(nx,nz,curY);
-  const effY=Math.max(curY,stepH);
+  const nextFloor=getFloorHeightAt(nx,nz,curY);
+  const effY=Math.max(curY,nextFloor);
   for(const w of walls){
     if(nx+rad>w.minX&&nx-rad<w.maxX&&nz+rad>w.minZ&&nz-rad<w.maxZ){
-      if(effY+0.55<w.maxY&&effY+1.65>w.minY)return false;
+      // Если игрок уже стоит на крыше блока (effY >= w.maxY - 0.14), блок считается полом и не блокирует шаг
+      if(effY+0.16<w.maxY&&effY+1.65>w.minY)return false;
     }
   }
   return true;
 }
 
-function moveWithSlide(pos,dx,dz,curY,rad=0.45){
+function moveWithSlide(pos,dx,dz,curY,rad=0.42){
   if(canMoveTo(pos.x+dx,pos.z+dz,curY,rad)){
     pos.x+=dx;pos.z+=dz;return true;
   }
@@ -1854,32 +1976,29 @@ function showHitMarker(isHead=false){
   setTimeout(()=>{if(xh)xh.style.transform='translate(-50%,-50%) scale(1) rotate(0deg)'},100);
 }
 
-function addKillfeed(killer,victim,weapon,isHead=false){
-  killfeed.unshift({k:killer,v:victim,w:weapon+(isHead?' 🎯':''),t:5.5});
+function addKillfeed(killer,victim,weapon,isHead=false,isNoscope=false){
+  killfeed.unshift({k:killer,v:victim,w:weapon,hs:isHead,ns:isNoscope,t:5.5});
   if(killfeed.length>5)killfeed.pop();
   renderKillfeed();
 }
 function renderKillfeed(){
   const el=$('killfeed');if(!el)return;
-  el.innerHTML=killfeed.map(item=>`<div class="kf"><b>${item.k}</b><span class="w">[${item.w}]</span><span class="v">${item.v}</span></div>`).join('');
+  el.innerHTML=killfeed.map(item=>`<div class="kf"><b>${item.k}</b><span class="w">[${item.w}]</span>${item.ns?'<span class="ns">⚡ NOSCOPE</span>':''}${item.hs?'<span class="ns">🎯</span>':''}<span class="v">${item.v}</span></div>`).join('');
 }
 
 // ===== ПРОВЕРКА ПОПАДАНИЯ ПО ВСЕЙ МОДЕЛЬКЕ ПЕРСОНАЖА (ГОЛОВА + КОРПУС + НОГИ) =====
 function raycastCharacterHit(eye,dir,maxDist,charPos,isCrouching){
   const cOff=isCrouching?-0.48:0;
-  // 1. Голова (высокий множитель урона)
   const headBox={
     minX:charPos.x-0.24,maxX:charPos.x+0.24,
     minY:charPos.y+1.48+cOff,maxY:charPos.y+1.94+cOff,
     minZ:charPos.z-0.24,maxZ:charPos.z+0.24
   };
-  // 2. Туловище и руки
   const bodyBox={
     minX:charPos.x-0.38,maxX:charPos.x+0.38,
     minY:charPos.y+0.74+cOff*0.6,maxY:charPos.y+1.48+cOff,
     minZ:charPos.z-0.32,maxZ:charPos.z+0.32
   };
-  // 3. Ноги (от стоп до пояса)
   const legsBox={
     minX:charPos.x-0.32,maxX:charPos.x+0.32,
     minY:charPos.y,maxY:charPos.y+0.74+cOff*0.6,
@@ -1901,7 +2020,6 @@ function shoot(){
   const w=W[pl.w];
   animState.inspT=0;
 
-  // Удар ножом
   if(!w){
     const kn=KNIVES[cu.knife||'karambit']||KNIVES.karambit;
     pl.cd=kn.rt;
@@ -1919,17 +2037,16 @@ function shoot(){
     }
     if(best){
       playSnd('knife_hit');showHitMarker(false);
-      damageBot(best,kn.d,kn.n,false,pl.n);
+      damageBot(best,kn.d,kn.n,false,pl.n,false);
     }
     Object.values(remoteP).forEach(rp=>{
       if(rp.d||rp.team===pl.team)return;
       const hit=raycastCharacterHit(eye,dir,kn.rg,new T.Vector3(rp.x,rp.y||0,rp.z),!!rp.cr);
-      if(hit){playSnd('knife_hit');sendNet({t:'dmg',to:rp.id,d:kn.d,w:kn.n,from:pl.n,hs:false})}
+      if(hit){playSnd('knife_hit');sendNet({t:'dmg',to:rp.id,d:kn.d,w:kn.n,from:pl.n,hs:false,ns:false})}
     });
     return;
   }
 
-  // Выстрел из огнестрельного оружия
   if(pl.am[pl.w]<=0){reload();return}
   pl.am[pl.w]--;
   pl.cd=w.rt;
@@ -1937,14 +2054,13 @@ function shoot(){
   playSnd(pl.w);
   updHUD();
 
-  // Честный ноускоп у AWP (разброс без скопа, 100% точность в скопе)
-  const spread=(pl.w==='awp'&&!scoped)?0.075:(crouch>0.5?0.003:0.012);
+  const isNoscope=(pl.w==='awp'&&!scoped);
+  const spread=isNoscope?0.072:(crouch>0.5?0.003:0.012);
   const rx=(Math.random()-0.5)*spread;
   const ry=(Math.random()-0.5)*spread;
   const dir=new T.Vector3(rx,ry,-1).applyEuler(Cm.rotation).normalize();
   const eye=Cm.position.clone();
 
-  // Проверка попадания в стену
   let wallDist=w.rg;
   const rayEnd=eye.clone().addScaledVector(dir,w.rg);
   const rayVec={x:rayEnd.x-eye.x,y:rayEnd.y-eye.y,z:rayEnd.z-eye.z};
@@ -1953,7 +2069,6 @@ function shoot(){
     if(t!==null&&t>0&&t*w.rg<wallDist)wallDist=t*w.rg;
   }
 
-  // Попадания по всей модельке ботов
   let hitBot=null,hitInfo=null,hitDist=wallDist;
   for(const b of bots){
     if(b.d||b.team===pl.team)continue;
@@ -1963,7 +2078,6 @@ function shoot(){
     }
   }
 
-  // Попадания по всей модельке сетевых игроков
   let hitRemote=null,remInfo=null;
   Object.values(remoteP).forEach(rp=>{
     if(rp.d||rp.team===pl.team)return;
@@ -1982,29 +2096,31 @@ function shoot(){
     showHitMarker(isHead);
     playSnd(isHead?'headshot':'hit');
     const dmg=Math.round(w.d*hitInfo.mult);
-    damageBot(hitBot,dmg,w.n,isHead,pl.n);
+    damageBot(hitBot,dmg,w.n,isHead,pl.n,isNoscope);
   } else if(hitRemote&&remInfo){
     const isHead=remInfo.zone==='head';
     showHitMarker(isHead);
     playSnd(isHead?'headshot':'hit');
     const dmg=Math.round(w.d*remInfo.mult);
-    sendNet({t:'dmg',to:hitRemote.id,d:dmg,w:w.n,from:pl.n,hs:isHead});
+    sendNet({t:'dmg',to:hitRemote.id,d:dmg,w:w.n,from:pl.n,hs:isHead,ns:isNoscope});
   }
   if(pl.w==='awp'&&scoped)resetScope();
   if(pl.am[pl.w]===0)reload();
 }
 
-function damageBot(b,dmg,wName,isHead,killerName){
+function damageBot(b,dmg,wName,isHead,killerName,isNoscope=false){
   if(b.d)return;
   b.h-=dmg;
   if(b.h<=0){
     b.h=0;b.d=1;b.g.visible=false;
-    addKillfeed(killerName,b.name||('Бот '+(b.id+1)),wName,isHead);
+    addKillfeed(killerName,b.name||('Бот '+(b.id+1)),wName,isHead,isNoscope);
     if(killerName===pl.n){
       pl.kills=(pl.kills||0)+1;
       cu.kills=(cu.kills||0)+1;
       const wObj=Object.values(W).find(x=>x.n===wName);
-      pl.mn=Math.min(16000,pl.mn+(wObj?wObj.reward:300));
+      const bonus=isNoscope?250:0;
+      pl.mn=Math.min(16000,pl.mn+(wObj?wObj.reward:300)+bonus);
+      if(isNoscope)showBanner('⚡ AWP NOSCOPE KILL! +$250','#00f5ff',1600);
       updHUD();
     }
     if(gm==='casual'){
@@ -2042,7 +2158,6 @@ function updC(dt){
   if(pl.kick>0)pl.kick=Math.max(0,pl.kick-dt*4.6);
   const kickCurve=Math.sin(pl.kick*Math.PI);
 
-  // Плавное доставание (с подкруткой для ножей как в CS:GO)
   let drawY=0,drawRZ=0;
   if(animState.drawT>0){
     animState.drawT=Math.max(0,animState.drawT-dt);
@@ -2061,7 +2176,6 @@ function updC(dt){
     }
   }
 
-  // Перезарядка со снятием магазина
   let rlPitch=0,rlRoll=0,rlY=0;
   if(pl.rl&&wgGun){
     const rp=1-(pl.rlt/Math.max(0.01,pl.rlDur||1.5));
@@ -2078,7 +2192,6 @@ function updC(dt){
     if(mag&&mag.userData.baseY!==undefined)mag.position.y+=(mag.userData.baseY-mag.position.y)*lerp;
   }
 
-  // Осмотр на [F] (Керамбит на пальце, Бабочка Inspect 2, Оружие)
   let targetRX=0,targetRY=0,targetRZ=0,inspShiftX=0,inspShiftY=0;
   if(animState.inspT>0){
     animState.inspT=Math.max(0,animState.inspT-dt);
@@ -2095,7 +2208,6 @@ function updC(dt){
           bladeGrp.rotation.x=inOut*0.22;
         }
       } else if(kId==='butterfly'){
-        // Inspect 2 как на 2-м скриншоте: раскрытие рукояток и вращение клинка
         const hL=wgKnife.getObjectByName('bf_hL'),hR=wgKnife.getObjectByName('bf_hR');
         const flap=Math.sin(p*Math.PI*3)*1.35*inOut;
         if(hL)hL.rotation.y=flap;
@@ -2152,7 +2264,6 @@ function showBanner(txt,col='#0f8',ms=2200){
 
 function isInsidePlantZone(x,z,map){
   if(map==='dust2'){
-    // Весь плент A или весь плент B
     if(x>=26&&x<=50&&z>=-48&&z<=-26)return'A';
     if(x>=-51&&x<=-28&&z>=-48&&z<=-26)return'B';
   } else if(map==='mirage'||map==='mirage_xmas'){
@@ -2214,14 +2325,13 @@ function updateBomb(dt){
 function startRound(){
   round++;
   roundAct=1;
-  roundTimer=120; // Ровно 2 минуты на раунд
+  roundTimer=120;
   buyTimer=20;
   bombState={st:'none',prog:0,def:0};
   if(bombMesh)bombMesh.visible=false;
   $('bh').style.display='none';
   $('deadMsg').style.display='none';
 
-  // При смене сторон после 8 раунда оружие НЕ сохраняется
   if(round===9&&gm==='rank'){
     playerSide=playerSide==='T'?'CT':'T';
     pl.team=playerSide.toLowerCase();
@@ -2258,7 +2368,6 @@ function startRound(){
   });
   updHUD();
 
-  // Открываем магазин в начале катки (1-й и 9-й раунд)
   if((round===1||round===9)&&gm==='rank'&&!buyOp){
     setTimeout(()=>{if(act&&roundAct&&!buyOp)toggleBuy()},250);
   }
@@ -2305,7 +2414,7 @@ function finishMatch(){
   sS('gameOver');
 }
 
-// ===== ИИ БОТОВ (С ПРИСЕДАНИЕМ В ПЕРЕСТРЕЛКЕ) =====
+// ===== ИИ БОТОВ =====
 function updateBots(dt){
   const mapDef=getCurMap();
   const stopShoot=gm==='casual';
@@ -2367,7 +2476,7 @@ function updateBots(dt){
   }
 }
 
-function damagePlayer(dmg,attackerName,wName,isHead=false){
+function damagePlayer(dmg,attackerName,wName,isHead=false,isNoscope=false){
   if(!pl||pl.d)return;
   pl.h=Math.max(0,pl.h-dmg);
   const fl=$('fl');if(fl){fl.style.opacity='0.55';setTimeout(()=>{fl.style.opacity='0'},160)}
@@ -2376,7 +2485,7 @@ function damagePlayer(dmg,attackerName,wName,isHead=false){
     pl.d=1;pl.deaths=(pl.deaths||0)+1;cu.deaths=(cu.deaths||0)+1;
     resetScope();
     $('deadMsg').style.display='block';
-    addKillfeed(attackerName,pl.n,wName,isHead);
+    addKillfeed(attackerName,pl.n,wName,isHead,isNoscope);
   }
 }
 
@@ -2428,6 +2537,7 @@ function drawRadar(){
     ctx.fillStyle='rgba(8,14,22,0.75)';ctx.fillRect(0,0,sz,sz);
     ctx.fillStyle='rgba(120,160,140,0.35)';
     for(const w of walls){
+      if(w.isRoof)continue;
       ctx.fillRect((w.minX+58)*sc,(w.minZ+58)*sc,(w.maxX-w.minX)*sc,(w.maxZ-w.minZ)*sc);
     }
   }
@@ -2590,7 +2700,7 @@ function handleNetMsg(msg){
       setCharacterCrouch(rm,!!msg.cr);
     }
   } else if(msg.t==='dmg'&&msg.to===myId){
-    damagePlayer(msg.d,msg.from,msg.w,!!msg.hs);
+    damagePlayer(msg.d,msg.from,msg.w,!!msg.hs,!!msg.ns);
   } else if(msg.t==='bomb_plant'){
     bombState={st:'planted',x:msg.x,y:msg.y,z:msg.z,t:40,site:msg.site};
     showBanner('💣 БОМБА ЗАЛОЖЕНА НА '+msg.site,'#f36',2500);
