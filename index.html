@@ -1222,7 +1222,8 @@ function buildKnifeModel(){
   const hands=buildGloveHands('knife');
   wgKnife.add(hands);
 
-  const rArm=hands.getObjectByName('armR');
+   const rArm=hands.getObjectByName('armR');
+  const lArm=hands.getObjectByName('armL');
   const gripSocket=new T.Group();
   gripSocket.position.set(0,-0.012,-0.115);
   (rArm||wgKnife).add(gripSocket);
