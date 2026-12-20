@@ -1878,7 +1878,12 @@ function rebuildMapWorld(){
 
   const floorTex=getEnvTex(isSnow?'snow_floor':(isLego?'lego_studs':'sand_floor'));
   floorTex.repeat.set(16,16);
-   const gnd=new T.Mesh(new T.PlaneGeometry(134,134),new T.MeshStandardMaterial({map:floorTex,color:isLego?0x4ade80:0xffffff,roughness:.85}));
+    const isBigMirage=(selMap==='mirage'||selMap==='mirage_xmas');
+  const mapSpan=isBigMirage?304:136;
+  floorTex.repeat.set(isBigMirage?38:16,isBigMirage?38:16);
+  Sc.fog=new T.Fog(isSnow?0xdcebf7:(isLego?0xb8e2ff:0xc9d8e0),isBigMirage?120:65,isBigMirage?340:175);
+  const gnd=new T.Mesh(new T.PlaneGeometry(mapSpan,mapSpan),new T.MeshStandardMaterial({map:floorTex,color:isLego?0x4ade80:0xffffff,roughness:.85}));
+
 
   gnd.rotation.x=-Math.PI/2;Sc.add(gnd);
 
