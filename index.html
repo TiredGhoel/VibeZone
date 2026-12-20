@@ -2833,14 +2833,15 @@ function showBanner(txt,col='#0f8',ms=2200){
 
 function isInsidePlantZone(x,z,map){
   if(map==='dust2'){
-    if(x>=26&&x<=50&&z>=-48&&z<=-26)return'A';
-    if(x>=-51&&x<=-28&&z>=-48&&z<=-26)return'B';
+    if(x>=30&&x<=58&&z>=-55&&z<=-31)return'A';
+    if(x>=-57&&x<=-33&&z>=-55&&z<=-31)return'B';
   } else if(map==='mirage'||map==='mirage_xmas'){
-    if(x>=1&&x<=23&&z>=23&&z<=46)return'A';
-    if(x>=-48&&x<=-28&&z>=-36&&z<=-17)return'B';
+    if(x>=1&&x<=27&&z>=28&&z<=54)return'A';
+    if(x>=-55&&x<=-33&&z>=-45&&z<=-23)return'B';
   }
   return null;
 }
+
 
 function updateBomb(dt){
   if(gm!=='rank'||!roundAct)return;
