@@ -1574,87 +1574,110 @@ const MAPS=[
    }
   },
 
-   {id:'mirage',name:'MIRAGE',desc:'Полная карта CS2 · 2-этажный Palace · Window · Underpass · B Apps · Market · Jungle',
-   sites:[{n:'A',x:14,z:40,y:1.0},{n:'B',x:-44,z:-34,y:1.2}],
-   spT:[[52,-10],[52,0],[52,10],[48,-5],[48,5]],
-   spCT:[[-32,36],[-24,42],[-16,36],[-28,28],[-18,30]],
+    {id:'mirage',name:'MIRAGE 300x300',desc:'Гигантский Mirage 300x300 CS2 · все позиции: Palace, Jungle, Window, Stairs, Underpass, B Apps, Market',
+   sites:[{n:'A',x:36,z:92,y:1.0},{n:'B',x:-96,z:-82,y:1.2}],
+   spT:[[118,-22],[118,-10],[118,2],[118,14],[110,-4]],
+   spCT:[[-72,86],[-60,96],[-48,86],[-66,72],[-52,74]],
    waypoints:[
-     [42,18],[28,28],[14,40],                  // Маршрут A Ramp -> A Site
-     [48,28],[36,48],[18,46],                  // Маршрут Palace (2 этаж) -> A Site
-     [32,-4],[10,-4],[-2,12],[8,34],           // Маршрут Mid -> Connector -> A Site
-     [24,-34],[-14,-44],[-38,-44],[-44,-34],   // Маршрут T Apps -> B Apartments -> B Site
-     [-18,-12],[-38,-14],[-44,-30]             // Маршрут Underpass -> Market -> B Site
+     [94,42],[64,66],[36,92],
+     [108,68],[82,114],[42,110],
+     [74,-8],[24,-8],[-8,32],[20,82],
+     [-24,36],[-22,4],[-18,-8],
+     [52,-82],[-32,-106],[-86,-106],[-96,-82],
+     [-42,-28],[-88,-32],[-96,-72]
    ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
-     // Периметр 132x132
-     addW(0,-64,132,3,10);addW(0,64,132,3,10);addW(-64,0,3,132,10);addW(64,0,3,132,10);
+     addW(0,-148,296,4,13);addW(0,148,296,4,13);addW(-148,0,4,296,13);addW(148,0,4,296,13);
 
      // 1. T-SPAWN, PROPS И ВЫХОДЫ НА TOP MID / A RAMP / T APPS
-     addW(36,-26,12,20,6.5);addW(36,16,12,16,6.5);
-     addW(43,2,4,10,4.0); // Зигзаг на выходе с T Spawn
-     addDeco('crate',30,-8,0);addDeco('crate',45,-16,0);
+     addPlat(116,-4,22,44,0.8);addRamp(102,-4,8,36,0,0.8,'x+');
+     addW(84,-62,24,44,8.5);
+     addW(84,40,24,38,8.5);
+     addW(98,4,6,20,5.2);
+     addDeco('crate',72,-18,0);addDeco('crate',102,-36,0);addDeco('crate',92,24,0);
 
-     // 2. A SITE: ДВУХЭТАЖНЫЙ ЗАКРЫТЫЙ PALACE, A RAMP, TETRIS, SANDWICH, TRIPLE, FIREBOX, TICKET
-     addPlat(36,50,32,14,2.8);             // Второй этаж Palace (Дворец)
-     addRamp(54,34,10,16,0,2.8,'z+');      // Лестница в Palace со стороны T
-     addW(36,42,24,3,4.2);                 // Перила/стена балкона Palace (оставлен выход на A!)
-     addRoof(36,50,34,16,6.2);             // Крыша над Palace
-     addPlat(14,41,26,26,1.0);             // Основной плент A Site
-     addRamp(28,30,10,10,0,1.0,'x-');      // Выход A Ramp на плент
-     addRoof(36,30,16,12,5.2);             // Потолок над входом в A Ramp
-     addPlat(22,25,4.5,4.5,2.2);           // Укрытие Tetris (можно запрыгнуть!)
-     addW(17,24,2.8,3.5,2.2);              // Стенка Sandwich (Сэндвич)
-     addW(11,39,3.8,3.8,3.4);              // Triple Box (Тройка)
-     addW(20,53,3.5,3.5,3.0);              // Firebox (Ниндзя)
-     addW(-6,50,7,7,4.5);                  // Будка Ticket Booth у CT Spawn
-     addDeco('crate',14,42,1.0);addDeco('crate',7,33,1.0);addDeco('crate',21,44,1.0);
+     // 2. A SITE: 2-ЭТАЖНЫЙ PALACE, A RAMP, TETRIS, SANDWICH, TRIPLE, FIREBOX, TICKET
+     addPlat(82,116,72,28,3.2);
+     addRamp(124,82,20,38,0,3.2,'z+');
+     addW(82,100,52,3.5,4.8);
+     addW(66,116,4,16,6.8);
+     addW(96,116,4,16,6.8);
+     addRoof(82,116,76,32,7.4);
 
-     // 3. MID: CHAIR, ЗАКРЫТЫЙ WINDOW (SNIPER'S NEST), UNDERPASS, CONNECTOR, JUNGLE, STAIRS
-     addW(10,-16,18,8,6.5);                // Стена Catwalk / Top Mid
-     addW(8,-5,3.2,3.2,2.3);               // Укрытие Chair (Стул)
-     addPlat(-8,-2,10,12,2.4);             // Позиция Sniper's Nest (Window / Окно)
-     addRamp(-16,8,7,10,0,2.4,'z-');       // Подъём в Window из Jungle
-     addW(-8,5,10,2.2,3.5);                // Подоконник Window (можно перепрыгнуть на мид!)
-     addRoof(-8,-2,12,14,5.8);             // Потолок над Window
-     addW(5,15,6,16,6.5);                  // Правая стена Connector
-     addW(-11,19,8,16,6.5);                // Стена Jungle / Stairs
-     addPlat(-2,25,8,6,1.0);               // Позиция Stairs (Ступени между Jungle и A)
-     addPlat(-19,-12,10,10,0.65);          // Подземный туннель Underpass & Ladder Room
-     addRoof(-19,-12,12,12,4.4);           // Потолок над Underpass / Ladder Room
-     addDeco('crate',19,-5,0);addDeco('crate',1,-10,0);addDeco('crate',-18,22,0);
+     addPlat(36,94,56,56,1.0);
+     addRamp(68,70,22,22,0,1.0,'x-');
+     addRoof(86,70,34,26,6.2);
 
-     // 4. B SITE: ДЛИННЫЕ ЗАКРЫТЫЕ B APARTMENTS, BALCONY, VAN, BENCH, ARCHES, MARKET (KITCHEN)
-     addPlat(-24,-46,42,12,2.6);           // Второй этаж B Apartments (длинный коридор)
-     addRamp(2,-46,12,10,0,2.6,'x-');      // Подъём из T Apartments в B Apps
-     addW(-24,-39,34,3,3.9);               // Стена с окнами в B Apartments (выход на Balcony открыт)
-     addRoof(-22,-46,46,14,6.0);           // ПОТОЛОК над всеми B Apartments!
-     addW(-15,-48,3.5,6,4.5);              // Зигзаг-перегородка внутри B Apps
-     addPlat(-44,-32,22,22,1.2);           // Основной плент B Site
-     addPlat(-51,-20,5.5,4,2.3);           // Фургон Van (можно запрыгнуть на балкон!)
-     addW(-56,-42,7,4.5,3.0);              // Позиция Bench (Лавка)
-     addW(-20,-22,16,9,6.5);               // Центральная стена Short / Arches
-     addW(-51,10,16,18,6.5);               // Здание Market (Магазин / Кухня)
-     addW(-35,12,3.5,7,4.0);               // Прилавок внутри Market
-     addRoof(-51,10,18,20,5.2);            // Крыша над Market
-     addDeco('crate',-43,-32,1.2);addDeco('crate',-37,-25,1.2);addDeco('crate',-49,-38,1.2);
-     addDeco('barrel',26,-8,0);addDeco('door',-42,19,0);
-     addDeco('sign',14,56,'A');addDeco('sign',-44,-54,'B');
+     addPlat(52,58,9,9,2.4);
+     addW(41,56,4.5,7,2.4);
+     addW(28,90,7.5,7.5,4.0);
+     addW(46,122,7,7,3.6);
+     addW(18,108,5,5,2.2);
+     addW(-16,116,14,14,5.4);
+     addDeco('crate',36,96,1.0);addDeco('crate',20,76,1.0);addDeco('crate',50,100,1.0);
+
+     // 3. JUNGLE, STAIRS, CONNECTOR И WINDOW (SNIPER'S NEST)
+     addW(14,34,10,38,8.5);
+     addW(-30,46,16,38,8.5);
+     addW(-12,42,6,6,6.5);
+     addPlat(-4,62,18,12,1.0);
+     addRamp(-4,50,18,12,0,1.0,'z+');
+
+     addPlat(-20,-4,22,26,2.6);
+     addRamp(-34,18,14,22,0,2.6,'z-');
+     addW(-20,10,22,3.5,3.85);
+     addRoof(-20,-4,26,30,6.8);
+
+     addPlat(-42,-8,14,16,1.6);
+     addRamp(-42,-22,14,14,0.75,1.6,'z+');
+     addRoof(-42,-12,16,26,5.6);
+
+     // 4. MID, CHAIR, BOXES, CATWALK И ПОДЗЕМНЫЙ UNDERPASS
+     addW(24,-34,42,16,8.5);
+     addW(20,-12,6,6,2.6);
+     addW(42,-18,7,7,2.4);
+     addPlat(-42,-28,22,28,0.75);
+     addRoof(-42,-28,26,32,5.0);
+     addDeco('crate',44,-12,0);addDeco('crate',4,-24,0);addDeco('crate',-42,50,0);
+
+     // 5. B SITE: ДЛИННЫЕ B APARTMENTS, BALCONY, VAN, BENCH, ARCHES, MARKET
+     addPlat(-54,-108,96,26,2.8);
+     addRamp(8,-108,26,22,0,2.8,'x-');
+     addW(-54,-93,78,3.5,4.2);
+     addRoof(-50,-108,104,30,6.8);
+     addW(-34,-112,6,13,5.2);
+     addW(-68,-112,6,11,5.2);
+
+     addPlat(-98,-74,48,48,1.2);
+     addPlat(-114,-46,11,8,2.5);
+     addW(-126,-96,14,8,3.4);
+     addW(-46,-50,34,18,8.5);
+     addW(-84,-48,6,6,3.4);
+
+     addW(-114,22,34,42,8.5);
+     addW(-80,26,6,14,4.4);
+     addW(-96,0,16,3.5,3.6);
+     addRoof(-114,22,38,46,6.2);
+     addDeco('crate',-96,-74,1.2);addDeco('crate',-84,-58,1.2);addDeco('crate',-110,-88,1.2);
+     addDeco('barrel',62,-20,0);addDeco('door',-94,44,0);
+     addDeco('sign',36,126,'A');addDeco('sign',-98,-122,'B');
    }
   },
-  {id:'mirage_xmas',name:'MIRAGE 🎄',desc:'Новогодний Mirage CS2 · снег, сугробы, ёлки и все позиции 1 в 1',
-   sites:[{n:'A',x:14,z:40,y:1.0},{n:'B',x:-44,z:-34,y:1.2}],
-   spT:[[52,-10],[52,0],[52,10],[48,-5],[48,5]],
-   spCT:[[-32,36],[-24,42],[-16,36],[-28,28],[-18,30]],
+  {id:'mirage_xmas',name:'MIRAGE 300x300 🎄',desc:'Новогодний гигантский Mirage 300x300 · снег, сугробы, ёлки и все позиции',
+   sites:[{n:'A',x:36,z:92,y:1.0},{n:'B',x:-96,z:-82,y:1.2}],
+   spT:[[118,-22],[118,-10],[118,2],[118,14],[110,-4]],
+   spCT:[[-72,86],[-60,96],[-48,86],[-66,72],[-52,74]],
    waypoints:[
-     [42,18],[28,28],[14,40],
-     [48,28],[36,48],[18,46],
-     [32,-4],[10,-4],[-2,12],[8,34],
-     [24,-34],[-14,-44],[-38,-44],[-44,-34],
-     [-18,-12],[-38,-14],[-44,-30]
+     [94,42],[64,66],[36,92],
+     [108,68],[82,114],[42,110],
+     [74,-8],[24,-8],[-8,32],[20,82],
+     [-24,36],[-22,4],[-18,-8],
+     [52,-82],[-32,-106],[-86,-106],[-96,-82],
+     [-42,-28],[-88,-32],[-96,-72]
    ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
      MAPS[1].build(addW,addPlat,addRamp,addDeco,addRoof);
-     addDeco('tree',26,0,0);addDeco('tree',-26,24,0);addDeco('tree',14,41,1.0);addDeco('tree',-44,-32,1.2);
+     addDeco('tree',62,0,0);addDeco('tree',-62,54,0);addDeco('tree',36,94,1.0);addDeco('tree',-98,-74,1.2);
    }
   },
 
