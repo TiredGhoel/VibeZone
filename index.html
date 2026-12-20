@@ -1406,17 +1406,18 @@ function buildKnifeModel(){
     pommel.position.set(0,0.004,0.095);
     bladeGrp.add(pommel);
 
-    // Точный хват как на скриншоте CS:GO: правая кисть спереди справа, клинок направлен влево-вперёд к центру
+        // M9 Bayonet выше в кадре и развёрнут остриём влево к центру экрана как в CS:GO / CS2
     if(rArm){
-      rArm.position.set(0.05,-0.025,-0.16);
-      rArm.rotation.set(0.18,0.34,-0.36);
+      rArm.position.set(0.04,0.015,-0.16);
+      rArm.rotation.set(0.24,0.48,-0.42);
     }
     if(lArm){
-      lArm.position.set(-0.34,-0.04,-0.25);
-      lArm.rotation.set(0.08,-0.24,0.22);
+      lArm.position.set(-0.34,-0.015,-0.25);
+      lArm.rotation.set(0.1,-0.22,0.24);
     }
-    gripSocket.position.set(-0.008,-0.012,-0.108);
-    gripSocket.rotation.set(-0.14,-0.48,0.32);
+    gripSocket.position.set(-0.01,-0.008,-0.108);
+    gripSocket.rotation.set(-0.12,-0.68,0.36);
+
 
   } else if(kId==='flip'||kId==='falchion'){
     const fShape=new T.Shape();
