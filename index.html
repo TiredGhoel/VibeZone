@@ -1698,10 +1698,11 @@ function toggleScope(){
 function triggerInspect(){
   if(!pl||pl.d||pl.rl||scoped)return;
   if(animState.inspT>0)return;
-  animState.inspDur=W[pl.w]?1.9:2.2;
+  animState.inspDur=W[pl.w]?1.9:(cu.knife==='karambit'?1.1:2.2);
   animState.inspT=animState.inspDur;
   if(!W[pl.w])playSnd('knife_spin');
 }
+
 
 // ===== ЖЕЛЕЗНАЯ ФИЗИКА ПОЛА, ПЛАТФОРМ, РАМП И ЯЩИКОВ (БЕЗ ПРОВАЛИВАНИЯ) =====
 function getFloorHeightAt(x,z,curY){
