@@ -3555,7 +3555,9 @@ function startGame(mode){
   $('h').classList.remove('H');
   if(ISM)$('tc').classList.add('a');
   $('minimap').style.transform=`scale(${radarScale})`;
-  if(customRadarImg)$('minimap').style.backgroundImage=`url(${customRadarImg})`;
+   if(customRadarImg==='idb')restoreSavedMedia();
+  else if(customRadarImg)applyBgMedia('radar',{type:'image',url:customRadarImg});
+
 
   round=0;blueW=0;redW=0;killfeed=[];renderKillfeed();
   playerSide=isClient?'CT':'T';
