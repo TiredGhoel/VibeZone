@@ -2373,15 +2373,27 @@ function updC(dt){
           bladeGrp.rotation.z=evalKeys(CS2_KARA_INSPECT.ringSpin,p);
           bladeGrp.rotation.x=inOut*0.2;
         }
-      } else if(kId==='butterfly'){
+          } else if(kId==='butterfly'){
         const hL=wgKnife.getObjectByName('bf_hL'),hR=wgKnife.getObjectByName('bf_hR');
         if(hL)hL.rotation.y=evalKeys(CS2_BF_INSPECT.hL,p);
         if(hR)hR.rotation.y=evalKeys(CS2_BF_INSPECT.hR,p);
-        if(bladeGrp)bladeGrp.rotation.z=evalKeys(CS2_BF_INSPECT.spinZ,p);
+        if(bladeGrp){
+          bladeGrp.rotation.z=evalKeys(CS2_BF_INSPECT.spinZ,p);
+          bladeGrp.rotation.x=evalKeys(CS2_BF_INSPECT.spinX,p);
+        }
         targetRX=evalKeys(CS2_BF_INSPECT.wristX,p);
         targetRY=evalKeys(CS2_BF_INSPECT.wristY,p);
         targetRZ=evalKeys(CS2_BF_INSPECT.wristZ,p);
       } else {
+        // Осмотр M9 Bayonet на [F]: подброс с переворотом в воздухе и осмотр зубьев/скина
+        targetRX=inOut*0.28;
+        targetRY=evalKeys([[0,0],[0.2,0.85],[0.55,-0.65],[0.85,0.45],[1,0]],p);
+        targetRZ=inOut*0.52;
+        if(bladeGrp){
+          bladeGrp.rotation.x=evalKeys([[0,0],[0.25,Math.PI*2],[0.6,Math.PI*2],[0.85,Math.PI*4],[1,Math.PI*4]],p);
+          bladeGrp.position.y=Math.sin(p*Math.PI)*0.06;
+        }
+
         targetRX=inOut*0.34;
         targetRY=Math.sin(p*Math.PI*2)*1.1*inOut;
         targetRZ=inOut*0.6;
