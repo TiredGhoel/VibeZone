@@ -2174,8 +2174,9 @@ function reload(){
 
 // ===== ЖЕЛЕЗНЫЕ КОЛЛИЗИИ И ПЕРЕМЕЩЕНИЕ (БЕЗ ПРОВАЛИВАНИЯ ПОД БЛОКИ) =====
 function canMoveTo(nx,nz,curY,rad=0.42){
-    const lim=selMap==='awp_lego'?30:61.5;
-  const limZ=selMap==='awp_lego'?40:61.5;
+     const isBig=(selMap==='mirage'||selMap==='mirage_xmas');
+  const lim=selMap==='awp_lego'?30:(isBig?144.5:61.5);
+  const limZ=selMap==='awp_lego'?40:(isBig?144.5:61.5);
 
   if(nx<-lim||nx>lim||nz<-limZ||nz>limZ)return false;
   const nextFloor=getFloorHeightAt(nx,nz,curY);
