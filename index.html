@@ -1855,7 +1855,8 @@ function rebuildMapWorld(){
 
   const floorTex=getEnvTex(isSnow?'snow_floor':(isLego?'lego_studs':'sand_floor'));
   floorTex.repeat.set(16,16);
-  const gnd=new T.Mesh(new T.PlaneGeometry(124,124),new T.MeshStandardMaterial({map:floorTex,color:isLego?0x4ade80:0xffffff,roughness:.85}));
+   const gnd=new T.Mesh(new T.PlaneGeometry(134,134),new T.MeshStandardMaterial({map:floorTex,color:isLego?0x4ade80:0xffffff,roughness:.85}));
+
   gnd.rotation.x=-Math.PI/2;Sc.add(gnd);
 
   const wm=new T.MeshStandardMaterial({map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':'sand_wall')),color:isLego?0x3b82f6:0xffffff,roughness:.72});
