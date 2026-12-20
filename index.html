@@ -1174,7 +1174,8 @@ function buildWeaponModel(w){
     const stock=new T.Mesh(new T.BoxGeometry(.075,.11,.24),mainMat);stock.position.set(0,-.025,.05);stock.rotation.x=-.08;wgGun.add(stock);
     const barrel=new T.Mesh(new T.CylinderGeometry(.016,.018,.38,14),steelMat);barrel.rotation.x=Math.PI/2;barrel.position.set(0,.022,-.86);wgGun.add(barrel);
     const gasTube=new T.Mesh(new T.CylinderGeometry(.013,.013,.26,12),darkMat);gasTube.rotation.x=Math.PI/2;gasTube.position.set(0,.052,-.72);wgGun.add(gasTube);
-    const mag=new T.Mesh(new T.BoxGeometry(.052,.19,.078),darkMat);mag.name='gunMag';mag.position.set(0,-.14,-.38);mag.rotation.x=-.28;wgGun.add(mag);
+      const mag=new T.Mesh(new T.BoxGeometry(.052,.19,.078),darkMat);mag.name='gunMag';mag.position.set(0,-.14,-.38);mag.rotation.x=-.28;wgGun.add(mag);
+    const bolt=new T.Mesh(new T.BoxGeometry(.024,.022,.09),steelMat);bolt.name='gunBolt';bolt.position.set(.042,.035,-.32);wgGun.add(bolt);
     const grip=new T.Mesh(new T.BoxGeometry(.058,.12,.075),darkMat);grip.position.set(0,-.08,-.12);grip.rotation.x=.22;wgGun.add(grip);
     wgGun.add(buildGloveHands('rifle'));
   } else if(w==='awp'){
