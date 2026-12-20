@@ -1067,7 +1067,7 @@ $('navInv').onclick=()=>{
   },10);
 };
 
-// ===== ВИД РУК И ПЕРЧАТОК ОТ 1-ГО ЛИЦА КАК В CS:GO =====
+// ===== ПОДВИЖНЫЕ СУСТАВЫ РУК, КИСТЕЙ И ПАЛЬЦЕВ КАК В CS2 =====
 function buildGloveHands(mode){
   const hands=new T.Group();
   const gId=(cu&&cu.glove)||'pandora';
@@ -1082,6 +1082,8 @@ function buildGloveHands(mode){
   function makeArm(side){
     const arm=new T.Group();
     const s=side==='L'?-1:1;
+
+    // 1. Предплечье и манжета
     const forearm=new T.Mesh(new T.CylinderGeometry(.045,.064,.48,14),sleeveMat);
     forearm.rotation.x=Math.PI/2;
     forearm.position.set(0,-.02,.28);
@@ -1091,43 +1093,70 @@ function buildGloveHands(mode){
     cuff.rotation.x=Math.PI/2;cuff.position.set(0,-.012,.04);
     arm.add(cuff);
 
+    // 2. Подвижный сустав запястья (wrist)
+    const wrist=new T.Group();
+    wrist.name='wrist'+side;
+    wrist.position.set(0,-.008,.01);
+    arm.add(wrist);
+
     const strap=new T.Mesh(new T.BoxGeometry(.088,.072,.038),knuckleMat);
-    strap.position.set(0,-.008,.01);
-    arm.add(strap);
+    wrist.add(strap);
 
     const backHand=new T.Mesh(new T.BoxGeometry(.082,.038,.115),gloveMat);
-    backHand.position.set(0,.012,-.072);
-    arm.add(backHand);
+    backHand.position.set(0,.02,-.082);
+    wrist.add(backHand);
 
     const innerPalm=new T.Mesh(new T.BoxGeometry(.078,.03,.11),palmMat);
-    innerPalm.position.set(0,-.016,-.072);
-    arm.add(innerPalm);
+    innerPalm.position.set(0,-.008,-.082);
+    wrist.add(innerPalm);
+
+    // 3. Подвижные суставы 4 пальцев (от костяшек, чтобы пальцы сжимались и разжимались!)
+    const fingersGrp=new T.Group();
+    fingersGrp.name='fingers'+side;
+    fingersGrp.position.set(0,.016,-.13);
+    wrist.add(fingersGrp);
+
+    const baseCurl=(mode==='knife'&&side==='L')?0.28:(mode==='knife'?0.92:0.82);
+    fingersGrp.userData.baseCurl=baseCurl;
 
     for(let i=0;i<4;i++){
       const fx=-0.027+i*0.018;
       const kn=new T.Mesh(new T.BoxGeometry(.016,.018,.026),knuckleMat);
-      kn.position.set(fx,.033,-.112);arm.add(kn);
+      kn.position.set(fx,.025,-.122);
+      wrist.add(kn);
+
+      const fPivot=new T.Group();
+      fPivot.name='f_'+side+'_'+i;
+      fPivot.position.set(fx,0,0);
+      fPivot.rotation.x=baseCurl;
 
       const f1=new T.Mesh(new T.BoxGeometry(.015,.017,.036),gloveMat);
-      f1.position.set(fx,.008,-.142);
-      f1.rotation.x=(mode==='knife'&&side==='L')?0.32:(mode==='knife'?0.95:0.85);
-      arm.add(f1);
+      f1.position.set(0,-.006,-.018);
+      fPivot.add(f1);
 
       const f2=new T.Mesh(new T.BoxGeometry(.014,.015,.032),palmMat);
-      f2.position.set(fx,-.016,-.162);
-      f2.rotation.x=(mode==='knife'&&side==='L')?0.58:(mode==='knife'?1.55:1.45);
-      arm.add(f2);
+      f2.position.set(0,-.028,-.036);
+      f2.rotation.x=0.65;
+      fPivot.add(f2);
+
+      fingersGrp.add(fPivot);
     }
 
+    // 4. Подвижный большой палец
+    const thumbPivot=new T.Group();
+    thumbPivot.name='thumb'+side;
+    thumbPivot.position.set(-s*0.044,.014,-.088);
+    thumbPivot.rotation.set(0.28,-s*0.44,0);
+    wrist.add(thumbPivot);
+
     const th1=new T.Mesh(new T.BoxGeometry(.021,.021,.048),gloveMat);
-    th1.position.set(-s*0.044,.006,-.078);
-    th1.rotation.set(0.28,-s*0.44,0);
-    arm.add(th1);
+    th1.position.set(0,0,-.022);
+    thumbPivot.add(th1);
 
     const th2=new T.Mesh(new T.BoxGeometry(.018,.018,.036),palmMat);
-    th2.position.set(-s*0.056,.012,-.115);
-    th2.rotation.set(0.18,-s*0.22,0);
-    arm.add(th2);
+    th2.position.set(-s*0.01,.006,-.052);
+    th2.rotation.set(-0.1,s*0.22,0);
+    thumbPivot.add(th2);
 
     return arm;
   }
@@ -1135,13 +1164,12 @@ function buildGloveHands(mode){
   const rArm=makeArm('R');rArm.name='armR';
   const lArm=makeArm('L');lArm.name='armL';
 
-   if(mode==='knife'){
+  if(mode==='knife'){
     rArm.position.set(0.04,-0.04,-0.14);
     rArm.rotation.set(0.18,0.22,-0.55);
     lArm.position.set(-0.36,-0.06,-0.28);
     lArm.rotation.set(0.05,-0.25,0.28);
   } else if(mode==='pistol'){
-
     rArm.position.set(0,-0.05,-0.02);
     lArm.position.set(-0.06,-0.072,-0.055);
     lArm.rotation.set(0.14,-0.46,0.36);
