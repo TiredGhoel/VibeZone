@@ -904,9 +904,9 @@ $('navSettings').onclick=()=>{
       $('touchEditBar').classList.add('show');
       window.touchEditing=true;
     };
-    $('radarImgUpload').onchange=e=>{loadImg(e.target.files[0],260,dataUrl=>{customRadarImg=dataUrl;LS.setItem('vz_radar_img',dataUrl);$('minimap').style.backgroundImage=`url(${dataUrl})`;$('navSettings').click()})};
-    if($('radarImgReset'))$('radarImgReset').onclick=()=>{customRadarImg='';LS.setItem('vz_radar_img','');$('minimap').style.backgroundImage='none';$('navSettings').click()};
-  },10);
+       $('radarImgUpload').onchange=e=>{loadImg(e.target.files[0],260,(val,media)=>{customRadarImg=val;LS.setItem('vz_radar_img',val);applyBgMedia('radar',media);$('navSettings').click()},'radar_bg')};
+    if($('radarImgReset'))$('radarImgReset').onclick=()=>{customRadarImg='';LS.setItem('vz_radar_img','');vzMediaDB('del','radar_bg');applyBgMedia('radar',null);$('navSettings').click()};
+
 };
 
 $('touchSaveBtn').onclick=()=>{
