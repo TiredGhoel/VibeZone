@@ -1135,12 +1135,13 @@ function buildGloveHands(mode){
   const rArm=makeArm('R');rArm.name='armR';
   const lArm=makeArm('L');lArm.name='armL';
 
-  if(mode==='knife'){
-    rArm.position.set(0.03,-0.025,-0.06);
-    rArm.rotation.set(0.08,-0.15,-0.16);
-    lArm.position.set(-0.38,-0.045,-0.24);
-    lArm.rotation.set(-0.08,-0.28,0.24);
+   if(mode==='knife'){
+    rArm.position.set(0.04,-0.04,-0.14);
+    rArm.rotation.set(0.18,0.22,-0.55);
+    lArm.position.set(-0.36,-0.06,-0.28);
+    lArm.rotation.set(0.05,-0.25,0.28);
   } else if(mode==='pistol'){
+
     rArm.position.set(0,-0.05,-0.02);
     lArm.position.set(-0.06,-0.072,-0.055);
     lArm.rotation.set(0.14,-0.46,0.36);
