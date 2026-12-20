@@ -3022,7 +3022,9 @@ function drawRadar(){
   const ctx=cv.getContext('2d');
   const sz=136,sc=sz/116;
   ctx.clearRect(0,0,sz,sz);
+  if(customRadarImg)return;
   if(!customRadarImg){
+
     ctx.fillStyle='rgba(8,14,22,0.75)';ctx.fillRect(0,0,sz,sz);
     ctx.fillStyle='rgba(120,160,140,0.35)';
     for(const w of walls){
