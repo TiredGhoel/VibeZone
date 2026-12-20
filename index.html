@@ -1751,19 +1751,21 @@ function getZoneName(x,z,map){
   }
   if(map==='mirage'||map==='mirage_xmas'){
     const sfx=map==='mirage_xmas'?' ❄':'';
-    if(x>34&&Math.abs(z)<18)return'T SPAWN'+sfx;
-    if(x<-12&&z>20)return'CT SPAWN / TICKET'+sfx;
-    if(x>22&&z>28)return'A PALACE'+sfx;
-    if(x>2&&z>20)return'A SITE / TETRIS'+sfx;
-    if(x>-12&&z>6&&z<=20)return'CONNECTOR / JUNGLE'+sfx;
-    if(x<-26&&z<-16)return'B SITE / VAN'+sfx;
-    if(x>=-26&&z<-28)return'B APARTMENTS'+sfx;
-    if(x<-28&&z>=-16)return'MARKET / KITCHEN'+sfx;
-    if(x<-2&&z>=-14&&z<=6)return'WINDOW / UNDERPASS'+sfx;
-    return'MID / CATWALK'+sfx;
+    if(x>92&&Math.abs(z)<44)return'T SPAWN / T-RAMP'+sfx;
+    if(x<-30&&z>60)return'CT SPAWN / TICKET BOOTH'+sfx;
+    if(x>48&&z>88)return'A PALACE (2F)'+sfx;
+    if(x>6&&z>52)return'A SITE / TETRIS / SANDWICH / TRIPLE'+sfx;
+    if(x>-30&&x<=16&&z>18&&z<=58)return'JUNGLE / STAIRS / CONNECTOR'+sfx;
+    if(x>=-32&&x<=-6&&z>=-18&&z<=18)return'WINDOW (SNIPER NEST)'+sfx;
+    if(x>=-54&&x<-32&&z>=-44&&z<=8)return'UNDERPASS / LADDER ROOM'+sfx;
+    if(x<-72&&z<-46)return'B SITE / VAN / BENCH / E-BOX'+sfx;
+    if(x>=-104&&x<=16&&z<-88)return'B APARTMENTS (2F)'+sfx;
+    if(x<-76&&z>=-46)return'MARKET / KITCHEN / B WINDOW'+sfx;
+    return'MID / CHAIR / CATWALK'+sfx;
   }
   return'КАРТА';
 }
+
 
 // ===== GAME STATE =====
 let R,Sc,Cm,clk=new T.Clock(),act=0,gm='rank',held=0,keys={},lock=0,eHeld=0,crouch=0,crouchKey=0;
