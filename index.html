@@ -3196,7 +3196,7 @@ function updateBots(dt){
     if(targetPos&&!stopShoot){
       if(!b._hadTarget){
         b._hadTarget=true;
-        b.fc=Math.max(b.fc,gm==='duel'?(0.65+Math.random()*0.35):(0.45+Math.random()*0.3));
+        b.fc=Math.max(b.fc,gm==='duel'?(0.42+Math.random()*0.23):(0.28+Math.random()*0.17));
       }
 
       const dx=targetPos.x-b.g.position.x,dz=targetPos.z-b.g.position.z;
@@ -3205,30 +3205,31 @@ function updateBots(dt){
 
       b._strafeT=(b._strafeT||0)-dt;
       if(b._strafeT<=0){
-        b._strafeT=0.7+Math.random()*0.85;
+        b._strafeT=0.6+Math.random()*0.75;
         b._strafeDir=(Math.random()<0.5?-1:1);
-        b.crouch=(bestDist>12&&bestDist<26&&Math.random()<0.35)?1:0;
+        b.crouch=(bestDist>11&&bestDist<27&&Math.random()<0.42)?1:0;
       }
       setCharacterCrouch(b.g,b.crouch>0.5);
 
-      const fwdAmt=bestDist>20?0.65:(bestDist<8?-0.45:0.1);
-      const strAmt=(b.crouch?0.35:0.78)*(b._strafeDir||1)*(b._avoidT>0?-1:1);
+      const fwdAmt=bestDist>19?0.72:(bestDist<8?-0.45:0.12);
+      const strAmt=(b.crouch?0.4:0.88)*(b._strafeDir||1)*(b._avoidT>0?-1:1);
       const vx=(Math.sin(yaw)*fwdAmt+Math.cos(yaw)*strAmt)*spd;
       const vz=(Math.cos(yaw)*fwdAmt-Math.sin(yaw)*strAmt)*spd;
       moveWithSlide(b.g.position,vx*dt,vz*dt,b.g.position.y,0.44);
 
       if(b.fc<=0){
-        b.fc=gm==='duel'?(1.55+Math.random()*0.75):(0.75+Math.random()*0.55);
+        b.fc=gm==='duel'?(1.25+Math.random()*0.5):(0.55+Math.random()*0.35);
         const muzzle=b.g.position.clone().add(new T.Vector3(0,b.crouch?0.9:1.35,0));
-        const aim=targetPos.clone().add(new T.Vector3((Math.random()-0.5)*1.45,1.15,(Math.random()-0.5)*1.45));
+        const aim=targetPos.clone().add(new T.Vector3((Math.random()-0.5)*1.15,1.15,(Math.random()-0.5)*1.15));
         spawnTracer(muzzle,aim,gm==='duel'?0x00ffff:0xff6633);
-        const hitChance=gm==='duel'?0.18:(bestDist>30?0.16:0.23);
+        const hitChance=gm==='duel'?0.24:(bestDist>30?0.24:0.31);
         if(targetPlayer&&Math.random()<hitChance){
-          damagePlayer(gm==='duel'?75:(11+Math.floor(Math.random()*8)),b.name||('Бот '+(b.id+1)),gm==='duel'?'AWP':'AK-47');
-        } else if(!targetPlayer&&b._targetBot&&Math.random()<0.28){
-          damageBot(b._targetBot,20,'AK-47',false,b.name||('Бот '+(b.id+1)));
+          damagePlayer(gm==='duel'?85:(14+Math.floor(Math.random()*9)),b.name||('Бот '+(b.id+1)),gm==='duel'?'AWP':'AK-47');
+        } else if(!targetPlayer&&b._targetBot&&Math.random()<0.35){
+          damageBot(b._targetBot,22,'AK-47',false,b.name||('Бот '+(b.id+1)));
         }
       }
+
     } else {
       // Патрулирование и атака позиций без остановок (работает на всех картах и в тренировке!)
       b._hadTarget=false;
