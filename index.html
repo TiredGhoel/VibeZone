@@ -3274,35 +3274,8 @@ function updateBots(dt){
 }
 
 
-function damageBot(b,dmg,wName,isHead,killerName,isNoscope=false){
-  if(b.d)return;
-  b.h-=dmg;
-  if(b.h<=0){
-    b.h=0;b.d=1;b.g.visible=false;
-    addKillfeed(killerName,b.name||('Бот '+(b.id+1)),wName,isHead,isNoscope);
-    if(killerName===pl.n){
-      pl.kills=(pl.kills||0)+1;
-      cu.kills=(cu.kills||0)+1;
-      const wObj=Object.values(W).find(x=>x.n===wName);
-      const bonus=isNoscope?250:0;
-      pl.mn=Math.min(16000,pl.mn+(wObj?wObj.reward:300)+bonus);
-      if(isNoscope)showBanner('⊕ AWP NOSCOPE! +$250','#00f5ff',1600);
-      updHUD();
-    }
-    if(gm==='casual'){
-      setTimeout(()=>{
-        if(!act)return;
-        const mapDef=getCurMap();
-        const sp=b.team==='ct'?mapDef.spCT:mapDef.spT;
-        const p=sp[Math.floor(Math.random()*sp.length)];
-        b.g.position.set(p[0],0,p[1]);
-        b.h=100;b.d=0;b.g.visible=true;
-      },1200);
-    }
-  }
-}
-
 function damagePlayer(dmg,attackerName,wName,isHead=false,isNoscope=false){
+
   if(!pl||pl.d)return;
   pl.h=Math.max(0,pl.h-dmg);
   const fl=$('fl');if(fl){fl.style.opacity='0.55';setTimeout(()=>{fl.style.opacity='0'},160)}
