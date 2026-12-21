@@ -3175,8 +3175,8 @@ function updateBots(dt){
     }
     if(b._avoidT>0)b._avoidT=Math.max(0,b._avoidT-dt);
 
-    // Поиск видимого врага
-    let targetPos=null,targetPlayer=false,bestDist=85;
+      // Поиск видимого врага (баланс ~5 lvl FACEIT)
+    let targetPos=null,targetPlayer=false,bestDist=75;
     if(!pl.d&&pl.team!==b.team){
       const d=Math.hypot(pl.px-b.g.position.x,pl.pz-b.g.position.z);
       if(d<bestDist&&hasLOS(b.g.position.clone().add(new T.Vector3(0,1.5,0)),Cm.position)){
@@ -3194,39 +3194,46 @@ function updateBots(dt){
     const spd=b.sp*bigSpd;
 
     if(targetPos&&!stopShoot){
-      // Боевой режим: прицеливание + активный стрейф влево/вправо как в CS2!
+      if(!b._hadTarget){
+        b._hadTarget=true;
+        b.fc=Math.max(b.fc,gm==='duel'?(0.65+Math.random()*0.35):(0.45+Math.random()*0.3));
+      }
+
       const dx=targetPos.x-b.g.position.x,dz=targetPos.z-b.g.position.z;
       const yaw=Math.atan2(dx,dz);
       b.g.rotation.y=yaw;
 
       b._strafeT=(b._strafeT||0)-dt;
       if(b._strafeT<=0){
-        b._strafeT=0.55+Math.random()*0.75;
+        b._strafeT=0.7+Math.random()*0.85;
         b._strafeDir=(Math.random()<0.5?-1:1);
-        b.crouch=(bestDist>10&&bestDist<28&&Math.random()<0.45)?1:0;
+        b.crouch=(bestDist>12&&bestDist<26&&Math.random()<0.35)?1:0;
       }
       setCharacterCrouch(b.g,b.crouch>0.5);
 
-      const fwdAmt=bestDist>18?0.75:(bestDist<7?-0.5:0.15);
-      const strAmt=(b.crouch?0.45:0.95)*(b._strafeDir||1)*(b._avoidT>0?-1:1);
+      const fwdAmt=bestDist>20?0.65:(bestDist<8?-0.45:0.1);
+      const strAmt=(b.crouch?0.35:0.78)*(b._strafeDir||1)*(b._avoidT>0?-1:1);
       const vx=(Math.sin(yaw)*fwdAmt+Math.cos(yaw)*strAmt)*spd;
       const vz=(Math.cos(yaw)*fwdAmt-Math.sin(yaw)*strAmt)*spd;
       moveWithSlide(b.g.position,vx*dt,vz*dt,b.g.position.y,0.44);
 
       if(b.fc<=0){
-        b.fc=gm==='duel'?(1.05+Math.random()*0.55):(0.44+Math.random()*0.4);
+        b.fc=gm==='duel'?(1.55+Math.random()*0.75):(0.75+Math.random()*0.55);
         const muzzle=b.g.position.clone().add(new T.Vector3(0,b.crouch?0.9:1.35,0));
-        const aim=targetPos.clone().add(new T.Vector3((Math.random()-0.5)*1.05,1.15,(Math.random()-0.5)*1.05));
+        const aim=targetPos.clone().add(new T.Vector3((Math.random()-0.5)*1.45,1.15,(Math.random()-0.5)*1.45));
         spawnTracer(muzzle,aim,gm==='duel'?0x00ffff:0xff6633);
-        if(targetPlayer&&Math.random()<(gm==='duel'?0.28:0.34)){
-          damagePlayer(gm==='duel'?85:(14+Math.floor(Math.random()*12)),b.name||('Бот '+(b.id+1)),gm==='duel'?'AWP':'AK-47');
-        } else if(!targetPlayer&&b._targetBot&&Math.random()<0.4){
-          damageBot(b._targetBot,24,'AK-47',false,b.name||('Бот '+(b.id+1)));
+        const hitChance=gm==='duel'?0.18:(bestDist>30?0.16:0.23);
+        if(targetPlayer&&Math.random()<hitChance){
+          damagePlayer(gm==='duel'?75:(11+Math.floor(Math.random()*8)),b.name||('Бот '+(b.id+1)),gm==='duel'?'AWP':'AK-47');
+        } else if(!targetPlayer&&b._targetBot&&Math.random()<0.28){
+          damageBot(b._targetBot,20,'AK-47',false,b.name||('Бот '+(b.id+1)));
         }
       }
     } else {
       // Патрулирование и атака позиций без остановок (работает на всех картах и в тренировке!)
+      b._hadTarget=false;
       b.crouch=0;setCharacterCrouch(b.g,false);
+
       let gx=0,gz=0;
 
       if(bombState.st==='planted'&&gm==='rank'){
