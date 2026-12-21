@@ -3141,15 +3141,42 @@ function finishMatch(){
   sS('gameOver');
 }
 
-// ===== ИИ БОТОВ =====
+// ===== УМНЫЙ ИИ БОТОВ (ДВИЖЕНИЕ ПО ВСЕМ ПОЗИЦИЯМ, СТРЕЙФЫ И АНТИ-ЗАСТРЕВАНИЕ) =====
 function updateBots(dt){
   const mapDef=getCurMap();
   const stopShoot=gm==='casual';
+  const bigSpd=(selMap==='mirage'||selMap==='mirage_xmas')?1.25:1;
+
   for(const b of bots){
     if(b.d)continue;
     b.fc=Math.max(0,b.fc-dt);
+    b.vy=(b.vy||0)-17.5*dt;
 
-    let targetPos=null,targetPlayer=false,bestDist=75;
+    // Проверка на застревание каждые 0.35 сек
+    b._chkT=(b._chkT||0)+dt;
+    if(b._lastX===undefined){b._lastX=b.g.position.x;b._lastZ=b.g.position.z}
+    if(b._chkT>=0.35){
+      const moved=Math.hypot(b.g.position.x-b._lastX,b.g.position.z-b._lastZ);
+      b._lastX=b.g.position.x;b._lastZ=b.g.position.z;
+      b._chkT=0;
+      if(moved<0.35){
+        b._stuckCnt=(b._stuckCnt||0)+1;
+        b._avoidDir=(b._avoidDir||1)*(b._stuckCnt%2===0?-1:1);
+        b._avoidT=0.65;
+        if(b.onGround)b.vy=6.2; // Прыжок через бортик/ящик
+        if(b._stuckCnt>=2){
+          b._wpStep=(b._wpStep||0)+1; // Смена маршрутной точки
+          b._randGoal=null;
+          b._stuckCnt=0;
+        }
+      } else {
+        b._stuckCnt=0;
+      }
+    }
+    if(b._avoidT>0)b._avoidT=Math.max(0,b._avoidT-dt);
+
+    // Поиск видимого врага
+    let targetPos=null,targetPlayer=false,bestDist=85;
     if(!pl.d&&pl.team!==b.team){
       const d=Math.hypot(pl.px-b.g.position.x,pl.pz-b.g.position.z);
       if(d<bestDist&&hasLOS(b.g.position.clone().add(new T.Vector3(0,1.5,0)),Cm.position)){
@@ -3164,20 +3191,32 @@ function updateBots(dt){
       }
     }
 
-    if(targetPos){
+    const spd=b.sp*bigSpd;
+
+    if(targetPos&&!stopShoot){
+      // Боевой режим: прицеливание + активный стрейф влево/вправо как в CS2!
       const dx=targetPos.x-b.g.position.x,dz=targetPos.z-b.g.position.z;
-      b.g.rotation.y=Math.atan2(dx,dz);
-      b.crouch=bestDist<24?1:0;
-      setCharacterCrouch(b.g,b.crouch>0.5);
-      if(bestDist>12&&b.crouch===0){
-        const nx=Math.sin(b.g.rotation.y)*b.sp*dt*0.75;
-        const nz=Math.cos(b.g.rotation.y)*b.sp*dt*0.75;
-        moveWithSlide(b.g.position,nx,nz,b.g.position.y,0.45);
+      const yaw=Math.atan2(dx,dz);
+      b.g.rotation.y=yaw;
+
+      b._strafeT=(b._strafeT||0)-dt;
+      if(b._strafeT<=0){
+        b._strafeT=0.55+Math.random()*0.75;
+        b._strafeDir=(Math.random()<0.5?-1:1);
+        b.crouch=(bestDist>10&&bestDist<28&&Math.random()<0.45)?1:0;
       }
-      if(!stopShoot&&b.fc<=0){
-        b.fc=gm==='duel'?(1.1+Math.random()*0.6):(0.48+Math.random()*0.45);
+      setCharacterCrouch(b.g,b.crouch>0.5);
+
+      const fwdAmt=bestDist>18?0.75:(bestDist<7?-0.5:0.15);
+      const strAmt=(b.crouch?0.45:0.95)*(b._strafeDir||1)*(b._avoidT>0?-1:1);
+      const vx=(Math.sin(yaw)*fwdAmt+Math.cos(yaw)*strAmt)*spd;
+      const vz=(Math.cos(yaw)*fwdAmt-Math.sin(yaw)*strAmt)*spd;
+      moveWithSlide(b.g.position,vx*dt,vz*dt,b.g.position.y,0.44);
+
+      if(b.fc<=0){
+        b.fc=gm==='duel'?(1.05+Math.random()*0.55):(0.44+Math.random()*0.4);
         const muzzle=b.g.position.clone().add(new T.Vector3(0,b.crouch?0.9:1.35,0));
-        const aim=targetPos.clone().add(new T.Vector3((Math.random()-0.5)*1.1,1.15,(Math.random()-0.5)*1.1));
+        const aim=targetPos.clone().add(new T.Vector3((Math.random()-0.5)*1.05,1.15,(Math.random()-0.5)*1.05));
         spawnTracer(muzzle,aim,gm==='duel'?0x00ffff:0xff6633);
         if(targetPlayer&&Math.random()<(gm==='duel'?0.28:0.34)){
           damagePlayer(gm==='duel'?85:(14+Math.floor(Math.random()*12)),b.name||('Бот '+(b.id+1)),gm==='duel'?'AWP':'AK-47');
@@ -3186,41 +3225,54 @@ function updateBots(dt){
         }
       }
     } else {
+      // Патрулирование и атака позиций без остановок (работает на всех картах и в тренировке!)
       b.crouch=0;setCharacterCrouch(b.g,false);
-           const site=mapDef.sites[b.id%mapDef.sites.length];
-      let gx=bombState.st==='planted'?bombState.x:site.x;
-      let gz=bombState.st==='planted'?bombState.z:site.z;
-      if(bombState.st!=='planted'&&mapDef.waypoints&&mapDef.waypoints.length){
-        const wp=mapDef.waypoints[(b.id*3+(b._wpStep||0))%mapDef.waypoints.length];
-        if(Math.hypot(wp[0]-b.g.position.x,wp[1]-b.g.position.z)<4.5)b._wpStep=(b._wpStep||0)+1;
-        gx=wp[0];gz=wp[1];
+      let gx=0,gz=0;
+
+      if(bombState.st==='planted'&&gm==='rank'){
+        gx=bombState.x+(Math.cos(b.id*2.1)*2.2);
+        gz=bombState.z+(Math.sin(b.id*2.1)*2.2);
+      } else if(mapDef.waypoints&&mapDef.waypoints.length){
+        const idx=(b.id*2+(b._wpStep||0))%mapDef.waypoints.length;
+        const wp=mapDef.waypoints[idx];
+        if(Math.hypot(wp[0]-b.g.position.x,wp[1]-b.g.position.z)<4.2){
+          b._wpStep=(b._wpStep||0)+1;
+        }
+        const nextWp=mapDef.waypoints[(b.id*2+(b._wpStep||0))%mapDef.waypoints.length];
+        gx=nextWp[0];gz=nextWp[1];
+      } else {
+        const site=mapDef.sites[b.id%mapDef.sites.length];
+        gx=site.x;gz=site.z;
       }
+
       const dx=gx-b.g.position.x,dz=gz-b.g.position.z;
-      const dist=Math.hypot(dx,dz);
-      if(dist>2.2){
-        const ang=Math.atan2(dx,dz)+Math.sin(performance.now()*0.001+b.id)*0.28;
-        b.g.rotation.y=ang;
-        moveWithSlide(b.g.position,Math.sin(ang)*b.sp*dt,Math.cos(ang)*b.sp*dt,b.g.position.y,0.45);
+      let ang=Math.atan2(dx,dz);
+      // Если бот упёрся в угол — временно обходит его под углом 75°
+      if(b._avoidT>0)ang+=(b._avoidDir||1)*1.3;
+      else ang+=Math.sin(performance.now()*0.0015+b.id)*0.18;
+
+      b.g.rotation.y=ang;
+      const ok=moveWithSlide(b.g.position,Math.sin(ang)*spd*dt,Math.cos(ang)*spd*dt,b.g.position.y,0.44);
+      if(!ok){
+        b._avoidDir=(b._avoidDir||1)*-1;
+        b._avoidT=0.5;
+        if(b.onGround)b.vy=6.2;
       }
-
     }
+
+    // Гравитация и точная постановка ног ботов на ступени, рампы и пленты
     const fh=getFloorHeightAt(b.g.position.x,b.g.position.z,b.g.position.y);
-    b.g.position.y+=(fh-b.g.position.y)*(1-Math.exp(-12*dt));
+    b.g.position.y+=b.vy*dt;
+    if(b.g.position.y<=fh){
+      b.g.position.y=fh;
+      b.vy=0;
+      b.onGround=true;
+    } else {
+      b.onGround=false;
+    }
   }
 }
 
-function damagePlayer(dmg,attackerName,wName,isHead=false,isNoscope=false){
-  if(!pl||pl.d)return;
-  pl.h=Math.max(0,pl.h-dmg);
-  const fl=$('fl');if(fl){fl.style.opacity='0.55';setTimeout(()=>{fl.style.opacity='0'},160)}
-  updHUD();
-  if(pl.h<=0){
-    pl.d=1;pl.deaths=(pl.deaths||0)+1;cu.deaths=(cu.deaths||0)+1;
-    resetScope();
-    $('deadMsg').style.display='block';
-    addKillfeed(attackerName,pl.n,wName,isHead,isNoscope);
-  }
-}
 
 // ===== HUD, РАДАР И ТАБЛИЦА СЧЁТА =====
 function updHUD(){
