@@ -2048,24 +2048,23 @@ const W={
 
 // ===== ЗОНЫ КАРТ =====
 function getZoneName(x,z,map){
-     if(map==='sandstone'){
-    if(z<-54&&Math.abs(x)<24)return'T SPAWN';
-    if(z>52&&Math.abs(x)<24)return'CT SPAWN';
+  if(map==='sandstone'){
+    if(z<-54&&Math.abs(x)<24)return'T SPAWN (ЗАКРЫТЫЙ ДВОР)';
+    if(z>54&&Math.abs(x)<26)return'CT SPAWN (ПЕРЕТЯЖКА B / A)';
     if(x<-46&&z<-16)return'ЛОНГ A · ЛЕСТНИЦА / ФОНТАН';
     if(x<-46&&z>=-16&&z<0)return'ЛОНГ A · ТЁМКА';
     if(x<-46&&z>=0&&z<18)return'ЛОНГ A · КЕЙСЫ';
     if(x<-46&&z>=18&&z<=30)return'ЛОНГ A · КИШКА';
-    if(x>=-46&&x<=-28&&z>=-42&&z<=32)return'АПАРТАМЕНТЫ (УЗКИЙ ВХОД/БАЛКОН)';
+    if(x>=-46&&x<=-28&&z>=-42&&z<=32)return'АПАРТАМЕНТЫ (2F) / БАЛКОН A';
     if(x>=-32&&x<=-16&&z>=46)return'КОЗЫРЁК КТ / ДЫРА';
     if(x<-26&&z>30)return'ПЛЕНТ A / ТРОЙКА / НЫЧКА';
     if(x>=-26&&x<-8&&z>6&&z<=36)return'КОННЕКТОР / КОТ';
-    if(Math.abs(x)<=10&&z>=16&&z<=38)return'ОКНО МИДА (WINDOW)';
-    if(x>=18&&x<=40&&z>=-56&&z<=-24)return'ТЁМКА B (DARK B)';
-    if(x>=38&&z<-36)return'ДАЛЬНИЙ ПЛЕНТ B / МАШИНА / ДЕВЯТКА';
-    if(x>=42&&z>=-36&&z<=-2)return'КИШКА B / АРКА B';
-    if(x>=38&&z>-2)return'ДОМ НА B / ОКНО / ДВЕРЬ';
-    if(x>14&&z>=-24&&z<=24)return'ШОРТ B';
-    return'ЦЕНТР (MID)';
+    if(Math.abs(x)<=10&&z>=14&&z<=36)return'ОКНО МИДА (WINDOW)';
+    if(x>=38&&z>=-54&&z<-22)return'КИШКА B (ПОДХОД К ДОМИКУ T)';
+    if(x>=42&&z>=-22&&z<=7)return'ДОМИК ТЕРРОРИСТОВ (ОКНО НА B)';
+    if(x>=18&&x<=41&&z>=-18&&z<=24)return'ТЁМКА B (DARK B)';
+    if(x>=38&&z>7&&z<=52)return'ПЛЕНТ B / ЯЩИКИ / НЫЧКИ CT';
+    return'ЗАКРЫТЫЙ MID (ШЛЮЗ)';
   }
 
   if(map==='awp_lego'){
