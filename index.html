@@ -2243,10 +2243,40 @@ function rebuildMapWorld(){
       const cx=cv.getContext('2d');cx.fillStyle='#ff8800';cx.font='bold 56px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(yOff,32,32);
       const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true}));
       sp.position.set(x,4.5,z);sp.scale.set(2.2,2.2,1);Sc.add(sp);
-    } else if(type==='door'){
-      const m=new T.Mesh(new T.BoxGeometry(2,3.2,0.12),new T.MeshStandardMaterial({map:getEnvTex('door'),roughness:.6}));
-      m.position.set(x,by+1.6,z);Sc.add(m);
+       } else if(type==='door'){
+      const m=new T.Mesh(new T.BoxGeometry(2.2,3.4,0.16),new T.MeshStandardMaterial({
+        map:getEnvTex('door'),
+        color:selMap==='sandstone'?0x2563eb:0xffffff,
+        roughness:.55
+      }));
+      m.position.set(x,by+1.7,z);Sc.add(m);
+    } else if(type==='dome'){
+      const base=new T.Mesh(new T.CylinderGeometry(3.2,3.4,1.2,18),new T.MeshStandardMaterial({color:0xf5ebd6,roughness:.7}));
+      base.position.set(x,by+0.6,z);Sc.add(base);
+      const cup=new T.Mesh(new T.SphereGeometry(3.1,18,12,0,Math.PI*2,0,Math.PI/2),new T.MeshStandardMaterial({color:0xd98a42,roughness:.55}));
+      cup.position.set(x,by+1.2,z);Sc.add(cup);
+      const spire=new T.Mesh(new T.ConeGeometry(0.25,1.4,8),new T.MeshStandardMaterial({color:0xfacc15,metalness:.8,roughness:.2}));
+      spire.position.set(x,by+4.7,z);Sc.add(spire);
+    } else if(type==='fountain'){
+      const rim=new T.Mesh(new T.CylinderGeometry(3.6,3.8,0.85,20),new T.MeshStandardMaterial({color:0xead8b8,roughness:.7}));
+      rim.position.set(x,by+0.42,z);Sc.add(rim);
+      const water=new T.Mesh(new T.CylinderGeometry(3.2,3.2,0.75,20),new T.MeshStandardMaterial({color:0x0ea5e9,roughness:.2,metalness:.3}));
+      water.position.set(x,by+0.46,z);Sc.add(water);
+      const col=new T.Mesh(new T.CylinderGeometry(0.45,0.65,2.2,12),new T.MeshStandardMaterial({color:0xead8b8,roughness:.7}));
+      col.position.set(x,by+1.1,z);Sc.add(col);
+      walls.push({minX:x-3.5,maxX:x+3.5,minY:by,maxY:by+0.85,minZ:z-3.5,maxZ:z+3.5,isPlat:true});
+    } else if(type==='palm'){
+      const tr=new T.Mesh(new T.CylinderGeometry(.2,.32,4.4,8),new T.MeshStandardMaterial({color:0x78502b,roughness:.9}));
+      tr.position.set(x,by+2.2,z);Sc.add(tr);
+      for(let a=0;a<6;a++){
+        const leaf=new T.Mesh(new T.ConeGeometry(0.75,2.6,6),new T.MeshStandardMaterial({color:0x16a34a,roughness:.7}));
+        leaf.position.set(x+Math.cos(a*1.05)*1.1,by+4.3,z+Math.sin(a*1.05)*1.1);
+        leaf.rotation.z=Math.cos(a*1.05)*1.15;
+        leaf.rotation.x=-Math.sin(a*1.05)*1.15;
+        Sc.add(leaf);
+      }
     }
+
   }
   mapDef.build(addW,addPlat,addRamp,addDeco,addRoof);
   if(gm==='rank'){
