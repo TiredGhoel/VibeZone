@@ -2571,7 +2571,7 @@ function reload(){
 }
 
 // ===== ЖЕЛЕЗНЫЕ КОЛЛИЗИИ И ПЕРЕМЕЩЕНИЕ (БЕЗ ПРОВАЛИВАНИЯ ПОД БЛОКИ) =====
-function canMoveTo(nx,nz,curY,rad=0.38){
+function canMoveTo(nx,nz,curY,rad=0.36){
   const isBig=(selMap==='mirage'||selMap==='mirage_xmas'||selMap==='sandstone');
   const lim=selMap==='awp_lego'?30:(isBig?80.5:61.5);
   const limZ=selMap==='awp_lego'?40:(isBig?80.5:61.5);
@@ -2580,18 +2580,18 @@ function canMoveTo(nx,nz,curY,rad=0.38){
   const nextFloor=getFloorHeightAt(nx,nz,curY);
   const effY=Math.max(curY,nextFloor);
   for(const w of walls){
-    // Точный AABB хитбокс строго по габаритам 3D-блока
-    if(nx+rad>w.minX+0.01&&nx-rad<w.maxX-0.01&&nz+rad>w.minZ+0.01&&nz-rad<w.maxZ-0.01){
+    if(nx+rad>w.minX+0.02&&nx-rad<w.maxX-0.02&&nz+rad>w.minZ+0.02&&nz-rad<w.maxZ-0.02){
       if(w.isRoof){
-        if(effY+1.68>w.minY&&effY<w.maxY)return false;
+        if(effY+1.65>w.minY&&effY<w.maxY)return false;
       } else {
-        // Плавный заход на ступени и платформы без невидимых бортиков
-        if(effY+0.28<w.maxY&&effY+1.65>w.minY)return false;
+        // Увеличенный порог подъёма (0.58) полностью исключает застревание на стыке лестницы и 2-го этажа!
+        if(effY+0.58<w.maxY&&effY+1.65>w.minY)return false;
       }
     }
   }
   return true;
 }
+
 
 
 function moveWithSlide(pos,dx,dz,curY,rad=0.42){
