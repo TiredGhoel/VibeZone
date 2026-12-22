@@ -2181,9 +2181,9 @@ function triggerInspect(){
 // ===== ЖЕЛЕЗНАЯ ФИЗИКА ПОЛА, ПЛАТФОРМ, РАМП И ЯЩИКОВ (БЕЗ ПРОВАЛИВАНИЯ) =====
 function getFloorHeightAt(x,z,curY){
   let h=0;
-  const footReach=curY+0.82;
+  const footReach=curY+0.95;
   for(const rp of ramps){
-    if(x>=rp.minX-0.25&&x<=rp.maxX+0.25&&z>=rp.minZ-0.25&&z<=rp.maxZ+0.25){
+    if(x>=rp.minX-0.4&&x<=rp.maxX+0.4&&z>=rp.minZ-0.4&&z<=rp.maxZ+0.4){
       let t=0;
       if(rp.dir==='z-')t=(rp.maxZ-z)/(rp.maxZ-rp.minZ);
       else if(rp.dir==='z+')t=(z-rp.minZ)/(rp.maxZ-rp.minZ);
@@ -2196,7 +2196,7 @@ function getFloorHeightAt(x,z,curY){
   }
   for(const w of walls){
     if(w.isRoof)continue;
-    if(x+0.34>=w.minX&&x-0.34<=w.maxX&&z+0.34>=w.minZ&&z-0.34<=w.maxZ){
+    if(x+0.36>=w.minX&&x-0.36<=w.maxX&&z+0.36>=w.minZ&&z-0.36<=w.maxZ){
       if(w.maxY>h&&footReach>=w.maxY)h=w.maxY;
     }
   }
