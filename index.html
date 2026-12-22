@@ -2044,20 +2044,23 @@ const W={
 
 // ===== ЗОНЫ КАРТ =====
 function getZoneName(x,z,map){
-    if(map==='sandstone'){
-    if(z<-54&&Math.abs(x)<24)return'T SPAWN / T-РАМПА';
+     if(map==='sandstone'){
+    if(z<-54&&Math.abs(x)<24)return'T SPAWN';
     if(z>52&&Math.abs(x)<24)return'CT SPAWN';
-    if(x<-30&&z<-14)return'ДЛИНА A / ФОНТАН';
-    if(x<-30&&z>=-14&&z<=26)return'АПАРТАМЕНТЫ (2F) / БАЛКОН A';
-    if(x>=-32&&x<=-16&&z>=46)return'КОЗЫРЁК КТ / ДЫРА (POCKET)';
-    if(x<-24&&z>26)return'ПЛЕНТ A / КЛУМБА / ТРОЙКА';
-    if(x>=-26&&x<-8&&z>6&&z<=36)return'КОННЕКТОР / КОТ (CATWALK)';
+    if(x<-46&&z<-16)return'ЛОНГ A · ЛЕСТНИЦА / ФОНТАН';
+    if(x<-46&&z>=-16&&z<0)return'ЛОНГ A · ТЁМКА';
+    if(x<-46&&z>=0&&z<18)return'ЛОНГ A · КЕЙСЫ';
+    if(x<-46&&z>=18&&z<=30)return'ЛОНГ A · КИШКА';
+    if(x>=-46&&x<=-28&&z>=-42&&z<=32)return'АПАРТАМЕНТЫ (УЗКИЙ ВХОД/БАЛКОН)';
+    if(x>=-32&&x<=-16&&z>=46)return'КОЗЫРЁК КТ / ДЫРА';
+    if(x<-26&&z>30)return'ПЛЕНТ A / ТРОЙКА / НЫЧКА';
+    if(x>=-26&&x<-8&&z>6&&z<=36)return'КОННЕКТОР / КОТ';
     if(Math.abs(x)<=10&&z>=16&&z<=38)return'ОКНО МИДА (WINDOW)';
-    if(x>=18&&x<=38&&z>=-46&&z<=-26)return'ТЁМКА (DARK B) / ПОД ДЕВЯТКОЙ';
-    if(x>36&&z<-26)return'ПЛЕНТ B / МАШИНА / ДЕВЯТКА / КОЛОННА';
-    if(x>38&&z>=-26&&z<=0)return'КИШКА / УЛИЦА (B MAIN)';
-    if(x>34&&z>0)return'ОФИС / КУХНЯ / ОКНО B / ДВЕРЬ B';
-    if(x>14&&z>=-24&&z<=24)return'ШОРТ B (SHORT B)';
+    if(x>=18&&x<=40&&z>=-56&&z<=-24)return'ТЁМКА B (DARK B)';
+    if(x>=38&&z<-36)return'ДАЛЬНИЙ ПЛЕНТ B / МАШИНА / ДЕВЯТКА';
+    if(x>=42&&z>=-36&&z<=-2)return'КИШКА B / АРКА B';
+    if(x>=38&&z>-2)return'ДОМ НА B / ОКНО / ДВЕРЬ';
+    if(x>14&&z>=-24&&z<=24)return'ШОРТ B';
     return'ЦЕНТР (MID)';
   }
 
