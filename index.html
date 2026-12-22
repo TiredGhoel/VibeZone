@@ -3207,9 +3207,10 @@ function isInsidePlantZone(x,z,map){
     if(x>=5&&x<=39&&z>=33&&z<=67)return'A';
     if(x>=-68&&x<=-40&&z>=-54&&z<=-26)return'B';
   } else if(map==='sandstone'){
-    if(x>=27&&x<=61&&z>=29&&z<=63)return'A';
-    if(x>=-63&&x<=-33&&z>=-59&&z<=-29)return'B';
+    if(x>=-64&&x<=-32&&z>=30&&z<=64)return'A';
+    if(x>=34&&x<=66&&z>=-61&&z<=-33)return'B';
   }
+
   return null;
 }
 
