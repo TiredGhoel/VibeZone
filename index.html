@@ -2285,9 +2285,11 @@ function rebuildMapWorld(){
       else if(dir==='x+'){sw=w/steps;sx=(x-w/2)+sw*(i+0.5)}
       const sm=new T.Mesh(new T.BoxGeometry(sw,sh,sd),platMat);
       sm.position.set(sx,sh/2,sz);Sc.add(sm);
+      walls.push({minX:sx-sw/2,maxX:sx+sw/2,minY:0,maxY:sh,minZ:sz-sd/2,maxZ:sz+sd/2,isPlat:true,isStep:true});
     }
     ramps.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,h0,h1,dir});
   }
+
   function addDeco(type,x,z,yOff){
     const by=yOff||0;
     if(type==='crate'){
