@@ -1947,7 +1947,22 @@ const W={
 
 // ===== ЗОНЫ КАРТ =====
 function getZoneName(x,z,map){
+  if(map==='sandstone'){
+    if(z<-52&&Math.abs(x)<24)return'T SPAWN (SANDSTONE)';
+    if(z>50&&Math.abs(x)<24)return'CT SPAWN (SANDSTONE)';
+    if(x>28&&z<-14)return'ДЛИНА (LONG A)';
+    if(x>28&&z>=-14&&z<=26)return'АПАРТАМЕНТЫ (2F) / БАЛКОН';
+    if(x>22&&z>26)return'ПЛЕНТ A / ПЯТНО / ТРОЙКА';
+    if(x>8&&x<=26&&z>6&&z<=36)return'КОННЕКТОР / КОТ (CATWALK)';
+    if(Math.abs(x)<=10&&z>=16&&z<=38)return'ОКНО (WINDOW)';
+    if(x<-36&&z<-26)return'ПЛЕНТ B / МАШИНА / ДЕВЯТКА';
+    if(x<-36&&z>=-26&&z<=0)return'КИШКА / УЛИЦА (B MAIN)';
+    if(x<-34&&z>0)return'ОФИС / КУХНЯ (OFFICE)';
+    if(x<-14&&z>=-24&&z<=24)return'ШОРТ B (SHORT B)';
+    return'ЦЕНТР (MID)';
+  }
   if(map==='awp_lego'){
+
     if(Math.abs(x)<7&&Math.abs(z)<7)return'LEGO TOWER MID';
     if(z>22)return'T SPAWN LEGO';
     if(z<-22)return'CT SPAWN LEGO';
