@@ -3107,6 +3107,9 @@ function isInsidePlantZone(x,z,map){
   } else if(map==='mirage'||map==='mirage_xmas'){
     if(x>=5&&x<=39&&z>=33&&z<=67)return'A';
     if(x>=-68&&x<=-40&&z>=-54&&z<=-26)return'B';
+  } else if(map==='sandstone'){
+    if(x>=27&&x<=61&&z>=29&&z<=63)return'A';
+    if(x>=-63&&x<=-33&&z>=-59&&z<=-29)return'B';
   }
   return null;
 }
