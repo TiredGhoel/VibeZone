@@ -1984,20 +1984,20 @@ const W={
 
 // ===== ЗОНЫ КАРТ =====
 function getZoneName(x,z,map){
-   if(map==='sandstone'){
+    if(map==='sandstone'){
     if(z<-54&&Math.abs(x)<24)return'T SPAWN / T-РАМПА';
     if(z>52&&Math.abs(x)<24)return'CT SPAWN';
-    if(x>30&&z<-14)return'ДЛИНА A / ЯМА (PIT)';
-    if(x>30&&z>=-14&&z<=26)return'АПАРТАМЕНТЫ (2F) / БАЛКОН A';
-    if(x>=16&&x<=32&&z>=46)return'КОЗЫРЁК КТ / ДЫРА (POCKET)';
-    if(x>24&&z>26)return'ПЛЕНТ A / КЛУМБА / ТРОЙКА';
-    if(x>8&&x<=26&&z>6&&z<=36)return'КОННЕКТОР / КОТ (CATWALK)';
+    if(x<-30&&z<-14)return'ДЛИНА A / ФОНТАН';
+    if(x<-30&&z>=-14&&z<=26)return'АПАРТАМЕНТЫ (2F) / БАЛКОН A';
+    if(x>=-32&&x<=-16&&z>=46)return'КОЗЫРЁК КТ / ДЫРА (POCKET)';
+    if(x<-24&&z>26)return'ПЛЕНТ A / КЛУМБА / ТРОЙКА';
+    if(x>=-26&&x<-8&&z>6&&z<=36)return'КОННЕКТОР / КОТ (CATWALK)';
     if(Math.abs(x)<=10&&z>=16&&z<=38)return'ОКНО МИДА (WINDOW)';
-    if(x>=-38&&x<=-18&&z>=-46&&z<=-26)return'ТЁМКА (DARK B) / ПОД ДЕВЯТКОЙ';
-    if(x<-36&&z<-26)return'ПЛЕНТ B / МАШИНА / ДЕВЯТКА / КОЛОННА';
-    if(x<-38&&z>=-26&&z<=0)return'КИШКА / УЛИЦА (B MAIN)';
-    if(x<-34&&z>0)return'ОФИС / КУХНЯ / ОКНО B / ДВЕРЬ B';
-    if(x<-14&&z>=-24&&z<=24)return'ШОРТ B (SHORT B)';
+    if(x>=18&&x<=38&&z>=-46&&z<=-26)return'ТЁМКА (DARK B) / ПОД ДЕВЯТКОЙ';
+    if(x>36&&z<-26)return'ПЛЕНТ B / МАШИНА / ДЕВЯТКА / КОЛОННА';
+    if(x>38&&z>=-26&&z<=0)return'КИШКА / УЛИЦА (B MAIN)';
+    if(x>34&&z>0)return'ОФИС / КУХНЯ / ОКНО B / ДВЕРЬ B';
+    if(x>14&&z>=-24&&z<=24)return'ШОРТ B (SHORT B)';
     return'ЦЕНТР (MID)';
   }
 
