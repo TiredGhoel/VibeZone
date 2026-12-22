@@ -1899,9 +1899,10 @@ const MAPS=[
      [-22,-16],[-48,-18],[-52,-38]
    ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
-     MAPS[1].build(addW,addPlat,addRamp,addDeco,addRoof);
+     MAPS.find(m=>m.id==='mirage').build(addW,addPlat,addRamp,addDeco,addRoof);
      addDeco('tree',34,0,0);addDeco('tree',-34,30,0);addDeco('tree',26,50,1.0);addDeco('tree',-54,-40,1.2);
    }
+
   },
 
 
