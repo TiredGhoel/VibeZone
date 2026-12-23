@@ -2151,8 +2151,17 @@ function pointInWallXZ(x,z,w,pad=0){
   return Math.abs(lx)<=w.hw+pad&&Math.abs(lz)<=w.hd+pad;
 }
 
+const glbRay=new T.Raycaster();
 function getFloorHeightAt(x,z,curY){
+  if(window.glbMeshes&&window.glbMeshes.length){
+    glbRay.set(new T.Vector3(x,curY+1.25,z),new T.Vector3(0,-1,0));
+    glbRay.far=10;
+    const hits=glbRay.intersectObjects(window.glbMeshes,false);
+    if(hits.length)return hits[0].point.y;
+    return 0;
+  }
   let h=0;
+
   const footReach=curY+0.95;
   for(const rp of ramps){
     if(x>=rp.minX-0.45&&x<=rp.maxX+0.45&&z>=rp.minZ-0.45&&z<=rp.maxZ+0.45){
