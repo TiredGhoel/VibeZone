@@ -4233,26 +4233,61 @@ $('escQuit').onclick=()=>{closeEsc();act=0;resetScope();$('h').classList.add('H'
 let joyVec={x:0,y:0};
 function setupTouch(){
   applyTouchLayout();
-  document.querySelectorAll('#tc .tbtn').forEach(btn=>{
+   let activeEditEl=null;
+  const bindDraggable=el=>{
+    if(!el)return;
     let dragId=null,ox=0,oy=0;
-    btn.addEventListener('touchstart',e=>{
+    const onStart=(cx,cy,id)=>{
+      dragId=id;
+      activeEditEl=el;
+      const curSc=(touchLayout[el.id]&&touchLayout[el.id].scale)||(el.id==='minimap'?radarScale:1);
+      if($('tSelLbl'))$('tSelLbl').textContent=el.id==='minimap'?'РАДАР':('КНОПКА '+(el.textContent.trim()||el.id));
+      if($('tSizeSl'))$('tSizeSl').value=curSc;
+      if($('tSizeVal'))$('tSizeVal').textContent=curSc.toFixed(1)+'x';
+      const r=el.getBoundingClientRect();ox=cx-r.left;oy=cy-r.top;
+    };
+    const onMove=(cx,cy)=>{
+      const nl=Math.max(4,Math.min(innerWidth-40,cx-ox))+'px';
+      const nt=Math.max(4,Math.min(innerHeight-40,cy-oy))+'px';
+      el.style.left=nl;el.style.top=nt;el.style.right='auto';el.style.bottom='auto';
+      touchLayout[el.id]={...(touchLayout[el.id]||{}),left:nl,top:nt};
+    };
+    el.addEventListener('touchstart',e=>{
       if(!window.touchEditing)return;
       e.preventDefault();e.stopPropagation();
-      const t=e.changedTouches[0];dragId=t.identifier;
-      const r=btn.getBoundingClientRect();ox=t.clientX-r.left;oy=t.clientY-r.top;
+      const t=e.changedTouches[0];onStart(t.clientX,t.clientY,t.identifier);
     });
-    btn.addEventListener('touchmove',e=>{
+    el.addEventListener('touchmove',e=>{
       if(!window.touchEditing)return;
       e.preventDefault();e.stopPropagation();
-      for(const t of e.changedTouches)if(t.identifier===dragId){
-        const nl=Math.max(4,Math.min(innerWidth-50,t.clientX-ox))+'px';
-        const nt=Math.max(4,Math.min(innerHeight-50,t.clientY-oy))+'px';
-        btn.style.left=nl;btn.style.top=nt;btn.style.right='auto';btn.style.bottom='auto';
-        touchLayout[btn.id]={left:nl,top:nt};
-      }
+      for(const t of e.changedTouches)if(t.identifier===dragId)onMove(t.clientX,t.clientY);
     });
-    btn.addEventListener('touchend',()=>{dragId=null});
-  });
+    el.addEventListener('touchend',()=>{dragId=null});
+    el.addEventListener('mousedown',e=>{
+      if(!window.touchEditing)return;
+      e.preventDefault();onStart(e.clientX,e.clientY,'mouse');
+      const mm=ev=>onMove(ev.clientX,ev.clientY);
+      const mu=()=>{removeEventListener('mousemove',mm);removeEventListener('mouseup',mu)};
+      addEventListener('mousemove',mm);addEventListener('mouseup',mu);
+    });
+  };
+
+  document.querySelectorAll('#tc .tbtn').forEach(bindDraggable);
+  bindDraggable($('minimap'));
+
+  if($('tSizeSl'))$('tSizeSl').oninput=e=>{
+    if(!activeEditEl)return;
+    const sc=parseFloat(e.target.value);
+    if($('tSizeVal'))$('tSizeVal').textContent=sc.toFixed(1)+'x';
+    if(activeEditEl.id==='minimap'){
+      radarScale=sc;LS.setItem('vz_radar',sc);
+      activeEditEl.style.transform=`scale(${sc})`;
+    } else {
+      activeEditEl.style.transform=`scale(${sc})`;
+    }
+    touchLayout[activeEditEl.id]={...(touchLayout[activeEditEl.id]||{}),scale:sc};
+  };
+
 
   if(!ISM)return;
   const joy=$('joy'),jk=$('jk');
