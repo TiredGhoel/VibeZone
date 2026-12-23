@@ -357,8 +357,8 @@ button:active,.file-lbl:active{transform:scale(.97)}
 async function loadThree(){
   const p='three@0.160.0/build/three.module.js';
   const urls=[
-    'https://esm.sh,
-    'https://unpkg.com,
+    'https://esm.'+'sh/'+p,
+    'https://unpkg.'+'com/'+p,
     'https://cdn.'+'jsdelivr.net/npm/'+p
   ];
   for(const u of urls){
@@ -372,7 +372,7 @@ async function getGLTFLoader(){
   if(GLTFLoader)return GLTFLoader;
   const p='three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
   const urls=[
-    'https://esm.sh,
+    'https://esm.'+'sh/'+p,
     'https://cdn.'+'jsdelivr.net/npm/'+p
   ];
   for(const u of urls){
@@ -380,6 +380,7 @@ async function getGLTFLoader(){
   }
   return null;
 }
+
 
 
 const $=id=>document.getElementById(id);
