@@ -4300,6 +4300,9 @@ function setupTouch(){
   });
   $('tabb').addEventListener('touchstart',e=>{if(window.touchEditing)return;e.preventDefault();tabOpen?closeTab():openTab()});
   $('escb').addEventListener('touchstart',e=>{if(window.touchEditing)return;e.preventDefault();escOpen?closeEsc():openEsc()});
+  $('chatb').addEventListener('touchstart',e=>{if(window.touchEditing)return;e.preventDefault();chatOpen?closeChat(false):openChat()});
+  $('chatSendBtn').onclick=()=>closeChat(true);
+
 }
 
 // ===== ОНЛАЙН С ДРУЗЬЯМИ (5v5 И 1v1 AWP LEGO) =====
