@@ -2490,12 +2490,9 @@ function rebuildMapWorld(){
           }
         }
 
-        // Проверяем сохранённые вручную точки спавна для этой карты
-        const savedSp=JSON.parse(LS.getItem('vz_sp_'+selMap)||'null');
-        if(savedSp&&savedSp.t&&savedSp.ct){
-          mapDef.spT=savedSp.t;
-          mapDef.spCT=savedSp.ct;
-        } else if(validPts.length>=8){
+        // Загружаем сохранённые спавны T/CT, пленты A/B и маршруты ботов для этой карты
+        const savedCfg=JSON.parse(LS.getItem('vz_mapcfg_'+selMap)||'null');
+        if(validPts.length>=8){
           validPts.sort((a,b)=>a.z-b.z);
           const tZone=validPts.slice(0,Math.max(5,Math.floor(validPts.length*0.2)));
           const ctZone=validPts.slice(-Math.max(5,Math.floor(validPts.length*0.2)));
@@ -2510,6 +2507,24 @@ function rebuildMapWorld(){
           }
           mapDef.waypoints=validPts.filter((_,i)=>i%3===0).map(p=>[p.x,p.z]);
         }
+        if(savedCfg){
+          if(savedCfg.t)mapDef.spT=savedCfg.t;
+          if(savedCfg.ct)mapDef.spCT=savedCfg.ct;
+          if(savedCfg.siteA)mapDef.sites[0]=savedCfg.siteA;
+          if(savedCfg.siteB)mapDef.sites[1]=savedCfg.siteB;
+          if(savedCfg.wp&&savedCfg.wp.length)mapDef.waypoints=savedCfg.wp;
+        }
+        // Перерисовываем оранжевые кольца плентов A и B на точной высоте пола
+        Sc.children.filter(c=>c.userData&&c.userData.isSiteRing).forEach(c=>Sc.remove(c));
+        if(gm==='rank'){
+          mapDef.sites.forEach(s=>{
+            const sy=s.y!==undefined?s.y:getFloorHeightAt(s.x,s.z,40);
+            const r=new T.Mesh(new T.RingGeometry(4.2,4.6,36),new T.MeshBasicMaterial({color:0xff8800,side:T.DoubleSide,transparent:true,opacity:.85}));
+            r.userData.isSiteRing=true;
+            r.rotation.x=-Math.PI/2;r.position.set(s.x,sy+.08,s.z);Sc.add(r);
+          });
+        }
+
         if(pl){
           const sp=(pl.team==='ct'?mapDef.spCT[0]:mapDef.spT[0]);
           pl.px=sp[0];pl.pz=sp[1];
