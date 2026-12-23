@@ -2623,9 +2623,16 @@ function rebuildMapWorld(){
       r.rotation.x=-Math.PI/2;r.position.set(s.x,sy+.06,s.z);Sc.add(r);
     });
   }
+  Sc.traverse(obj=>{
+    if(obj.isMesh&&obj!==wg&&(!wg||!wg.getObjectById(obj.id))){
+      obj.castShadow=true;
+      obj.receiveShadow=true;
+    }
+  });
   builtMapId=selMap;
 
 }
+
 
 // ===== INIT 3D =====
 function init(){
