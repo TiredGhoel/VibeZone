@@ -2630,19 +2630,30 @@ function rebuildMapWorld(){
 // ===== INIT 3D =====
 function init(){
   if(!R){
-    R=new T.WebGLRenderer({antialias:1,powerPreference:'high-performance'});
+       R=new T.WebGLRenderer({antialias:1,powerPreference:'high-performance'});
     R.setSize(innerWidth,innerHeight);
     R.setPixelRatio(Math.min(devicePixelRatio,ISM?1.25:1.75));
+    R.shadowMap.enabled=true;
+    R.shadowMap.type=T.PCFSoftShadowMap;
     R.toneMapping=T.ACESFilmicToneMapping;
-    R.toneMappingExposure=1.15;
+    R.toneMappingExposure=1.12;
     document.body.appendChild(R.domElement);
     Sc=new T.Scene();
-        Cm=new T.PerspectiveCamera(fov,innerWidth/innerHeight,.08,520);
+    Cm=new T.PerspectiveCamera(fov,innerWidth/innerHeight,.08,520);
 
     Cm.rotation.order='YXZ';Sc.add(Cm);
     window.Cm=Cm;
-    Sc.add(new T.HemisphereLight(0xffffff,0x8b6f47,1.4));
-    const dl=new T.DirectionalLight(0xfff5e0,2.0);dl.position.set(35,55,25);Sc.add(dl);
+    Sc.add(new T.HemisphereLight(0xffffff,0x6e5334,0.85));
+    const dl=new T.DirectionalLight(0xfff2d6,2.2);
+    dl.position.set(45,75,35);
+    dl.castShadow=true;
+    dl.shadow.mapSize.set(ISM?1024:2048,ISM?1024:2048);
+    dl.shadow.camera.near=10;dl.shadow.camera.far=230;
+    dl.shadow.camera.left=-90;dl.shadow.camera.right=90;
+    dl.shadow.camera.top=90;dl.shadow.camera.bottom=-90;
+    dl.shadow.bias=-0.0005;
+    Sc.add(dl);
+
     wg=new T.Group();wg.position.set(.23,-.21,-.12);Cm.add(wg);
     addEventListener('resize',()=>{Cm.aspect=innerWidth/innerHeight;Cm.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);checkRot()});
     addEventListener('mousemove',e=>{
