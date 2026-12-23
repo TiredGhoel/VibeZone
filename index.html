@@ -2541,7 +2541,8 @@ function rebuildMapWorld(){
           validPts.forEach(p=>{
             p.open=validPts.filter(q=>Math.hypot(q.x-p.x,q.z-p.z)<=7.5).length;
           });
-          const widePts=validPts.filter(p=>p.open>=9);
+        const widePts=validPts.filter(p=>p.open>=9&&Math.abs(p.y)<1.2);
+
           const pool=widePts.length>=8?widePts:(validPts.filter(p=>p.open>=6).length>=8?validPts.filter(p=>p.open>=6):validPts);
 
           const xs=pool.map(p=>p.x),zs=pool.map(p=>p.z);
