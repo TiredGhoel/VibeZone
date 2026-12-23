@@ -2556,8 +2556,8 @@ function init(){
        R=new T.WebGLRenderer({antialias:1,powerPreference:'high-performance'});
     R.setSize(innerWidth,innerHeight);
     R.setPixelRatio(Math.min(devicePixelRatio,ISM?1.25:1.75));
-    R.shadowMap.enabled=true;
-    R.shadowMap.type=T.PCFSoftShadowMap;
+       R.shadowMap.enabled=false;
+
     R.toneMapping=T.ACESFilmicToneMapping;
     R.toneMappingExposure=1.12;
     document.body.appendChild(R.domElement);
