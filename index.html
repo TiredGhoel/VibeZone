@@ -2756,7 +2756,23 @@ function reload(){
 
 // ===== ЖЕЛЕЗНЫЕ КОЛЛИЗИИ И ПЕРЕМЕЩЕНИЕ (БЕЗ ПРОВАЛИВАНИЯ ПОД БЛОКИ) =====
 function canMoveTo(nx,nz,curY,rad=0.36){
+  if(window.glbMeshes&&window.glbMeshes.length){
+    if(Math.abs(nx)>75||Math.abs(nz)>75)return false;
+    const dx=nx-(pl?pl.px:nx),dz=nz-(pl?pl.pz:nz);
+    const len=Math.hypot(dx,dz);
+    if(len>0.001){
+      const dir=new T.Vector3(dx/len,0,dz/len);
+      glbRay.set(new T.Vector3(nx-dir.x*len,curY+0.75,nz-dir.z*len),dir);
+      glbRay.far=len+rad;
+      if(glbRay.intersectObjects(window.glbMeshes,false).length)return false;
+      glbRay.set(new T.Vector3(nx-dir.x*len,curY+1.45,nz-dir.z*len),dir);
+      glbRay.far=len+rad;
+      if(glbRay.intersectObjects(window.glbMeshes,false).length)return false;
+    }
+    return true;
+  }
   const isBig=(selMap==='mirage'||selMap==='mirage_xmas'||selMap==='sandstone');
+
   const lim=selMap==='awp_lego'?30:(isBig?80.5:61.5);
   const limZ=selMap==='awp_lego'?40:(isBig?80.5:61.5);
 
