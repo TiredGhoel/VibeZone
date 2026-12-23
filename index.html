@@ -4155,7 +4155,8 @@ $('playOnline').onclick=()=>{
           c.on('data',d=>{
             try{
               const m=JSON.parse(d);
-              if(m.t==='init_room'){selMap=m.map;startGame(m.mode)}
+                            if(m.t==='init_room'){selMap=m.map;startGame(m.mode,true)}
+
               else handleNetMsg(m);
             }catch(e){}
           });
