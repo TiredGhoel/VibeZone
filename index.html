@@ -1450,45 +1450,66 @@ function buildGloveHands(mode){
   return hands;
 }
 
-// ===== HD МОДЕЛЬ ОРУЖИЯ =====
+// ===== HD МОДЕЛЬ ОРУЖИЯ И НОЖЕЙ (ИСПРАВЛЕННАЯ) =====
 const glbModelCache={};
 function attachCachedGlb(key,targetGrp,targetLen,isKnife){
-  const url=new URL(key+'.glb',location.href).href;
+  const url=new URL(key.toLowerCase()+'.glb',location.href).href;
   const applyScene=scn=>{
-    if(!targetGrp)return;
-    // Полностью очищаем wg и targetGrp, чтобы не накладывались старые руки и старый нож!
+    if(!targetGrp||!wg)return;
+    if(isKnife&&W[pl.w])return;
+    if(!isKnife&&pl.w!==key)return;
+
     while(wg.children.length)wg.remove(wg.children[0]);
     while(targetGrp.children.length)targetGrp.remove(targetGrp.children[0]);
-    wg.add(targetGrp);
 
     const m=scn.clone();
-    const box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
-    // Если модель уже с руками (широкая или длинная по двум осям), берём крупный масштаб 0.72, иначе 0.34 для одного клинка
-    const hasHands=(sz.x>maxAxis*0.45&&sz.z>maxAxis*0.45);
-    const finalLen=isKnife?(hasHands?0.75:0.32):(hasHands?0.95:targetLen);
-    m.scale.setScalar(finalLen/maxAxis);
-    box.setFromObject(m);const c=box.getCenter(new T.Vector3());
+    m.traverse(ch=>{
+      if(ch.isMesh){
+        ch.frustumCulled=false;
+        if(ch.material){
+          const mats=Array.isArray(ch.material)?ch.material:[ch.material];
+          mats.forEach(mat=>{mat.side=T.DoubleSide;mat.transparent=false;mat.opacity=1});
+        }
+      }
+    });
+
+    const box=new T.Box3().setFromObject(m);
+    const sz=box.getSize(new T.Vector3());
+    const maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
+    const hasHands=(sz.x>maxAxis*0.42&&sz.z>maxAxis*0.42);
+    const finalScale=(isKnife?(hasHands?0.72:0.34):(hasHands?0.85:targetLen))/maxAxis;
+    m.scale.setScalar(finalScale);
+
+    const sBox=new T.Box3().setFromObject(m);
+    const c=sBox.getCenter(new T.Vector3());
+
+    if(hasHands){
+      m.position.set(-c.x-0.23,-c.y+0.06,-c.z-0.28);
+    } else {
+      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
+      const rBox=new T.Box3().setFromObject(m);
+      const rc=rBox.getCenter(new T.Vector3());
+      if(isKnife){
+        m.rotation.z=0.25;
+        m.position.set(-rc.x-0.02,-rc.y+0.02,-rc.z-0.32);
+      } else {
+        m.position.set(-rc.x,-rc.y+0.02,-rc.z-0.42);
+      }
+      const handMode=isKnife?'knife':((key==='glock'||key==='deag')?'pistol':'rifle');
+      targetGrp.add(buildGloveHands(handMode));
+    }
 
     if(isKnife){
-      if(!hasHands){
-        if(sz.x>sz.z)m.rotation.y=Math.PI/2;
-        m.rotation.z=0.35;
-        m.position.set(-c.x-0.02,-c.y+0.02,-c.z-0.28);
-      } else {
-        m.position.set(-c.x-0.23,-c.y+0.12,-c.z-0.18);
-      }
       const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
       targetGrp.add(bg);
     } else {
-      if(!hasHands){
-        if(sz.x>sz.z)m.rotation.y=Math.PI/2;
-        m.position.set(-c.x,-c.min.y-0.05,-c.z-0.34);
-      } else {
-        m.position.set(-c.x-0.23,-c.y+0.12,-c.z-0.22);
-      }
       targetGrp.add(m);
     }
-    const ptL=new T.PointLight(0xffffff,1.5,2.5);ptL.position.set(0,0.4,-0.2);targetGrp.add(ptL);
+
+    const ptL=new T.PointLight(0xffffff,1.5,2.5);
+    ptL.position.set(0,0.4,-0.2);
+    targetGrp.add(ptL);
+    wg.add(targetGrp);
   };
 
   if(glbModelCache[key]){applyScene(glbModelCache[key]);return}
@@ -1498,10 +1519,11 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
     if(DRACOLoader){const d=new DRACOLoader();d.setDecoderPath('https://unpkg.'+'com/three@0.160.0/examples/jsm/libs/draco/gltf/');loader.setDRACOLoader(d)}
     loader.load(url,gltf=>{
       glbModelCache[key]=gltf.scene;
-      if((isKnife&&!W[pl.w]&&wgKnife===targetGrp)||(!isKnife&&pl.w===key&&wgGun===targetGrp))applyScene(gltf.scene);
+      applyScene(gltf.scene);
     },undefined,err=>console.warn('[GLB 404]',url,err));
   });
 }
+
 
 function buildWeaponModel(w){
   while(wg.children.length)wg.remove(wg.children[0]);
