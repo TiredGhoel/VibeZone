@@ -344,7 +344,9 @@ button:active,.file-lbl:active{transform:scale(.97)}
 </div></div>
 
 <div id="touchEditBar">
-  <span style="font-size:11px;color:#0f8;font-weight:bold">ПЕРЕТАЩИ КНОПКИ</span>
+  <span style="font-size:10px;color:#0f8;font-weight:bold" id="tSelLbl">НАЖМИ НА КНОПКУ ИЛИ РАДАР</span>
+  <input type="range" id="tSizeSl" min="0.5" max="2.2" step="0.1" value="1" style="width:90px;margin:0">
+  <span style="font-size:10px;color:#fd0;font-weight:bold" id="tSizeVal">1.0x</span>
   <button id="touchSaveBtn" style="width:auto;padding:5px 10px;font-size:10px">СОХРАНИТЬ</button>
   <button id="touchResetBtn" class="g" style="width:auto;padding:5px 10px;font-size:10px">СБРОС</button>
 </div>
