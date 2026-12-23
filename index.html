@@ -2500,16 +2500,17 @@ function rebuildMapWorld(){
           if(savedCfg.wp&&savedCfg.wp.length)mapDef.waypoints=savedCfg.wp;
         }
 
-        // Перерисовываем оранжевые кольца плентов A и B на точной высоте пола
+               // Перерисовываем оранжевые кольца плентов A и B на точной высоте пола 3D-модели
         Sc.children.filter(c=>c.userData&&c.userData.isSiteRing).forEach(c=>Sc.remove(c));
         if(gm==='rank'){
           mapDef.sites.forEach(s=>{
-            const sy=s.y!==undefined?s.y:getFloorHeightAt(s.x,s.z,40);
+            s.y=getFloorHeightAt(s.x,s.z,bAfter.max.y);
             const r=new T.Mesh(new T.RingGeometry(4.2,4.6,36),new T.MeshBasicMaterial({color:0xff8800,side:T.DoubleSide,transparent:true,opacity:.85}));
             r.userData.isSiteRing=true;
-            r.rotation.x=-Math.PI/2;r.position.set(s.x,sy+.08,s.z);Sc.add(r);
+            r.rotation.x=-Math.PI/2;r.position.set(s.x,s.y+.08,s.z);Sc.add(r);
           });
         }
+
 
         if(pl){
           const sp=(pl.team==='ct'?mapDef.spCT[0]:mapDef.spT[0]);
