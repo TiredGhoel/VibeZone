@@ -2688,10 +2688,12 @@ function mkBot(team,id){
   const mapDef=getCurMap();
   const sp=team==='ct'?mapDef.spCT:mapDef.spT;
   const p=sp[id%sp.length];
-  g.position.set(p[0],0,p[1]);Sc.add(g);
+  const sy=getFloorHeightAt(p[0],p[1],2);
+  g.position.set(p[0],sy,p[1]);Sc.add(g);
   const b={g,team,id,h:100,d:0,fc:1+Math.random()*2,sp:5,wd:Math.random()*6.28,crouch:0};
   bots.push(b);return b;
 }
+
 // ===== ПЕРЕКЛЮЧЕНИЕ ОРУЖИЯ И ПЕРЕЗАРЯДКА =====
 function switchW(w){
   if(!pl||pl.d||pl.w===w)return;
