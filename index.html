@@ -2785,8 +2785,10 @@ function mkCharacterMesh(team){
   g.add(upper);
 
   const legL=new T.Mesh(new T.BoxGeometry(.22,.78,.26),bodyMat);legL.name='legL';legL.position.set(-.16,.39,0);g.add(legL);
-  const legR=legL.clone();legR.name='legR';legR.position.x=.16;g.add(legR);
+    const legR=legL.clone();legR.name='legR';legR.position.x=.16;g.add(legR);
+  g.scale.setScalar(0.84);
   return g;
+
 }
 function setCharacterCrouch(g,isCrouching){
   const up=g.getObjectByName('upperBody');
