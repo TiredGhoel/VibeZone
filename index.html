@@ -2926,19 +2926,20 @@ function shoot(){
   const muzzle=eye.clone().add(new T.Vector3(0.18,-0.16,-0.4).applyEuler(Cm.rotation));
   spawnTracer(muzzle,endPt,pl.w==='awp'?0x00ffff:0xffdd44);
 
-  if(hitBot&&hitInfo){
+   if(hitBot&&hitInfo){
     const isHead=hitInfo.zone==='head';
     showHitMarker(isHead);
-    playSnd(isHead?'headshot':'hit');
+    setTimeout(()=>playSnd(isHead?'headshot':'hit'),35);
     const dmg=Math.round(w.d*hitInfo.mult);
     damageBot(hitBot,dmg,w.n,isHead,pl.n,isNoscope);
   } else if(hitRemote&&remInfo){
     const isHead=remInfo.zone==='head';
     showHitMarker(isHead);
-    playSnd(isHead?'headshot':'hit');
+    setTimeout(()=>playSnd(isHead?'headshot':'hit'),35);
     const dmg=Math.round(w.d*remInfo.mult);
     sendNet({t:'dmg',to:hitRemote.id,d:dmg,w:w.n,from:pl.n,hs:isHead,ns:isNoscope});
   }
+
   if(pl.w==='awp'&&scoped)resetScope();
   if(pl.am[pl.w]===0)reload();
 }
