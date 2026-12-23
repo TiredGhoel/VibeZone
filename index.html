@@ -4026,17 +4026,20 @@ function handleNetMsg(msg){
 
 function makePeerInstance(id){
   const cfg={
-    debug:1,
+    host:'0.peerjs.com',
+    port:443,
+    secure:true,
+    debug:0,
     config:{
-          iceServers:[
+      iceServers:[
         {urls:'stun:google.com'},
         {urls:'stun:google.com'}
       ]
-
     }
   };
   return id?new Peer(id,cfg):new Peer(cfg);
 }
+
 
 $('playOnline').onclick=()=>{
   cleanNet();
