@@ -3507,10 +3507,12 @@ function showBanner(txt,col='#0f8',ms=2200){
 }
 
 function isInsidePlantZone(x,z,map){
-  if(window.glbMeshes&&window.glbMeshes.length){
-    const s=getCurMap().sites.find(st=>Math.hypot(x-st.x,z-st.z)<6.5);
-    return s?s.n:null;
+  const curM=getCurMap();
+  if(curM&&curM.sites){
+    const s=curM.sites.find(st=>Math.hypot(x-st.x,z-st.z)<6.5);
+    if(s)return s.n;
   }
+
   if(map==='dust2'){
 
     if(x>=25&&x<=51&&z>=-49&&z<=-25)return'A';
