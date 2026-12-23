@@ -2571,7 +2571,8 @@ function rebuildMapWorld(){
         Sc.children.filter(c=>c.userData&&c.userData.isSiteRing).forEach(c=>Sc.remove(c));
         if(gm==='rank'){
           mapDef.sites.forEach(s=>{
-            s.y=getFloorHeightAt(s.x,s.z,15);
+          s.y=getFloorHeightAt(s.x,s.z,1.2);
+
             const r=new T.Mesh(new T.RingGeometry(4.2,4.6,36),new T.MeshBasicMaterial({color:0xff8800,side:T.DoubleSide,transparent:true,opacity:.85}));
             r.userData.isSiteRing=true;
             r.rotation.x=-Math.PI/2;r.position.set(s.x,s.y+.08,s.z);Sc.add(r);
