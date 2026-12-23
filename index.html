@@ -2245,7 +2245,43 @@ let round=0,blueW=0,redW=0,playerSide='T',roundAct=0,bombState={st:'none'},bombM
 let isHost=0,isClient=0,peer=null,conns=[],roomCode='',myId=0,remoteP={},remoteMeshes={},netAcc=0;
 let playerY=0,playerVY=0,scoped=0;
 let killfeed=[];
-let tabOpen=0,escOpen=0,buyTimer=0;
+let tabOpen=0,escOpen=0,buyTimer=0,chatOpen=0;
+
+function addChatMsg(sender,text,team='t'){
+  const box=$('chatMsgs');if(!box||!text)return;
+  const col=team==='ct'?'#38bdf8':'#fb923c';
+  const d=document.createElement('div');
+  d.className='chat-msg';
+  d.style.borderLeftColor=col;
+  d.innerHTML=`<b style="color:${col}">${sender}:</b> ${text.replace(/</g,'&lt;')}`;
+  box.appendChild(d);
+  while(box.children.length>8)box.removeChild(box.firstChild);
+  box.scrollTop=box.scrollHeight;
+}
+
+function openChat(){
+  if(!act||!pl||buyOp||tabOpen||escOpen||chatOpen)return;
+  chatOpen=1;
+  keys={};held=0;
+  if(document.pointerLockElement)document.exitPointerLock();
+  $('chatInputRow').classList.add('open');
+  $('chatIn').value='';
+  setTimeout(()=>$('chatIn').focus(),20);
+}
+
+function closeChat(send=false){
+  if(!chatOpen)return;
+  const txt=$('chatIn').value.trim();
+  chatOpen=0;
+  $('chatInputRow').classList.remove('open');
+  $('chatIn').blur();
+  if(send&&txt&&pl){
+    addChatMsg(pl.n,txt,pl.team);
+    if(isHost||isClient)sendNet({t:'chat',n:pl.n,txt,team:pl.team});
+  }
+  reqLock();
+}
+
 let builtMapId='';
 let animState={inspT:0,inspDur:0,drawT:0,drawDur:0.35,bobT:0,bobAmt:0,smoothRX:0,smoothRY:0,smoothRZ:0};
 
