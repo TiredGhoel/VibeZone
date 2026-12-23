@@ -2666,14 +2666,23 @@ function jump(){
 }
 
 function segAABB(o,d,w){
+  let ox=o.x,oz=o.z,dx=d.x,dz=d.z,minX=w.minX,maxX=w.maxX,minZ=w.minZ,maxZ=w.maxZ;
+  if(w.rotY){
+    const c=Math.cos(-w.rotY),s=Math.sin(-w.rotY);
+    const rx=o.x-w.cx,rz=o.z-w.cz;
+    ox=rx*c-rz*s;oz=rx*s+rz*c;
+    dx=d.x*c-d.z*s;dz=d.x*s+d.z*c;
+    minX=-w.hw;maxX=w.hw;minZ=-w.hd;maxZ=w.hd;
+  }
   let tmin=0,tmax=1e9;
-  const ax=[[o.x,d.x,w.minX,w.maxX],[o.y,d.y,w.minY,w.maxY],[o.z,d.z,w.minZ,w.maxZ]];
+  const ax=[[ox,dx,minX,maxX],[o.y,d.y,w.minY,w.maxY],[oz,dz,minZ,maxZ]];
   for(const [oo,dd,mn,mx] of ax){
     if(Math.abs(dd)<1e-9){if(oo<mn||oo>mx)return null}
     else{let t1=(mn-oo)/dd,t2=(mx-oo)/dd;if(t1>t2){const t=t1;t1=t2;t2=t}tmin=Math.max(tmin,t1);tmax=Math.min(tmax,t2);if(tmin>tmax)return null}
   }
   return tmin>=0?tmin:null;
 }
+
 function hasLOS(a,b){
   const d={x:b.x-a.x,y:b.y-a.y,z:b.z-a.z};
   for(const w of walls){
