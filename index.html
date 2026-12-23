@@ -571,10 +571,13 @@ if(Object.keys(clans).length===0){
 }
 
 function syncGlobalLeaderboard(){
+  // Отключен автоматический запрос к заблокированному 0.peerjs.com, чтобы не было ошибок CORS в консоли
+  return;
   if(typeof Peer==='undefined')return;
   try{
     const hubId='VIBEZONE-GLOBAL-HUB-V1';
     const p=new Peer();
+
     p.on('open',()=>{
       const c=p.connect(hubId);
       const tm=setTimeout(()=>{try{p.destroy()}catch(e){}},3500);
