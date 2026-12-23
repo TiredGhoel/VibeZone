@@ -2529,9 +2529,9 @@ function rebuildMapWorld(){
       // Персидский ковёр на полу
       const cm=new T.Mesh(new T.PlaneGeometry(5.5,9.5),new T.MeshStandardMaterial({map:getEnvTex('so2_carpet'),roughness:.9}));
       cm.rotation.x=-Math.PI/2;cm.position.set(x,by+0.03,z);Sc.add(cm);
-    } else if(type==='railing_z'||type==='railing_x'){
-      // Резные балконные перила со столбиками
-      const len=yOff||10;
+       } else if(type==='railing_z'||type==='railing_x'){
+      const len=10;
+
       const rg=new T.Group();rg.position.set(x,by,z);
       if(type==='railing_x')rg.rotation.y=Math.PI/2;
       const woodMat=new T.MeshStandardMaterial({color:0x5c3a21,roughness:.65});
