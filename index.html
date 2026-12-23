@@ -1571,8 +1571,9 @@ function buildWeaponModel(w){
     const mag=new T.Mesh(new T.BoxGeometry(.044,.12,.064),steelMat);mag.name='gunMag';mag.position.set(0,-.1,-.08);mag.rotation.x=.22;wgGun.add(mag);
     wgGun.add(buildGloveHands('pistol'));
   }
-  animState.drawT=0.36;
+   animState.drawT=0.36;
   wg.add(wgGun);
+  attachCachedGlb(w,wgGun,w==='awp'?1.15:(w==='ak'?0.88:0.36),false);
 }
 
 // ===== ТОЧНЫЕ 3D-МОДЕЛИ КЕРАМБИТА И НОЖА-БАБОЧКИ КАК НА РЕФЕРЕНСАХ CS2/CS:GO =====
