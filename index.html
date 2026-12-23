@@ -4197,9 +4197,10 @@ $('playOnline').onclick=()=>{
 $('playCasual').onclick=()=>startGame('casual');
 
 // ===== ЗАПУСК МАТЧА =====
-function startGame(mode){
+function startGame(mode,keepMap=false){
   gm=mode;
-  if(gm==='duel')selMap='awp_lego';
+  if(gm==='duel'&&!keepMap&&!isHost&&!isClient)selMap='awp_lego';
+
   init();
   sS(null);
   $('h').classList.remove('H');
