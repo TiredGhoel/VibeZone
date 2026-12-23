@@ -1505,26 +1505,46 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
       } else {
         m.rotation.y=(sz.x>sz.z?-Math.PI/2:Math.PI);
       }
-      const rBox=new T.Box3().setFromObject(m);
-      const rc=rBox.getCenter(new T.Vector3());
+            const handMode=isKnife?'knife':((key==='glock'||key==='deag')?'pistol':'rifle');
+      const hands=buildGloveHands(handMode);
+      targetGrp.add(hands);
+
       if(isKnife){
-        m.rotation.z=0.25;
-        m.position.set(-rc.x-0.02,-rc.y+0.02,-rc.z-0.32);
-      } else if(key==='glock'||key==='deag'){
-        m.position.set(-rc.x,-rc.y+0.03,-rc.z-0.25);
+        if(key==='karambit'){
+          m.rotation.set(0.25,Math.PI*0.78,-0.55);
+        } else {
+          m.rotation.set(-0.18,-0.32,0.38);
+        }
+        const rBox=new T.Box3().setFromObject(m);
+        const rc=rBox.getCenter(new T.Vector3());
+        m.position.set(-rc.x,-rc.y+0.02,-rc.z-0.12);
+
+        const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
+        const wristR=hands.getObjectByName('wristR');
+        (wristR||targetGrp).add(bg);
       } else {
-        m.position.set(-rc.x,-rc.y+0.015,-rc.z-0.44);
+        const rBox=new T.Box3().setFromObject(m);
+        const rc=rBox.getCenter(new T.Vector3());
+        if(key==='glock'||key==='deag'){
+          m.position.set(-rc.x,-rc.y-0.055,-rc.z-0.27);
+        } else if(key==='ak'){
+          m.position.set(-rc.x,-rc.y-0.045,-rc.z-0.44);
+        } else {
+          m.position.set(-rc.x,-rc.y-0.015,-rc.z-0.46);
+        }
+        targetGrp.add(m);
       }
-      const handMode=isKnife?'knife':((key==='glock'||key==='deag')?'pistol':'rifle');
-      targetGrp.add(buildGloveHands(handMode));
     }
 
-    if(isKnife){
-      const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
-      targetGrp.add(bg);
-    } else {
-      targetGrp.add(m);
+    if(hasHands){
+      if(isKnife){
+        const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
+        targetGrp.add(bg);
+      } else {
+        targetGrp.add(m);
+      }
     }
+
 
        const ptL=new T.PointLight(0xffffff,0.45,2.5);
     ptL.position.set(-0.2,0.5,-0.3);
