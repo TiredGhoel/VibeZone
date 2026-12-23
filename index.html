@@ -2319,47 +2319,48 @@ function rebuildMapWorld(){
   Sc.background=mkSky();
   const isSnow=selMap==='mirage_xmas';
   const isLego=selMap==='awp_lego';
-   const isSandstone=selMap==='sandstone';
+    const isSandstone=selMap==='sandstone';
   const isBigMirage=(selMap==='mirage'||selMap==='mirage_xmas'||isSandstone);
   const mapSpan=isBigMirage?168:136;
 
-  const floorTex=getEnvTex(isSnow?'snow_floor':(isLego?'lego_studs':'sand_floor'));
-  floorTex.repeat.set(isBigMirage?22:16,isBigMirage?22:16);
-  Sc.fog=new T.Fog(isSnow?0xdcebf7:(isLego?0xb8e2ff:(isSandstone?0xdbeafe:0xc9d8e0)),isBigMirage?105:65,isBigMirage?245:175);
+  const floorTex=getEnvTex(isSnow?'snow_floor':(isLego?'lego_studs':(isSandstone?'so2_tile':'sand_floor')));
+  floorTex.repeat.set(isBigMirage?24:16,isBigMirage?24:16);
+  Sc.fog=new T.Fog(isSnow?0xdcebf7:(isLego?0xb8e2ff:(isSandstone?0xe0f2fe:0xc9d8e0)),isBigMirage?110:65,isBigMirage?255:175);
 
   const gnd=new T.Mesh(new T.PlaneGeometry(mapSpan,mapSpan),new T.MeshStandardMaterial({
     map:floorTex,
-    color:isLego?0x4ade80:(isSandstone?0xdec49b:0xffffff),
-    roughness:.88
+    color:isLego?0x4ade80:0xffffff,
+    roughness:.86
   }));
   gnd.rotation.x=-Math.PI/2;Sc.add(gnd);
 
   const wm=new T.MeshStandardMaterial({
-    map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':'sand_wall')),
-    color:isLego?0x3b82f6:(isSandstone?0xe6cfa8:0xffffff),
-    roughness:.74,
+    map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':(isSandstone?'so2_limestone':'sand_wall'))),
+    color:isLego?0x3b82f6:(isSandstone?0xf7ebd2:0xffffff),
+    roughness:.72,
     polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1
   });
   const am=new T.MeshStandardMaterial({
-    map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':'sand_wall')),
-    roughness:.62,
-    emissive:isSnow?0x3a6a9a:(isLego?0x000000:(isSandstone?0x3b2f24:0x8b4a1a)),
-    emissiveIntensity:isSandstone?.12:.18,
-    color:isLego?0xef4444:(isSnow?0xc8e0f8:(isSandstone?0xf7efe0:0xd4883a)),
+    map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':(isSandstone?'so2_limestone':'sand_wall'))),
+    roughness:.6,
+    emissive:isSnow?0x3a6a9a:(isLego?0x000000:(isSandstone?0x33261b:0x8b4a1a)),
+    emissiveIntensity:isSandstone?.1:.18,
+    color:isLego?0xef4444:(isSnow?0xc8e0f8:0xffffff),
     polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2
   });
   const platMat=new T.MeshStandardMaterial({
-    map:getEnvTex(isSnow?'snow_floor':(isLego?'lego_studs':'sand_floor')),
-    roughness:.82,
-    color:isLego?0xfacc15:(isSnow?0xe4f0ff:(isSandstone?0xc7aa7c:0xbfa372)),
+    map:getEnvTex(isSnow?'snow_floor':(isLego?'lego_studs':(isSandstone?'so2_tile':'sand_floor'))),
+    roughness:.8,
+    color:isLego?0xfacc15:(isSnow?0xe4f0ff:(isSandstone?0xd4b687:0xbfa372)),
     polygonOffset:true,polygonOffsetFactor:3,polygonOffsetUnits:3
   });
   const roofMat=new T.MeshStandardMaterial({
-    map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':'sand_wall')),
+    map:getEnvTex(isSnow?'snow_wall':(isLego?'lego_studs':(isSandstone?'so2_limestone':'sand_wall'))),
     roughness:.84,
-    color:isLego?0x2563eb:(isSnow?0xc0d8f0:(isSandstone?0xb87d4b:0x9c7d52)),
+    color:isLego?0x2563eb:(isSnow?0xc0d8f0:(isSandstone?0xc27d48:0x9c7d52)),
     polygonOffset:true,polygonOffsetFactor:4,polygonOffsetUnits:4
   });
+
 
   const mapDef=getCurMap();
 
