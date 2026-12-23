@@ -1519,16 +1519,19 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
       const hands=buildGloveHands(handMode);
       targetGrp.add(hands);
 
-           if(isKnife){
+             if(isKnife){
         if(key==='karambit'){
-          m.rotation.set(0.25,Math.PI*0.72,-0.55);
+          m.rotation.set(karaCfg.rx,karaCfg.ry,karaCfg.rz);
         } else {
           m.rotation.set(-0.18,-0.32,0.38);
         }
-
         const rBox=new T.Box3().setFromObject(m);
         const rc=rBox.getCenter(new T.Vector3());
-        m.position.set(-rc.x,-rc.y+0.02,-rc.z-0.12);
+        if(key==='karambit'){
+          m.position.set(-rc.x+karaCfg.px,-rc.y+karaCfg.py,-rc.z+karaCfg.pz);
+        } else {
+          m.position.set(-rc.x,-rc.y+0.02,-rc.z-0.12);
+        }
 
         const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
         const wristR=hands.getObjectByName('wristR');
