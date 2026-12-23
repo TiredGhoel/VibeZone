@@ -1431,19 +1431,31 @@ function buildGloveHands(mode){
   const lArm=makeArm('L');lArm.name='armL';
 
   if(mode==='knife'){
-    rArm.position.set(0.04,-0.04,-0.14);
-    rArm.rotation.set(0.18,0.22,-0.55);
-    lArm.position.set(-0.36,-0.06,-0.28);
-    lArm.rotation.set(0.05,-0.25,0.28);
+    // Правая рука: ближе к центру экрана, виден рукав, манжета и костяшки перчатки
+    rArm.position.set(-0.02,-0.01,-0.10);
+    rArm.rotation.set(0.14,0.18,-0.42);
+    // Левая рука: выдвинута вперёд и влево как на скриншотах CS2
+    lArm.position.set(-0.38,-0.02,-0.22);
+    lArm.rotation.set(0.08,-0.32,0.22);
+    // Раскрываем пальцы левой руки в расслабленную позу CS2
+    const fL=lArm.getObjectByName('fingersL');
+    if(fL){
+      fL.userData.baseCurl=0.32;
+      for(let i=0;i<4;i++){
+        const fp=fL.getObjectByName('f_L_'+i);
+        if(fp){fp.rotation.x=0.25+i*0.06;fp.rotation.y=(1.5-i)*0.07}
+      }
+    }
   } else if(mode==='pistol'){
-    rArm.position.set(0,-0.05,-0.02);
-    lArm.position.set(-0.06,-0.072,-0.055);
+    rArm.position.set(-0.02,-0.03,-0.01);
+    lArm.position.set(-0.07,-0.055,-0.05);
     lArm.rotation.set(0.14,-0.46,0.36);
   } else {
-    rArm.position.set(0,-0.05,-0.02);
-    lArm.position.set(-0.14,-0.042,-0.31);
+    rArm.position.set(-0.02,-0.03,-0.01);
+    lArm.position.set(-0.15,-0.035,-0.29);
     lArm.rotation.set(0.12,-0.38,0.28);
   }
+
 
   hands.add(rArm);
   hands.add(lArm);
