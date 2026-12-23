@@ -954,6 +954,15 @@ $('navSettings').onclick=()=>{
     <button id="editTouchBtn" class="g" style="margin-bottom:6px">🎮 ИЗМЕНИТЬ УПРАВЛЕНИЕ (МОБАЙЛ)</button>
        <label class="file-lbl g">🗺️ ФОН РАДАРА (ФОТО / GIF / ВИДЕО)<input type="file" id="radarImgUpload" accept="image/*,video/*" style="display:none"></label>
     ${customRadarImg?`<button id="radarImgReset" class="g" style="font-size:10px;padding:6px">✖ СБРОСИТЬ РАДАР</button>`:''}
+    <div style="margin-top:8px;padding-top:8px;border-top:1px solid #223">
+      <div style="font-size:11px;color:#0f8;font-weight:bold;margin-bottom:4px">🔊 СВОИ ЗВУКИ (MP3 / WAV):</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+        <label class="file-lbl g" style="font-size:10px;padding:6px">🎯 AWP<input type="file" class="sndUp" data-s="awp" accept="audio/*" style="display:none"></label>
+        <label class="file-lbl g" style="font-size:10px;padding:6px">🔫 AK-47<input type="file" class="sndUp" data-s="ak" accept="audio/*" style="display:none"></label>
+        <label class="file-lbl g" style="font-size:10px;padding:6px">💥 Deagle<input type="file" class="sndUp" data-s="deag" accept="audio/*" style="display:none"></label>
+        <label class="file-lbl g" style="font-size:10px;padding:6px">💀 Хедшот<input type="file" class="sndUp" data-s="headshot" accept="audio/*" style="display:none"></label>
+      </div>
+    </div>
 
   `;
   sS('infoScreen');
