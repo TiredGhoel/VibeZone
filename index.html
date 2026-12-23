@@ -2657,7 +2657,17 @@ function segAABB(o,d,w){
 }
 
 function hasLOS(a,b){
+  if(window.glbMeshes&&window.glbMeshes.length){
+    const dir=new T.Vector3(b.x-a.x,b.y-a.y,b.z-a.z);
+    const dist=dir.length();
+    if(dist<0.1)return true;
+    dir.normalize();
+    glbRay.set(new T.Vector3(a.x,a.y,a.z),dir);
+    glbRay.far=dist-0.15;
+    return glbRay.intersectObjects(window.glbMeshes,false).length===0;
+  }
   const d={x:b.x-a.x,y:b.y-a.y,z:b.z-a.z};
+
   for(const w of walls){
     if(a.x>=w.minX&&a.x<=w.maxX&&a.y>=w.minY&&a.y<=w.maxY&&a.z>=w.minZ&&a.z<=w.maxZ)continue;
     const t=segAABB(a,d,w);
