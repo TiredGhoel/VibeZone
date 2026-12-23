@@ -1455,7 +1455,23 @@ function buildWeaponModel(w){
   while(wg.children.length)wg.remove(wg.children[0]);
   const def=W[w];
   if(!def){buildKnifeModel();return}
-  wgGun=new T.Group();wgKnife=null;
+   wgGun=new T.Group();wgKnife=null;
+  getGLTFLoader().then(Loader=>{
+    if(!Loader)return;
+    const loader=new Loader();
+    if(DRACOLoader){const d=new DRACOLoader();d.setDecoderPath('https://unpkg.'+'com/three@0.160.0/examples/jsm/libs/draco/gltf/');loader.setDRACOLoader(d)}
+    loader.load('./'+w+'.glb',gltf=>{
+      if(pl.w!==w||!wgGun)return;
+      while(wgGun.children.length)wgGun.remove(wgGun.children[0]);
+      const m=gltf.scene,box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
+      m.scale.setScalar((w==='awp'?1.15:(w==='ak'?0.88:0.36))/maxAxis);
+      box.setFromObject(m);const c=box.getCenter(new T.Vector3());
+      m.position.set(-c.x,-c.min.y-0.06,-c.z-0.32);
+      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
+      wgGun.add(m);
+    },undefined,()=>{});
+  });
+
   const sk=(cu.skins&&cu.skins[w])||'default';
   const mainMat=getSkinMat(sk,'main');
   const darkMat=getSkinMat(sk,'dark');
