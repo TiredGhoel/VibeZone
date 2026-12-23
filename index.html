@@ -2425,23 +2425,24 @@ function rebuildMapWorld(){
 
 
   }
-   const activeGlbUrl=window.customGlbUrl||mapDef.glbUrl||'';
+    const activeGlbUrl=window.customGlbUrl||mapDef.glbUrl||'';
   if(activeGlbUrl){
+    gnd.visible=false;
     getGLTFLoader().then(Loader=>{
-      if(!Loader){window.glbMeshes=null;mapDef.build(addW,addPlat,addRamp,addDeco,addRoof);return}
+      if(!Loader){gnd.visible=true;window.glbMeshes=null;mapDef.build(addW,addPlat,addRamp,addDeco,addRoof);return}
       const loader=new Loader();
       if(DRACOLoader){
         const draco=new DRACOLoader();
         draco.setDecoderPath('https://www.gstatic.'+'com/draco/versioned/decoders/1.5.6/');
         loader.setDRACOLoader(draco);
       }
-      showBanner('⏳ ЗАГРУЗКА 3D-КАРТЫ 1:1...','#fd0',4000);
+      showBanner('⏳ ЗАГРУЗКА 3D-КАРТЫ 1:1...','#fd0',3000);
       loader.load(activeGlbUrl,gltf=>{
         const root=gltf.scene;
         const box=new T.Box3().setFromObject(root);
         const size=box.getSize(new T.Vector3());
         const maxDim=Math.max(size.x,size.z)||1;
-        const scale=140/maxDim;
+        const scale=132/maxDim;
         root.scale.setScalar(scale);
         box.setFromObject(root);
         const center=box.getCenter(new T.Vector3());
@@ -2452,45 +2453,65 @@ function rebuildMapWorld(){
         const glbMeshes=[];
         root.traverse(ch=>{
           if(!ch.isMesh||!ch.geometry)return;
-          ch.castShadow=true;ch.receiveShadow=true;
           if(ch.material){
             const mats=Array.isArray(ch.material)?ch.material:[ch.material];
             mats.forEach(m=>{m.side=T.DoubleSide});
           }
           glbMeshes.push(ch);
         });
-              window.glbMeshes=null; // Не тормозим FPS пополигональным рейкастом каждый кадр!
+        window.glbMeshes=null;
 
-        // Быстрая нарезка .glb-модели на лёгкие AABB-хитбоксы стен и полов (60+ FPS)
-        const bAfter=new T.Box3().setFromObject(root);
-        const rc=new T.Raycaster(),down=new T.Vector3(0,-1,0),validPts=[];
-        for(let gx=-48;gx<=48;gx+=4){
-          for(let gz=-48;gz<=48;gz+=4){
-            rc.set(new T.Vector3(gx,bAfter.max.y+5,gz),down);
+        const bTmp=new T.Box3().setFromObject(root);
+        const rc=new T.Raycaster(),down=new T.Vector3(0,-1,0),floorYs=[];
+        for(let gx=-40;gx<=40;gx+=8){
+          for(let gz=-40;gz<=40;gz+=8){
+            rc.set(new T.Vector3(gx,bTmp.max.y+5,gz),down);
             const hits=rc.intersectObjects(glbMeshes,false);
             for(let hi=0;hi<hits.length;hi++){
               const h=hits[hi];
               if(!h.face||!h.face.normal)continue;
               const wn=h.face.normal.clone().transformDirection(h.object.matrixWorld);
-              if(wn.y>0.72){
+              if(wn.y>0.75){
+                const prevY=hi>0?hits[hi-1].point.y:bTmp.max.y+20;
+                if(prevY-h.point.y>=2.1){floorYs.push(h.point.y);break}
+              }
+            }
+          }
+        }
+        if(floorYs.length){
+          floorYs.sort((a,b)=>a-b);
+          const baseFloorY=floorYs[Math.floor(floorYs.length*0.35)];
+          root.position.y-=baseFloorY;
+          root.updateMatrixWorld(true);
+        }
+
+        const bAfter=new T.Box3().setFromObject(root);
+        const validPts=[];
+        for(let gx=-48;gx<=48;gx+=3.5){
+          for(let gz=-48;gz<=48;gz+=3.5){
+            rc.set(new T.Vector3(gx,bAfter.max.y+5,gz),down);
+            const hits=rc.intersectObjects(glbMeshes,false);
+            let placed=false;
+            for(let hi=0;hi<hits.length;hi++){
+              const h=hits[hi];
+              if(!h.face||!h.face.normal)continue;
+              const wn=h.face.normal.clone().transformDirection(h.object.matrixWorld);
+              if(wn.y>0.7){
                 const prevY=hi>0?hits[hi-1].point.y:bAfter.max.y+20;
-                const headroom=prevY-h.point.y;
-                if(headroom>=2.1&&h.point.y>bAfter.min.y+1.0){
-                  // Добавляем сегмент пола 4x4 в быстрые хитбоксы
-                  walls.push({minX:gx-2.05,maxX:gx+2.05,minY:h.point.y-0.5,maxY:h.point.y,minZ:gz-2.05,maxZ:gz+2.05,isPlat:true});
-                  if(Math.abs(gx)<=38&&Math.abs(gz)<=38)validPts.push({x:gx,y:h.point.y,z:gz});
+                if(prevY-h.point.y>=2.0&&h.point.y>=-1.5&&h.point.y<=12){
+                  walls.push({minX:gx-1.85,maxX:gx+1.85,minY:h.point.y-0.6,maxY:h.point.y,minZ:gz-1.85,maxZ:gz+1.85,isPlat:true});
+                  if(Math.abs(gx)<=36&&Math.abs(gz)<=36)validPts.push({x:gx,y:h.point.y,z:gz});
+                  placed=true;
                   break;
                 }
               }
             }
-            // Если в точке нет пола с потолком >=2.1м — ставим невидимый блок стены
-            if(!validPts.some(p=>p.x===gx&&p.z===gz)){
-              walls.push({minX:gx-1.9,maxX:gx+1.9,minY:bAfter.min.y,maxY:bAfter.max.y,minZ:gz-1.9,maxZ:gz+1.9,isPlat:false});
+            if(!placed){
+              walls.push({minX:gx-1.7,maxX:gx+1.7,minY:-5,maxY:bAfter.max.y+5,minZ:gz-1.7,maxZ:gz+1.7,isPlat:false});
             }
           }
         }
 
-               // Оставляем родные респы T/CT и пленты A/B на своих местах (если не заданы свои через [P]/[K]/[L])
         const savedCfg=JSON.parse(LS.getItem('vz_mapcfg_'+selMap)||'null');
         if(savedCfg){
           if(savedCfg.t)mapDef.spT=savedCfg.t;
@@ -2498,59 +2519,69 @@ function rebuildMapWorld(){
           if(savedCfg.siteA)mapDef.sites[0]=savedCfg.siteA;
           if(savedCfg.siteB)mapDef.sites[1]=savedCfg.siteB;
           if(savedCfg.wp&&savedCfg.wp.length)mapDef.waypoints=savedCfg.wp;
+        } else if(validPts.length>=8){
+          const isInsideFloor=(px,pz)=>validPts.some(p=>Math.hypot(p.x-px,p.z-pz)<4.5);
+          if(!isInsideFloor(mapDef.spT[0][0],mapDef.spT[0][1])){
+            validPts.sort((a,b)=>a.z-b.z);
+            const tP=validPts[Math.floor(validPts.length*0.12)];
+            const ctP=validPts[Math.floor(validPts.length*0.88)];
+            mapDef.spT=[[tP.x,tP.z],[tP.x+1.5,tP.z],[tP.x-1.5,tP.z],[tP.x,tP.z+1.5],[tP.x,tP.z-1.5]];
+            mapDef.spCT=[[ctP.x,ctP.z],[ctP.x+1.5,ctP.z],[ctP.x-1.5,ctP.z],[ctP.x,ctP.z+1.5],[ctP.x,ctP.z-1.5]];
+          }
+          if(!isInsideFloor(mapDef.sites[0].x,mapDef.sites[0].z)){
+            const midPts=validPts.filter(p=>Math.abs(p.z)<24).sort((a,b)=>a.x-b.x);
+            if(midPts.length>=2){
+              const sA=midPts[0],sB=midPts[midPts.length-1];
+              mapDef.sites=[{n:'A',x:sA.x,z:sA.z,y:sA.y},{n:'B',x:sB.x,z:sB.z,y:sB.y}];
+            }
+          }
+          mapDef.waypoints=validPts.filter((_,i)=>i%3===0).map(p=>[p.x,p.z]);
         }
 
-               // Перерисовываем оранжевые кольца плентов A и B на точной высоте пола 3D-модели
         Sc.children.filter(c=>c.userData&&c.userData.isSiteRing).forEach(c=>Sc.remove(c));
         if(gm==='rank'){
           mapDef.sites.forEach(s=>{
-            s.y=getFloorHeightAt(s.x,s.z,bAfter.max.y);
+            s.y=getFloorHeightAt(s.x,s.z,15);
             const r=new T.Mesh(new T.RingGeometry(4.2,4.6,36),new T.MeshBasicMaterial({color:0xff8800,side:T.DoubleSide,transparent:true,opacity:.85}));
             r.userData.isSiteRing=true;
             r.rotation.x=-Math.PI/2;r.position.set(s.x,s.y+.08,s.z);Sc.add(r);
           });
         }
 
-
         if(pl){
           const sp=(pl.team==='ct'?mapDef.spCT[0]:mapDef.spT[0]);
           pl.px=sp[0];pl.pz=sp[1];
-          playerY=getFloorHeightAt(pl.px,pl.pz,bAfter.max.y);
+          playerY=getFloorHeightAt(pl.px,pl.pz,15);
           playerVY=0;
         }
         bots.forEach((b,idx)=>{
           const sp=(b.team==='ct'?mapDef.spCT:mapDef.spT)[idx%5];
-          const by=getFloorHeightAt(sp[0],sp[1],bAfter.max.y);
+          const by=getFloorHeightAt(sp[0],sp[1],15);
           b.g.position.set(sp[0],by,sp[1]);
         });
-        showBanner('✅ 3D-КАРТА ЗАГРУЖЕНА (60 FPS)! Нажми P чтобы задать спавн','#0f8',2800);
-
+        showBanner('✅ 3D-КАРТА ВЫРОВНЕНА! [P] спавн · [K] плент A · [L] плент B','#0f8',2800);
       },undefined,()=>{
+        gnd.visible=true;
         window.glbMeshes=null;
         mapDef.build(addW,addPlat,addRamp,addDeco,addRoof);
       });
     });
   } else {
+    gnd.visible=true;
     window.glbMeshes=null;
     mapDef.build(addW,addPlat,addRamp,addDeco,addRoof);
-  }
-
-  if(gm==='rank'){
-    mapDef.sites.forEach(s=>{
-      const sy=s.y||0;
-      const r=new T.Mesh(new T.RingGeometry(4.2,4.6,36),new T.MeshBasicMaterial({color:0xff8800,side:T.DoubleSide,transparent:true,opacity:.75}));
-      r.rotation.x=-Math.PI/2;r.position.set(s.x,sy+.06,s.z);Sc.add(r);
-    });
-  }
-  Sc.traverse(obj=>{
-    if(obj.isMesh&&obj!==wg&&(!wg||!wg.getObjectById(obj.id))){
-      obj.castShadow=true;
-      obj.receiveShadow=true;
+    if(gm==='rank'){
+      mapDef.sites.forEach(s=>{
+        const sy=s.y||0;
+        const r=new T.Mesh(new T.RingGeometry(4.2,4.6,36),new T.MeshBasicMaterial({color:0xff8800,side:T.DoubleSide,transparent:true,opacity:.75}));
+        r.userData.isSiteRing=true;
+        r.rotation.x=-Math.PI/2;r.position.set(s.x,sy+.06,s.z);Sc.add(r);
+      });
     }
-  });
+  }
   builtMapId=selMap;
-
 }
+
 
 
 
