@@ -3019,26 +3019,31 @@ function reload(){
 }
 
 // ===== ЖЕЛЕЗНЫЕ КОЛЛИЗИИ И ПЕРЕМЕЩЕНИЕ (БЕЗ ПРОВАЛИВАНИЯ ПОД БЛОКИ) =====
-function canMoveTo(nx,nz,curY,rad=0.38){
+function canMoveTo(nx,nz,curY,rad=0.40){
   const isBig=(selMap==='mirage'||selMap==='mirage_xmas'||selMap==='sandstone'||selMap==='dust2');
-  const lim=selMap==='awp_lego'?28.2:(isBig?64.0:56.0);
-  const limZ=selMap==='awp_lego'?38.2:(isBig?64.0:56.0);
+  const lim=selMap==='awp_lego'?28.1:(isBig?64.0:56.0);
+  const limZ=selMap==='awp_lego'?38.1:(isBig?64.0:56.0);
 
   if(nx-rad<-lim||nx+rad>lim||nz-rad<-limZ||nz+rad>limZ)return false;
   const nextFloor=getFloorHeightAt(nx,nz,curY);
-  if(nextFloor-curY>0.75)return false;
+  if(nextFloor-curY>0.72)return false;
   const effY=Math.max(curY,nextFloor);
+
   for(const w of walls){
+    if(w.isStep)continue;
     if(pointInWallXZ(nx,nz,w,rad)){
       if(w.isRoof){
-        if(effY+1.68>w.minY&&effY<w.maxY)return false;
+        if(effY+1.55>w.minY&&effY<w.maxY)return false;
+      } else if(w.isPlat){
+        if(effY+0.68<w.maxY&&effY+1.55>w.minY)return false;
       } else {
-        if(effY+0.55<w.maxY&&effY+1.68>w.minY)return false;
+        if(effY<w.maxY-0.05&&effY+1.55>w.minY)return false;
       }
     }
   }
   return true;
 }
+
 
 
 
