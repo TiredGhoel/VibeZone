@@ -2419,7 +2419,44 @@ function rebuildMapWorld(){
 
 
   }
-   if(window.customGlbUrl){
+  const activeGlbUrl=window.customGlbUrl||mapDef.glbUrl||'';
+  if(activeGlbUrl){
+    getGLTFLoader().then(Loader=>{
+      if(!Loader){mapDef.build(addW,addPlat,addRamp,addDeco,addRoof);return}
+      const loader=new Loader();
+      loader.load(activeGlbUrl,gltf=>{
+        const root=gltf.scene;
+        const box=new T.Box3().setFromObject(root);
+        const size=box.getSize(new T.Vector3());
+        const maxDim=Math.max(size.x,size.z)||1;
+        const scale=140/maxDim;
+        root.scale.setScalar(scale);
+        box.setFromObject(root);
+        const center=box.getCenter(new T.Vector3());
+        root.position.set(-center.x,-box.min.y,-center.z);
+        Sc.add(root);
+        root.updateMatrixWorld(true);
+
+        const glbMeshes=[];
+        root.traverse(ch=>{
+          if(!ch.isMesh||!ch.geometry)return;
+          ch.castShadow=true;ch.receiveShadow=true;
+          if(ch.material){
+            const mats=Array.isArray(ch.material)?ch.material:[ch.material];
+            mats.forEach(m=>{m.side=T.DoubleSide});
+          }
+          glbMeshes.push(ch);
+        });
+        window.glbMeshes=glbMeshes;
+        showBanner('✅ 3D-КАРТА ЗАГРУЖЕНА!','#0f8',1800);
+      },undefined,()=>{
+        // Если .glb файл ещё не загружен в репозиторий GitHub — запускаем встроенную версию без зависаний
+        window.glbMeshes=null;
+        mapDef.build(addW,addPlat,addRamp,addDeco,addRoof);
+      });
+    });
+  } else if(false){
+
     getGLTFLoader().then(Loader=>{
       if(!Loader){showBanner('❌ НЕ УДАЛОСЬ ЗАГРУЗИТЬ GLTF-ЗАГРУЗЧИК','#f36',2200);return}
       const loader=new Loader();
