@@ -379,46 +379,83 @@ window.addEventListener('error',e=>{
   eb.textContent='❌ '+e.message+' ('+e.lineno+')\n'+(eb.textContent||'');
 });
 
-// ===== СТУДИЙНЫЙ ФИЗИЧЕСКИЙ ЗВУКОВОЙ ДВИЖОК CS2 (РЕВЕРБЕРАЦИЯ + ДИСТОРШН + ГИЛЬЗЫ) =====
+// ===== СТУДИЙНЫЙ ЗВУКОВОЙ ДВИЖОК CS (РЕАЛЬНЫЕ АУДИОСЭМПЛЫ + ФИЗИЧЕСКИЙ РЕЗЕРВ + ЧЁТКИЙ ХЕДШОТ) =====
 const AC=new (window.AudioContext||window.webkitAudioContext)();
-const noiseCache={};
+const noiseCache={},sampleBufs={};
 let masterComp=null,reverbNode=null,reverbGain=null,distCurve=null;
+
+const CS_SAMPLE_URLS={
+  awp:'https://jsdelivr.net',
+  ak:'https://jsdelivr.net',
+  deag:'https://jsdelivr.net',
+  glock:'https://jsdelivr.net',
+  knife_draw:'https://jsdelivr.net',
+  knife_slash:'https://jsdelivr.net',
+  knife_hit:'https://jsdelivr.net',
+  headshot:'https://jsdelivr.net',
+  hit:'https://jsdelivr.net',
+  reload:'https://jsdelivr.net',
+  reload_done:'https://jsdelivr.net',
+  scope:'https://jsdelivr.net'
+};
+
+Object.entries(CS_SAMPLE_URLS).forEach(([key,url])=>{
+  fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(ab=>ab?AC.decodeAudioData(ab):null).then(buf=>{
+    if(buf)sampleBufs[key]=buf;
+  }).catch(()=>{});
+});
 
 function initAudioChain(){
   if(masterComp)return;
   masterComp=AC.createDynamicsCompressor();
-  masterComp.threshold.setValueAtTime(-14,AC.currentTime);
-  masterComp.knee.setValueAtTime(18,AC.currentTime);
-  masterComp.ratio.setValueAtTime(6,AC.currentTime);
-  masterComp.attack.setValueAtTime(0.002,AC.currentTime);
-  masterComp.release.setValueAtTime(0.18,AC.currentTime);
+  masterComp.threshold.setValueAtTime(-12,AC.currentTime);
+  masterComp.knee.setValueAtTime(16,AC.currentTime);
+  masterComp.ratio.setValueAtTime(5,AC.currentTime);
+  masterComp.attack.setValueAtTime(0.001,AC.currentTime);
+  masterComp.release.setValueAtTime(0.16,AC.currentTime);
   masterComp.connect(AC.destination);
 
-  // Акустическая реверберация открытых улиц и каменных стен карты
-  const irLen=Math.floor(AC.sampleRate*1.15);
+  const irLen=Math.floor(AC.sampleRate*1.1);
   const irBuf=AC.createBuffer(2,irLen,AC.sampleRate);
   for(let ch=0;ch<2;ch++){
     const d=irBuf.getChannelData(ch);
     for(let i=0;i<irLen;i++){
       const t=i/AC.sampleRate;
       const early=(i<AC.sampleRate*0.08&&Math.random()<0.015)?0.65:0;
-      d[i]=((Math.random()*2-1)*Math.exp(-t*4.8)+early*Math.exp(-t*12))*0.55;
+      d[i]=((Math.random()*2-1)*Math.exp(-t*5.0)+early*Math.exp(-t*12))*0.5;
     }
   }
   reverbNode=AC.createConvolver();
   reverbNode.buffer=irBuf;
   reverbGain=AC.createGain();
-  reverbGain.gain.setValueAtTime(0.38,AC.currentTime);
+  reverbGain.gain.setValueAtTime(0.32,AC.currentTime);
   reverbNode.connect(reverbGain);
   reverbGain.connect(masterComp);
 
-  // Кривая насыщения порохового хлопка (WaveShaper)
   const n=4096;
   distCurve=new Float32Array(n);
   for(let i=0;i<n;i++){
     const x=(i*2)/n-1;
-    distCurve[i]=Math.tanh(x*3.4);
+    distCurve[i]=Math.tanh(x*3.6);
   }
+}
+
+function playDecodedSample(buf,vol=0.85,wet=0.22,rateJitter=0.04){
+  initAudioChain();
+  const src=AC.createBufferSource();
+  src.buffer=buf;
+  if(rateJitter>0)src.playbackRate.value=1+(Math.random()*2-1)*rateJitter;
+  const g=AC.createGain();
+  g.gain.setValueAtTime(vol,AC.currentTime);
+  src.connect(g);
+  g.connect(masterComp);
+  if(wet>0&&reverbNode){
+    const wg=AC.createGain();
+    wg.gain.setValueAtTime(wet,AC.currentTime);
+    g.connect(wg);
+    wg.connect(reverbNode);
+  }
+  src.start(AC.currentTime);
 }
 
 function getNoiseBuf(dur=0.5,decay=0.25){
@@ -427,9 +464,7 @@ function getNoiseBuf(dur=0.5,decay=0.25){
   const len=Math.floor(AC.sampleRate*dur);
   const buf=AC.createBuffer(1,len,AC.sampleRate);
   const d=buf.getChannelData(0);
-  for(let i=0;i<len;i++){
-    d[i]=(Math.random()*2-1)*Math.exp(-i/(len*decay));
-  }
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(len*decay));
   noiseCache[k]=buf;
   return buf;
 }
@@ -491,11 +526,17 @@ function playToneLayer(now,delay,dur,wave,f0,f1,vol,wet=0.1){
 }
 
 function playShellCasing(now,delay){
-  // Реалистичный звон падающей латунной гильзы о камень/пол
-  const f1=3850+Math.random()*550;
-  const f2=5400+Math.random()*700;
-  playToneLayer(now,delay,0.045,'sine',f1,f1*0.96,0.055,0.25);
-  playToneLayer(now,delay+0.055,0.035,'sine',f2,f2*0.95,0.04,0.2);
+  const f1=3950+Math.random()*550;
+  const f2=5500+Math.random()*700;
+  playToneLayer(now,delay,0.045,'sine',f1,f1*0.96,0.06,0.22);
+  playToneLayer(now,delay+0.055,0.035,'sine',f2,f2*0.95,0.045,0.18);
+}
+
+function playHeadshotDink(now){
+  playToneLayer(now,0.01,0.18,'sine',1960,940,0.68,0.3);
+  playToneLayer(now,0.018,0.22,'triangle',2940,1480,0.52,0.3);
+  playToneLayer(now,0.025,0.14,'sine',4120,2450,0.32,0.25);
+  playNoiseLayer(now,0.008,0.11,0.22,'bandpass',3500,1700,3.2,0.52,0.25,true);
 }
 
 function playStep(surface){
@@ -521,6 +562,14 @@ function playSnd(type){
   try{
     if(AC.state==='suspended')AC.resume();
     const now=AC.currentTime;
+
+    if(sampleBufs[type]){
+      const isGun=(type==='awp'||type==='ak'||type==='deag'||type==='glock');
+      playDecodedSample(sampleBufs[type],type==='headshot'?1.0:(isGun?0.88:0.8),isGun?0.32:0.15,isGun?0.03:0.02);
+      if(type==='headshot')playHeadshotDink(now);
+      if(type==='ak'||type==='deag'||type==='glock')playShellCasing(now,0.26+Math.random()*0.07);
+      return;
+    }
 
     if(type==='awp'){
       playNoiseLayer(now,0,0.04,0.2,'highpass',3200,1200,1.2,0.55,0.65,true);
@@ -577,15 +626,14 @@ function playSnd(type){
       playToneLayer(now,0,0.032,'sine',1520,960,0.18,0.08);
       playNoiseLayer(now,0,0.028,0.2,'bandpass',3600,2700,5.5,0.14,0.08);
     } else if(type==='headshot'){
-      playToneLayer(now,0,0.16,'sine',1920,890,0.52,0.35);
-      playToneLayer(now,0.01,0.2,'triangle',2880,1420,0.4,0.35);
-      playNoiseLayer(now,0,0.1,0.22,'bandpass',3400,1750,3.2,0.42,0.3,true);
+      playHeadshotDink(now);
     } else if(type==='hit'){
-      playToneLayer(now,0,0.075,'sine',640,260,0.38,0.15);
-      playNoiseLayer(now,0,0.065,0.22,'bandpass',1350,550,2.1,0.28,0.15);
+      playToneLayer(now,0,0.075,'sine',640,260,0.42,0.15);
+      playNoiseLayer(now,0,0.065,0.22,'bandpass',1350,550,2.1,0.32,0.15);
     }
   }catch(e){}
 }
+
 
 
 function toggleFs(){
