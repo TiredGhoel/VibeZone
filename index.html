@@ -1578,10 +1578,9 @@ function buildWeaponModel(w){
 }
 
 // ===== ТОЧНЫЕ 3D-МОДЕЛИ КЕРАМБИТА И НОЖА-БАБОЧКИ КАК НА РЕФЕРЕНСАХ CS2/CS:GO =====
-  animState.drawT=0.42;
-  wg.add(wgKnife);
-  attachCachedGlb(kId,wgKnife,0.38,true);
-}
+function buildKnifeModel(){
+  wgKnife=new T.Group();wgGun=null;
+  const kId=cu.knife||'karambit';
 
   const sk=(cu.skins&&cu.skins.knife)||'fade';
   const bladeMat=getSkinMat(sk,'main');
