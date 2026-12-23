@@ -3476,7 +3476,12 @@ function showBanner(txt,col='#0f8',ms=2200){
 }
 
 function isInsidePlantZone(x,z,map){
+  if(window.glbMeshes&&window.glbMeshes.length){
+    const s=getCurMap().sites.find(st=>Math.hypot(x-st.x,z-st.z)<6.5);
+    return s?s.n:null;
+  }
   if(map==='dust2'){
+
     if(x>=25&&x<=51&&z>=-49&&z<=-25)return'A';
     if(x>=-51&&x<=-27&&z>=-49&&z<=-25)return'B';
   } else if(map==='mirage'){
