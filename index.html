@@ -2506,7 +2506,8 @@ function rebuildMapWorld(){
               if(wn.y>0.7){
                 const prevY=hi>0?hits[hi-1].point.y:bAfter.max.y+20;
                 if(prevY-h.point.y>=2.0&&h.point.y>=-2.5&&h.point.y<=10){
-                  walls.push({minX:gx-1.7,maxX:gx+1.7,minY:h.point.y-0.6,maxY:h.point.y,minZ:gz-1.7,maxZ:gz+1.7,isPlat:true});
+                walls.push({minX:gx-0.82,maxX:gx+0.82,minY:h.point.y-0.6,maxY:h.point.y,minZ:gz-0.82,maxZ:gz+0.82,isPlat:true});
+
                   if(Math.abs(gx)<=44&&Math.abs(gz)<=44)validPts.push({x:gx,y:h.point.y,z:gz});
                   placed=true;
                   break;
