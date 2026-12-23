@@ -3315,11 +3315,16 @@ function updC(dt){
       lShiftZ+=dp*0.16;
       lFingerOpen=Math.max(lFingerOpen,dp*0.65);
 
-      if(bladeGrp&&kId==='karambit'){
-        bladeGrp.rotation.z=(1-easeOutCubic(tDraw))*Math.PI*2;
-        rFingerOpen=Math.sin(tDraw*Math.PI)*0.75;
+            if(bladeGrp&&kId==='karambit'){
+        const spin=evalKeys([[0,-Math.PI*2.25],[0.55,-0.35],[0.82,0.12],[1,0]],tDraw);
+        bladeGrp.rotation.z=spin;
+        bladeGrp.rotation.x=Math.sin(tDraw*Math.PI)*0.28;
+        rFingerOpen=evalKeys([[0,0.85],[0.6,0.75],[0.85,0.15],[1,0]],tDraw);
+        rWristZ=evalKeys([[0,0.55],[0.5,0.22],[0.85,-0.08],[1,0]],tDraw);
+        rWristX=evalKeys([[0,-0.35],[0.6,0.15],[1,0]],tDraw);
         indexLock=true;
       } else if(kId==='butterfly'){
+
         const hL=wgKnife.getObjectByName('bf_hL'),hR=wgKnife.getObjectByName('bf_hR');
         const fan=evalKeys([[0,2.4],[0.35,-1.5],[0.7,0.8],[1,0]],tDraw);
         if(hL)hL.rotation.y=fan;
