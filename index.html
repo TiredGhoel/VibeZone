@@ -1519,6 +1519,23 @@ function buildWeaponModel(w){
 function buildKnifeModel(){
   wgKnife=new T.Group();wgGun=null;
   const kId=cu.knife||'karambit';
+  getGLTFLoader().then(Loader=>{
+    if(!Loader)return;
+    const loader=new Loader();
+    if(DRACOLoader){const d=new DRACOLoader();d.setDecoderPath('https://unpkg.'+'com/three@0.160.0/examples/jsm/libs/draco/gltf/');loader.setDRACOLoader(d)}
+    loader.load('./'+kId+'.glb',gltf=>{
+      if(W[pl.w]||!wgKnife)return;
+      while(wgKnife.children.length)wgKnife.remove(wgKnife.children[0]);
+      const m=gltf.scene,box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
+      m.scale.setScalar(0.38/maxAxis);
+      box.setFromObject(m);const c=box.getCenter(new T.Vector3());
+      m.position.set(-c.x+0.02,-c.y-0.02,-c.z-0.26);
+      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
+      const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
+      wgKnife.add(bg);
+    },undefined,()=>{});
+  });
+
   const sk=(cu.skins&&cu.skins.knife)||'fade';
   const bladeMat=getSkinMat(sk,'main');
   const accentMat=getSkinMat(sk,'dark');
