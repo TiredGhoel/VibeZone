@@ -2292,12 +2292,22 @@ function triggerInspect(){
 }
 
 
-// ===== ЖЕЛЕЗНАЯ ФИЗИКА ПОЛА, ПЛАТФОРМ, РАМП И ЯЩИКОВ (БЕЗ ПРОВАЛИВАНИЯ) =====
+// ===== ФИЗИКА МНОГОУРОВНЕВОГО РЕЛЬЕФА И ДИАГОНАЛЬНЫХ СТЕН (OBB + СКЛОНЫ) =====
+function pointInWallXZ(x,z,w,pad=0){
+  if(!w.rotY){
+    return x+pad>=w.minX&&x-pad<=w.maxX&&z+pad>=w.minZ&&z-pad<=w.maxZ;
+  }
+  const dx=x-w.cx,dz=z-w.cz;
+  const c=Math.cos(-w.rotY),s=Math.sin(-w.rotY);
+  const lx=dx*c-dz*s,lz=dx*s+dz*c;
+  return Math.abs(lx)<=w.hw+pad&&Math.abs(lz)<=w.hd+pad;
+}
+
 function getFloorHeightAt(x,z,curY){
   let h=0;
   const footReach=curY+0.95;
   for(const rp of ramps){
-    if(x>=rp.minX-0.4&&x<=rp.maxX+0.4&&z>=rp.minZ-0.4&&z<=rp.maxZ+0.4){
+    if(x>=rp.minX-0.45&&x<=rp.maxX+0.45&&z>=rp.minZ-0.45&&z<=rp.maxZ+0.45){
       let t=0;
       if(rp.dir==='z-')t=(rp.maxZ-z)/(rp.maxZ-rp.minZ);
       else if(rp.dir==='z+')t=(z-rp.minZ)/(rp.maxZ-rp.minZ);
@@ -2310,12 +2320,13 @@ function getFloorHeightAt(x,z,curY){
   }
   for(const w of walls){
     if(w.isRoof)continue;
-    if(x+0.36>=w.minX&&x-0.36<=w.maxX&&z+0.36>=w.minZ&&z-0.36<=w.maxZ){
+    if(pointInWallXZ(x,z,w,0.36)){
       if(w.maxY>h&&footReach>=w.maxY)h=w.maxY;
     }
   }
   return h;
 }
+
 
 // ===== ПОСТРОЕНИЕ 3D-МИРА МНОГОУРОВНЕВОЙ КАРТЫ =====
 function rebuildMapWorld(){
