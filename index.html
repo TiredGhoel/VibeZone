@@ -2492,7 +2492,8 @@ function rebuildMapWorld(){
 
         const bAfter=new T.Box3().setFromObject(root);
         const validPts=[];
-        for(let gx=-56;gx<=56;gx+=3.2){
+      for(let gx=-56;gx<=56;gx+=1.6){
+
           for(let gz=-56;gz<=56;gz+=3.2){
             rc.set(new T.Vector3(gx,bAfter.max.y+5,gz),down);
             const hits=rc.intersectObjects(glbMeshes,false);
