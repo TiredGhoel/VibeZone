@@ -1451,31 +1451,46 @@ function buildGloveHands(mode){
 }
 
 // ===== HD МОДЕЛЬ ОРУЖИЯ =====
-function buildWeaponModel(w){
-  while(wg.children.length)wg.remove(wg.children[0]);
-  const def=W[w];
-  if(!def){buildKnifeModel();return}
-   wgGun=new T.Group();wgKnife=null;
+const glbModelCache={};
+function attachCachedGlb(key,targetGrp,targetLen,isKnife){
+  const url=new URL(key+'.glb',location.href).href;
+  const applyScene=scn=>{
+    if(!targetGrp)return;
+    while(targetGrp.children.length)targetGrp.remove(targetGrp.children[0]);
+    const m=scn.clone();
+    const box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
+    m.scale.setScalar(targetLen/maxAxis);
+    box.setFromObject(m);const c=box.getCenter(new T.Vector3());
+    if(isKnife){
+      m.position.set(-c.x+0.02,-c.y-0.02,-c.z-0.26);
+      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
+      const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
+      targetGrp.add(bg);
+    } else {
+      m.position.set(-c.x,-c.min.y-0.06,-c.z-0.32);
+      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
+      targetGrp.add(m);
+    }
+    const ptL=new T.PointLight(0xffffff,1.4,2.4);ptL.position.set(0,0.35,-0.2);targetGrp.add(ptL);
+  };
+  if(glbModelCache[key]){applyScene(glbModelCache[key]);return}
   getGLTFLoader().then(Loader=>{
     if(!Loader)return;
     const loader=new Loader();
     if(DRACOLoader){const d=new DRACOLoader();d.setDecoderPath('https://unpkg.'+'com/three@0.160.0/examples/jsm/libs/draco/gltf/');loader.setDRACOLoader(d)}
-        const url=new URL(w+'.glb',location.href).href;
     loader.load(url,gltf=>{
-      if(pl.w!==w||!wgGun)return;
-      while(wgGun.children.length)wgGun.remove(wgGun.children[0]);
-      const m=gltf.scene,box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
-      m.scale.setScalar((w==='awp'?1.15:(w==='ak'?0.88:0.36))/maxAxis);
-      box.setFromObject(m);const c=box.getCenter(new T.Vector3());
-      m.position.set(-c.x,-c.min.y-0.06,-c.z-0.32);
-      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
-      const gl=new T.PointLight(0xffffff,1.5,2.5);gl.position.set(0,0.4,-0.2);wgGun.add(gl);
-      wgGun.add(m);
-      showBanner('✅ 3D-МОДЕЛЬ '+w.toUpperCase()+'.GLB ЗАГРУЖЕНА','#0f8',1400);
-    },undefined,err=>{
-      showBanner('⚠️ НЕ НАЙДЕН ФАЙЛ: '+w+'.glb (404 на GitHub)','#fd0',2200);
-    });
+      glbModelCache[key]=gltf.scene;
+      if((isKnife&&!W[pl.w]&&wgKnife===targetGrp)||(!isKnife&&pl.w===key&&wgGun===targetGrp))applyScene(gltf.scene);
+    },undefined,err=>console.warn('[GLB 404]',url,err));
+  });
+}
 
+function buildWeaponModel(w){
+  while(wg.children.length)wg.remove(wg.children[0]);
+  const def=W[w];
+  if(!def){buildKnifeModel();return}
+  wgGun=new T.Group();wgKnife=null;
+  attachCachedGlb(w,wgGun,w==='awp'?1.15:(w==='ak'?0.88:0.36),false);
 
   const sk=(cu.skins&&cu.skins[w])||'default';
   const mainMat=getSkinMat(sk,'main');
@@ -1490,7 +1505,7 @@ function buildWeaponModel(w){
     const stock=new T.Mesh(new T.BoxGeometry(.075,.11,.24),mainMat);stock.position.set(0,-.025,.05);stock.rotation.x=-.08;wgGun.add(stock);
     const barrel=new T.Mesh(new T.CylinderGeometry(.016,.018,.38,14),steelMat);barrel.rotation.x=Math.PI/2;barrel.position.set(0,.022,-.86);wgGun.add(barrel);
     const gasTube=new T.Mesh(new T.CylinderGeometry(.013,.013,.26,12),darkMat);gasTube.rotation.x=Math.PI/2;gasTube.position.set(0,.052,-.72);wgGun.add(gasTube);
-      const mag=new T.Mesh(new T.BoxGeometry(.052,.19,.078),darkMat);mag.name='gunMag';mag.position.set(0,-.14,-.38);mag.rotation.x=-.28;wgGun.add(mag);
+    const mag=new T.Mesh(new T.BoxGeometry(.052,.19,.078),darkMat);mag.name='gunMag';mag.position.set(0,-.14,-.38);mag.rotation.x=-.28;wgGun.add(mag);
     const bolt=new T.Mesh(new T.BoxGeometry(.024,.022,.09),steelMat);bolt.name='gunBolt';bolt.position.set(.042,.035,-.32);wgGun.add(bolt);
     const grip=new T.Mesh(new T.BoxGeometry(.058,.12,.075),darkMat);grip.position.set(0,-.08,-.12);grip.rotation.x=.22;wgGun.add(grip);
     wgGun.add(buildGloveHands('rifle'));
@@ -1524,38 +1539,17 @@ function buildWeaponModel(w){
 function buildKnifeModel(){
   wgKnife=new T.Group();wgGun=null;
   const kId=cu.knife||'karambit';
-  getGLTFLoader().then(Loader=>{
-    if(!Loader)return;
-    const loader=new Loader();
-    if(DRACOLoader){const d=new DRACOLoader();d.setDecoderPath('https://unpkg.'+'com/three@0.160.0/examples/jsm/libs/draco/gltf/');loader.setDRACOLoader(d)}
-    loader.load('./'+kId+'.glb',gltf=>{
-      if(W[pl.w]||!wgKnife)return;
-      while(wgKnife.children.length)wgKnife.remove(wgKnife.children[0]);
-      const m=gltf.scene,box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
-      m.scale.setScalar(0.38/maxAxis);
-      box.setFromObject(m);const c=box.getCenter(new T.Vector3());
-      m.position.set(-c.x+0.02,-c.y-0.02,-c.z-0.26);
-      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
-      const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
-      wgKnife.add(bg);
-      const url=new URL(kId+'.glb',location.href).href;
-    loader.load(url,gltf=>{
-      if(W[pl.w]||!wgKnife)return;
-      while(wgKnife.children.length)wgKnife.remove(wgKnife.children[0]);
-      const m=gltf.scene,box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
-      m.scale.setScalar(0.38/maxAxis);
-      box.setFromObject(m);const c=box.getCenter(new T.Vector3());
-      m.position.set(-c.x+0.02,-c.y-0.02,-c.z-0.26);
-      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
-      const kl=new T.PointLight(0xffffff,1.5,2.5);kl.position.set(0,0.4,-0.2);wgKnife.add(kl);
-      const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
-      wgKnife.add(bg);
-      showBanner('✅ 3D-НОЖ '+kId.toUpperCase()+'.GLB ЗАГРУЖЕН','#0f8',1400);
-    },undefined,err=>{
-      showBanner('⚠️ НЕ НАЙДЕН ФАЙЛ: '+kId+'.glb (404 на GitHub)','#fd0',2200);
-    });
+  attachCachedGlb(kId,wgKnife,0.38,true);
+  const sk=(cu.skins&&cu.skins.knife)||'fade';
+  const bladeMat=getSkinMat(sk,'main');
+  const accentMat=getSkinMat(sk,'dark');
+  const handleMat=new T.MeshStandardMaterial({color:0x171920,roughness:0.42,metalness:0.35});
+  const metalRingMat=new T.MeshStandardMaterial({color:0xb8c0cc,roughness:0.22,metalness:0.88,emissive:0x222630,emissiveIntensity:0.3});
 
+  const vmLight=new T.PointLight(0xffffff,1.25,1.8);
+  vmLight.position.set(-0.12,0.32,-0.25);
   wgKnife.add(vmLight);
+
 
   const hands=buildGloveHands('knife');
   wgKnife.add(hands);
