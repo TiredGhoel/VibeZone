@@ -1509,10 +1509,10 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
       const hands=buildGloveHands(handMode);
       targetGrp.add(hands);
 
-      if(isKnife){
-        if(key==='karambit'){
-          m.rotation.set(0.25,Math.PI*0.78,-0.55);
+              if(key==='karambit'){
+          m.rotation.set(0.22,-Math.PI*0.25,0.52);
         } else {
+
           m.rotation.set(-0.18,-0.32,0.38);
         }
         const rBox=new T.Box3().setFromObject(m);
