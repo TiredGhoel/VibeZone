@@ -371,7 +371,7 @@ async function getGLTFLoader(){
   if(GLTFLoader)return GLTFLoader;
   const urls=[
     'https://esm.sh',
-    'https://unpkg.com'
+    'https://jsdelivr.net'
   ];
   for(const u of urls){
     try{const m=await import(u);GLTFLoader=m.GLTFLoader;return GLTFLoader}catch(e){}
