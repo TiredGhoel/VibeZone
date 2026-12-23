@@ -2440,9 +2440,11 @@ function rebuildMapWorld(){
         const isFloorLike=(bh<1.4&&(bw>2.2||bd>2.2));
         walls.push({minX:b.min.x,maxX:b.max.x,minY:Math.max(0,b.min.y),maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,isPlat:isFloorLike});
       });
-      showBanner('✅ 3D-КАРТА (.GLB) ЗАГРУЖЕНА!','#0f8',2200);
+          showBanner('✅ 3D-КАРТА (.GLB) ЗАГРУЖЕНА!','#0f8',2200);
     },undefined,()=>showBanner('❌ ОШИБКА ЗАГРУЗКИ .GLB','#f36',2200));
+    });
   } else {
+
     mapDef.build(addW,addPlat,addRamp,addDeco,addRoof);
   }
 
