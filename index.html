@@ -1002,22 +1002,8 @@ $('navSettings').onclick=()=>{
     $('ssl').oninput=e=>{sens=parseFloat(e.target.value);$('sv').textContent=sens.toFixed(1);LS.setItem('vz_sens',sens)};
     $('fsl').oninput=e=>{fov=parseFloat(e.target.value);$('fv').textContent=fov;LS.setItem('vz_fov',fov);if(window.Cm&&!window.scoped){Cm.fov=fov;Cm.updateProjectionMatrix()}};
     $('rsl').oninput=e=>{radarScale=parseFloat(e.target.value);$('rv').textContent=radarScale.toFixed(1)+'x';LS.setItem('vz_radar',radarScale);$('minimap').style.transform=`scale(${radarScale})`};
-       ['rx','ry','rz','px','py','pz'].forEach(k=>{
-      const el=$('k'+k);
-      if(el)el.oninput=e=>{
-        karaCfg[k]=parseFloat(e.target.value);
-        $('k'+k+'V').textContent=karaCfg[k].toFixed(2);
-        try{LS.setItem('vz_kara',JSON.stringify(karaCfg))}catch(err){}
-        if(window.act&&pl&&!W[pl.w]&&(cu.knife||'karambit')==='karambit')buildKnifeModel();
-      };
-    });
-    if($('karaResetBtn'))$('karaResetBtn').onclick=()=>{
-      karaCfg={rx:0.25,ry:2.26,rz:-0.55,px:0,py:0.02,pz:-0.12};
-      try{LS.setItem('vz_kara',JSON.stringify(karaCfg))}catch(err){}
-      if(window.act&&pl&&!W[pl.w]&&(cu.knife||'karambit')==='karambit')buildKnifeModel();
-      $('navSettings').click();
-    };
-    $('editTouchBtn').onclick=()=>{
+       $('editTouchBtn').onclick=()=>{
+
       sS(null);
       $('tc').classList.add('a');
       $('touchEditBar').classList.add('show');
