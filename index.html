@@ -2136,6 +2136,101 @@ const MAPS=[
 ];
 let selMap='dust2';
 
+$('playRanked').onclick=()=>{
+  const rankMaps=MAPS.filter(m=>m.id!=='awp_lego');
+  $('mapBody').innerHTML=rankMaps.map(m=>`<div class="inv-item" data-m="${m.id}"><div class="inv-icon">🗺️</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${m.name}</div><div style="font-size:10px;color:#889">${m.desc}</div></div></div>`).join('');
+  sS('mapScreen');
+  setTimeout(()=>{document.querySelectorAll('#mapBody .inv-item').forEach(el=>{el.onclick=()=>{selMap=el.dataset.m;if(window.startGame)startGame('rank')}})},10);
+};
+
+$('playDuel').onclick=()=>{
+  selMap='awp_lego';
+  if(window.startGame)startGame('duel');
+};
+
+// ===== ОРУЖИЯ =====
+const W={
+  glock:{n:'Glock-18',d:26,m:20,rl:1.5,rt:.15,a:0,p:200,rg:55,slot:2,reward:300},
+  deag:{n:'Deagle',d:55,m:7,rl:2.2,rt:.35,a:0,p:700,rg:85,slot:2,reward:300},
+  ak:{n:'AK-47',d:34,m:30,rl:2,rt:.1,a:1,p:2700,rg:80,slot:1,reward:300},
+  awp:{n:'AWP',d:115,m:5,rl:2.5,rt:1.2,a:0,p:4750,rg:150,slot:1,reward:100}
+};
+
+// ===== ЗОНЫ КАРТ =====
+function getZoneName(x,z,map){
+  if(map==='sandstone'){
+    if(window.customGlbUrl)return'3D КАРТА (.GLB)';
+    if(z<-54&&Math.abs(x)<24)return'T SPAWN';
+    if(z>52&&Math.abs(x)<24)return'CT SPAWN';
+    if(x<-30&&z<-14)return'ДЛИНА A / ФОНТАН';
+    if(x<-30&&z>=-14&&z<=26)return'АПАРТАМЕНТЫ (2F) / БАЛКОН A';
+    if(x>=-32&&x<=-16&&z>=46)return'КОЗЫРЁК КТ / ДЫРА';
+    if(x<-24&&z>26)return'ПЛЕНТ A / КЛУМБА / ТРОЙКА';
+    if(x>=-26&&x<-8&&z>6&&z<=36)return'КОННЕКТОР / КОТ';
+    if(Math.abs(x)<=10&&z>=16&&z<=38)return'ОКНО МИДА (WINDOW)';
+    if(x>=18&&x<=38&&z>=-46&&z<=-26)return'ТЁМКА B (DARK B)';
+    if(x>36&&z<-26)return'ПЛЕНТ B / МАШИНА / ДЕВЯТКА';
+    if(x>38&&z>=-26&&z<=0)return'КИШКА / УЛИЦА B';
+    if(x>34&&z>0)return'ОФИС / ОКНО B / ДВЕРЬ B';
+    if(x>14&&z>=-24&&z<=24)return'ШОРТ B';
+    return'ЦЕНТР (MID)';
+  }
+  if(map==='awp_lego'){
+    if(Math.abs(x)<7&&Math.abs(z)<7)return'LEGO TOWER MID';
+    if(z>22)return'T SPAWN LEGO';
+    if(z<-22)return'CT SPAWN LEGO';
+    return x<0?'LEFT ZIGZAG LEGO':'RIGHT ZIGZAG LEGO';
+  }
+  if(map==='dust2'){
+    if(z>38)return'T SPAWN';
+    if(z<-34&&Math.abs(x)<15)return'CT SPAWN';
+    if(x>26&&z<-24)return'A SITE / PLAT';
+    if(x>26&&z>14)return'LONG DOORS / PIT';
+    if(x>26)return'LONG A / CAR';
+    if(x>10&&z<-18)return'SHORT A';
+    if(x>8&&z>=-18&&z<4)return'CATWALK';
+    if(x<-26&&z<-22)return'B SITE / PLAT';
+    if(x<-22&&z<14)return'UPPER / LOWER B TUNNELS';
+    if(x<-22)return'OUTSIDE TUNNELS';
+    if(z<-16)return'CT MID / MID DOORS';
+    if(z>18)return'TOP MID / SUICIDE';
+    return'MID / XBOX';
+  }
+  if(map==='mirage'||map==='mirage_xmas'){
+    const sfx=map==='mirage_xmas'?' ❄':'';
+    if(x>50&&Math.abs(z)<22)return'T SPAWN / T-RAMP'+sfx;
+    if(x<-16&&z>34)return'CT SPAWN / TICKET BOOTH'+sfx;
+    if(x>26&&z>50)return'A PALACE (2F)'+sfx;
+    if(x>4&&z>30)return'A SITE / TETRIS / SANDWICH / TRIPLE'+sfx;
+    if(x>-18&&x<=10&&z>10&&z<=32)return'JUNGLE / STAIRS / CONNECTOR'+sfx;
+    if(x>=-20&&x<=-4&&z>=-10&&z<=10)return'WINDOW (SNIPER NEST)'+sfx;
+    if(x>=-30&&x<-18&&z>=-24&&z<=4)return'UNDERPASS / LADDER ROOM'+sfx;
+    if(x<-40&&z<-24)return'B SITE / VAN / BENCH / PILLAR'+sfx;
+    if(x>=-58&&x<=10&&z<-48)return'B APARTMENTS (2F)'+sfx;
+    if(x<-42&&z>=-24)return'MARKET / KITCHEN / B WINDOW'+sfx;
+    return'MID / CHAIR / CATWALK'+sfx;
+  }
+  return'КАРТА';
+}
+
+// ===== GAME STATE =====
+let R,Sc,Cm,clk=new T.Clock(),act=0,gm='rank',held=0,keys={},lock=0,eHeld=0,crouch=0,crouchKey=0;
+let pl=null,bots=[],walls=[],ramps=[],tracers=[],wg=null,wgGun=null,wgKnife=null,buyOp=0;
+let round=0,blueW=0,redW=0,playerSide='T',roundAct=0,bombState={st:'none'},bombMesh=null,roundTimer=120;
+let isHost=0,isClient=0,peer=null,conns=[],roomCode='',myId=0,remoteP={},remoteMeshes={},netAcc=0;
+let playerY=0,playerVY=0,scoped=0;
+let killfeed=[];
+let tabOpen=0,escOpen=0,buyTimer=0;
+let builtMapId='';
+let animState={inspT:0,inspDur:0,drawT:0,drawDur:0.35,bobT:0,bobAmt:0,smoothRX:0,smoothRY:0,smoothRZ:0};
+
+function getCurMap(){return MAPS.find(m=>m.id===selMap)||MAPS[0]}
+
+function reqLock(){
+  if(ISM||!R||!R.domElement)return;
+  try{const p=R.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+}
+
 // ===== СКАЙБОКС =====
 
 function mkSky(){
