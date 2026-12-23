@@ -2750,7 +2750,7 @@ function canMoveTo(nx,nz,curY,rad=0.36){
   const effY=Math.max(curY,nextFloor);
   for(const w of walls){
     if(pointInWallXZ(nx,nz,w,rad-0.02)){
-      if(w.isRoof){
+          if(w.isRoof){
         if(effY+1.65>w.minY&&effY<w.maxY)return false;
       } else {
         if(effY+0.58<w.maxY&&effY+1.65>w.minY)return false;
@@ -2760,7 +2760,6 @@ function canMoveTo(nx,nz,curY,rad=0.36){
   return true;
 }
 
-}
 
 
 
