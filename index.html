@@ -3516,12 +3516,18 @@ function startRound(){
     pl.w='glock';
   }
 
-  const mapDef=getCurMap();
+   const mapDef=getCurMap();
   const spList=pl.team==='ct'?mapDef.spCT:mapDef.spT;
   const sp=spList[0];
   pl.px=sp[0];pl.pz=sp[1];
-  playerY=getFloorHeightAt(pl.px,pl.pz,0);playerVY=0;
-  pl.h=100;pl.d=0;pl.rl=0;pl.y=pl.team==='ct'?0:Math.PI;pl.p=0;
+  playerY=getFloorHeightAt(pl.px,pl.pz,2);playerVY=0;
+  // На Mirage спавны по оси X (T справа +66, CT слева -36), на остальных — по оси Z
+  if(selMap==='mirage'){
+    pl.y=pl.team==='ct'?-Math.PI/2:Math.PI/2;
+  } else {
+    pl.y=pl.team==='ct'?0:Math.PI;
+  }
+  pl.h=100;pl.d=0;pl.rl=0;pl.p=0;
   resetScope();
   pl.am={glock:20,deag:7,ak:30,awp:5};
   buildWeaponModel(pl.w);
@@ -3530,10 +3536,12 @@ function startRound(){
   bots.forEach((b,idx)=>{
     const bSp=b.team==='ct'?mapDef.spCT:mapDef.spT;
     const p=bSp[idx%bSp.length];
-    b.g.position.set(p[0],0,p[1]);
+    const by=getFloorHeightAt(p[0],p[1],2);
+    b.g.position.set(p[0],by,p[1]);
     b.h=100;b.d=0;b.g.visible=true;b.fc=0.8+Math.random()*1.2;b.crouch=0;
     setCharacterCrouch(b.g,false);
   });
+
   updHUD();
 
   if((round===1||round===9)&&gm==='rank'&&!buyOp){
