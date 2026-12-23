@@ -3629,7 +3629,7 @@ function startRound(){
   const spList=pl.team==='ct'?mapDef.spCT:mapDef.spT;
   const sp=spList[0];
   pl.px=sp[0];pl.pz=sp[1];
-   playerY=getFloorHeightAt(pl.px,pl.pz,window.glbMeshes?40:2);playerVY=0;
+     playerY=getFloorHeightAt(pl.px,pl.pz,15);playerVY=0;
 
   // На Mirage спавны по оси X (T справа +66, CT слева -36), на остальных — по оси Z
   if(selMap==='mirage'){
