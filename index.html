@@ -564,6 +564,9 @@ let fov=parseFloat(LS.getItem('vz_fov')||'80');
 let radarScale=parseFloat(LS.getItem('vz_radar')||'1');
 let customRadarImg=LS.getItem('vz_radar_img')||'';
 let touchLayout={};try{touchLayout=JSON.parse(LS.getItem('vz_tlayout')||'{}')}catch(e){}
+let karaCfg={rx:0.25,ry:2.26,rz:-0.55,px:0,py:0.02,pz:-0.12};
+try{Object.assign(karaCfg,JSON.parse(LS.getItem('vz_kara')||'{}'))}catch(e){}
+
 
 if(Object.keys(clans).length===0){
   clans={'NAVI':{tag:'NAVI',name:'Natus Vincere',owner:'s1mple_bot',desc:'Легендарный клан'},
