@@ -1495,9 +1495,15 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
     const sBox=new T.Box3().setFromObject(m);
     const c=sBox.getCenter(new T.Vector3());
 
-      if(hasHands){
+        if(hasHands){
+      if(key==='karambit')m.rotation.set(0.15,-0.55,0.45);
+      const sBox2=new T.Box3().setFromObject(m);
+      const c2=sBox2.getCenter(new T.Vector3());
       const zOff=isKnife?-0.22:(key==='awp'?-0.26:(key==='ak'?-0.24:-0.20));
       const yOff=isKnife?0.08:0.05;
+      m.position.set(-c2.x-0.23,-c2.y+yOff,-c2.z+zOff);
+    } else {
+
       m.position.set(-c.x-0.23,-c.y+yOff,-c.z+zOff);
        } else {
       if(isKnife){
