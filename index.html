@@ -4543,7 +4543,8 @@ function loop(){
     }
     if(held&&W[pl.w]&&W[pl.w].a)shoot();
 
-    if(!pl.d&&!buyOp&&!tabOpen&&!escOpen){
+      if(!pl.d&&!buyOp&&!tabOpen&&!escOpen&&!chatOpen){
+
       crouch+=((crouchKey?1:0)-crouch)*(1-Math.exp(-14*dt));
       const fwd=(keys['KeyW']?1:0)-(keys['KeyS']?1:0)-joyVec.y;
       const str=(keys['KeyD']?1:0)-(keys['KeyA']?1:0)+joyVec.x;
