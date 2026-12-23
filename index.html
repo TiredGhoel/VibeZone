@@ -1460,7 +1460,8 @@ function buildWeaponModel(w){
     if(!Loader)return;
     const loader=new Loader();
     if(DRACOLoader){const d=new DRACOLoader();d.setDecoderPath('https://unpkg.'+'com/three@0.160.0/examples/jsm/libs/draco/gltf/');loader.setDRACOLoader(d)}
-    loader.load('./'+w+'.glb',gltf=>{
+        const url=new URL(w+'.glb',location.href).href;
+    loader.load(url,gltf=>{
       if(pl.w!==w||!wgGun)return;
       while(wgGun.children.length)wgGun.remove(wgGun.children[0]);
       const m=gltf.scene,box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
@@ -1468,9 +1469,13 @@ function buildWeaponModel(w){
       box.setFromObject(m);const c=box.getCenter(new T.Vector3());
       m.position.set(-c.x,-c.min.y-0.06,-c.z-0.32);
       if(sz.x>sz.z)m.rotation.y=Math.PI/2;
+      const gl=new T.PointLight(0xffffff,1.5,2.5);gl.position.set(0,0.4,-0.2);wgGun.add(gl);
       wgGun.add(m);
-    },undefined,()=>{});
-  });
+      showBanner('✅ 3D-МОДЕЛЬ '+w.toUpperCase()+'.GLB ЗАГРУЖЕНА','#0f8',1400);
+    },undefined,err=>{
+      showBanner('⚠️ НЕ НАЙДЕН ФАЙЛ: '+w+'.glb (404 на GitHub)','#fd0',2200);
+    });
+
 
   const sk=(cu.skins&&cu.skins[w])||'default';
   const mainMat=getSkinMat(sk,'main');
