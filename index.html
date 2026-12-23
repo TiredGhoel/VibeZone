@@ -2490,36 +2490,52 @@ function rebuildMapWorld(){
           root.updateMatrixWorld(true);
         }
 
-        const bAfter=new T.Box3().setFromObject(root);
-        const validPts=[];
-      for(let gx=-56;gx<=56;gx+=1.6){
-
-        for(let gz=-56;gz<=56;gz+=1.6){
-
+               const bAfter=new T.Box3().setFromObject(root);
+        const validPts=[],step=1.6,half=0.82;
+        const dirX=new T.Vector3(1,0,0),dirZ=new T.Vector3(0,0,1);
+        for(let gx=-56;gx<=56;gx+=step){
+          for(let gz=-56;gz<=56;gz+=step){
             rc.set(new T.Vector3(gx,bAfter.max.y+5,gz),down);
+            rc.far=100;
             const hits=rc.intersectObjects(glbMeshes,false);
-            let placed=false;
+            let placed=false,fy=0;
             for(let hi=0;hi<hits.length;hi++){
               const h=hits[hi];
               if(!h.face||!h.face.normal)continue;
               const wn=h.face.normal.clone().transformDirection(h.object.matrixWorld);
               if(wn.y>0.7){
                 const prevY=hi>0?hits[hi-1].point.y:bAfter.max.y+20;
-                if(prevY-h.point.y>=2.0&&h.point.y>=-2.5&&h.point.y<=10){
-                walls.push({minX:gx-0.82,maxX:gx+0.82,minY:h.point.y-0.6,maxY:h.point.y,minZ:gz-0.82,maxZ:gz+0.82,isPlat:true});
-
-                  if(Math.abs(gx)<=44&&Math.abs(gz)<=44)validPts.push({x:gx,y:h.point.y,z:gz});
+                if(prevY-h.point.y>=1.9&&h.point.y>=-2.5&&h.point.y<=10){
+                  fy=h.point.y;
+                  walls.push({minX:gx-half,maxX:gx+half,minY:fy-0.6,maxY:fy,minZ:gz-half,maxZ:gz+half,isPlat:true});
+                  if(Math.abs(gx)<=44&&Math.abs(gz)<=44)validPts.push({x:gx,y:fy,z:gz});
                   placed=true;
                   break;
                 }
               }
             }
             if(!placed){
-             walls.push({minX:gx-0.85,maxX:gx+0.85,minY:-5,maxY:bAfter.max.y+5,minZ:gz-0.85,maxZ:gz+0.85,isPlat:false});
-
+              walls.push({minX:gx-0.85,maxX:gx+0.85,minY:-5,maxY:bAfter.max.y+5,minZ:gz-0.85,maxZ:gz+0.85,isPlat:false});
+            } else {
+              // Проверяем тонкие стены и ящики между соседними клетками по X и Z (на уровне ног 0.65м и груди 1.25м)
+              for(const hOff of [0.65,1.25]){
+                rc.set(new T.Vector3(gx,fy+hOff,gz),dirX);rc.far=step;
+                const hx=rc.intersectObjects(glbMeshes,false);
+                if(hx.length){
+                  const wx=hx[0].point.x;
+                  walls.push({minX:wx-0.18,maxX:wx+0.18,minY:fy-0.2,maxY:fy+3.8,minZ:gz-half,maxZ:gz+half,isPlat:false});
+                }
+                rc.set(new T.Vector3(gx,fy+hOff,gz),dirZ);rc.far=step;
+                const hz=rc.intersectObjects(glbMeshes,false);
+                if(hz.length){
+                  const wz=hz[0].point.z;
+                  walls.push({minX:gx-half,maxX:gx+half,minY:fy-0.2,maxY:fy+3.8,minZ:wz-0.18,maxZ:wz+0.18,isPlat:false});
+                }
+              }
             }
           }
         }
+        rc.far=Infinity;
 
         if(validPts.length>=10){
           validPts.forEach(p=>{
