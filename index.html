@@ -2151,16 +2151,7 @@ function pointInWallXZ(x,z,w,pad=0){
   return Math.abs(lx)<=w.hw+pad&&Math.abs(lz)<=w.hd+pad;
 }
 
-const glbRay=new T.Raycaster();
 function getFloorHeightAt(x,z,curY){
-  if(window.glbMeshes&&window.glbMeshes.length){
-    glbRay.set(new T.Vector3(x,curY+1.35,z),new T.Vector3(0,-1,0));
-    glbRay.far=45;
-    const hits=glbRay.intersectObjects(window.glbMeshes,false);
-    if(hits.length)return hits[0].point.y;
-    return curY;
-  }
-
   let h=0;
 
   const footReach=curY+0.95;
