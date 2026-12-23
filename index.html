@@ -3986,9 +3986,11 @@ function makePeerInstance(id){
     debug:0,
     config:{
       iceServers:[
-        {urls:'stun:google.com'},
-        {urls:'stun:google.com'}
+      iceServers:[
+        {urls:'stun:'+'google.com'},
+        {urls:'stun:'+'google.com'}
       ]
+
     }
   };
   return id?new Peer(id,cfg):new Peer(cfg);
