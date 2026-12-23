@@ -2130,13 +2130,14 @@ const MAPS=[
      addW(-24,10,6,3,3.6,0.3);addW(-24,-10,6,3,3.6,-0.3);
      addW(24,10,6,3,3.6,-0.3);addW(24,-10,6,3,3.6,0.3);
      addDeco('lego_block',-7,12,0);addDeco('lego_block',7,-12,0);
-     addDeco('lego_block',-14,-14,0);addDeco('lego_block',14,14,0);
+         addDeco('lego_block',-14,-14,0);addDeco('lego_block',14,14,0);
    }
   }
 ];
-
+let selMap='dust2';
 
 // ===== СКАЙБОКС =====
+
 function mkSky(){
   const c=document.createElement('canvas');c.width=2;c.height=256;
   const x=c.getContext('2d');
