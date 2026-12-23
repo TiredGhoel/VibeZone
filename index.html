@@ -155,6 +155,15 @@ button:active,.file-lbl:active{transform:scale(.97)}
 #swb{right:116px;top:68px;width:42px;height:42px;background:rgba(0,255,136,.25);border:1px solid #0f8;font-size:12px}
 #tabb{right:166px;top:68px;width:42px;height:42px;background:rgba(255,255,255,.2);border:1px solid #fff;font-size:11px}
 #escb{right:216px;top:68px;width:42px;height:42px;background:rgba(255,255,255,.2);border:1px solid #fff;font-size:14px}
+#chatb{right:266px;top:68px;width:42px;height:42px;background:rgba(0,255,136,.25);border:1px solid #0f8;font-size:14px}
+#chatBox{bottom:85px;left:14px;width:290px;max-width:65vw;z-index:8;pointer-events:none;display:flex;flex-direction:column;gap:4px}
+#chatMsgs{max-height:115px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;font-size:11px;text-shadow:0 1px 2px #000}
+.chat-msg{background:rgba(0,0,0,.62);padding:3px 7px;border-radius:5px;border-left:2px solid #0f8;word-break:break-word}
+#chatInputRow{display:none;pointer-events:auto;gap:4px}
+#chatInputRow.open{display:flex}
+#chatIn{padding:6px 8px;font-size:12px;background:rgba(10,12,24,.92);border:1px solid #0f8;color:#fff;border-radius:6px;margin:0}
+#chatSendBtn{width:auto;padding:6px 10px;margin:0;font-size:11px}
+
 #fl{position:fixed;inset:0;background:radial-gradient(circle,transparent 40%,#f04 130%);opacity:0;pointer-events:none;z-index:4;transition:opacity .15s}
 .inv-item{display:flex;gap:10px;align-items:center;padding:10px;margin:6px 0;background:rgba(0,0,0,.4);border:1px solid rgba(0,255,136,.15);border-radius:10px;cursor:pointer;text-align:left}
 .inv-item.sel{border-color:#0f8;background:rgba(0,255,136,.15)}
