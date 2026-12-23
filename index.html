@@ -4335,10 +4335,13 @@ function handleNetMsg(msg){
     }
   } else if(msg.t==='dmg'&&msg.to===myId){
     damagePlayer(msg.d,msg.from,msg.w,!!msg.hs,!!msg.ns);
-  } else if(msg.t==='bomb_plant'){
+   } else if(msg.t==='bomb_plant'){
     bombState={st:'planted',x:msg.x,y:msg.y,z:msg.z,t:40,site:msg.site};
     showBanner('💣 БОМБА ЗАЛОЖЕНА НА '+msg.site,'#f36',2500);
+  } else if(msg.t==='chat'){
+    addChatMsg(msg.n||'Игрок',msg.txt,msg.team||'ct');
   }
+
 }
 
 function makePeerInstance(id){
