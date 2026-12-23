@@ -1492,26 +1492,27 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
     const finalScale=(isKnife?(hasHands?0.72:0.34):(hasHands?0.85:targetLen))/maxAxis;
     m.scale.setScalar(finalScale);
 
-    const sBox=new T.Box3().setFromObject(m);
-    const c=sBox.getCenter(new T.Vector3());
-
-        if(hasHands){
+    if(hasHands){
       if(key==='karambit')m.rotation.set(0.15,-0.55,0.45);
       const sBox2=new T.Box3().setFromObject(m);
       const c2=sBox2.getCenter(new T.Vector3());
       const zOff=isKnife?-0.22:(key==='awp'?-0.26:(key==='ak'?-0.24:-0.20));
       const yOff=isKnife?0.08:0.05;
       m.position.set(-c2.x-0.23,-c2.y+yOff,-c2.z+zOff);
-    } else {
 
-      m.position.set(-c.x-0.23,-c.y+yOff,-c.z+zOff);
-       } else {
+      if(isKnife){
+        const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
+        targetGrp.add(bg);
+      } else {
+        targetGrp.add(m);
+      }
+    } else {
       if(isKnife){
         if(sz.x>sz.z)m.rotation.y=Math.PI/2;
       } else {
         m.rotation.y=(sz.x>sz.z?-Math.PI/2:Math.PI);
       }
-               const handMode=isKnife?'knife':((key==='glock'||key==='deag')?'pistol':'rifle');
+      const handMode=isKnife?'knife':((key==='glock'||key==='deag')?'pistol':'rifle');
       const hands=buildGloveHands(handMode);
       targetGrp.add(hands);
 
@@ -1529,7 +1530,6 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
         const wristR=hands.getObjectByName('wristR');
         (wristR||targetGrp).add(bg);
       } else {
-
         const rBox=new T.Box3().setFromObject(m);
         const rc=rBox.getCenter(new T.Vector3());
         if(key==='glock'||key==='deag'){
@@ -1543,19 +1543,8 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
       }
     }
 
-    if(hasHands){
-      if(isKnife){
-        const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
-        targetGrp.add(bg);
-      } else {
-        targetGrp.add(m);
-      }
-    }
-
-
-       const ptL=new T.PointLight(0xffffff,0.45,2.5);
+    const ptL=new T.PointLight(0xffffff,0.45,2.5);
     ptL.position.set(-0.2,0.5,-0.3);
-
     targetGrp.add(ptL);
     wg.add(targetGrp);
   };
@@ -1571,6 +1560,7 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
     },undefined,err=>console.warn('[GLB 404]',url,err));
   });
 }
+
 
 
 
