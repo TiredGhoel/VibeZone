@@ -564,7 +564,8 @@ let fov=parseFloat(LS.getItem('vz_fov')||'80');
 let radarScale=parseFloat(LS.getItem('vz_radar')||'1');
 let customRadarImg=LS.getItem('vz_radar_img')||'';
 let touchLayout={};try{touchLayout=JSON.parse(LS.getItem('vz_tlayout')||'{}')}catch(e){}
-let karaCfg={rx:0.25,ry:2.26,rz:-0.55,px:0,py:0.02,pz:-0.12};
+let karaCfg={rx:-1.64,ry:2.31,rz:2.41,px:0.20,py:0.08,pz:-0.27};
+
 try{Object.assign(karaCfg,JSON.parse(LS.getItem('vz_kara')||'{}'))}catch(e){}
 
 
