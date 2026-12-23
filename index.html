@@ -2970,11 +2970,10 @@ function damageBot(b,dmg,wName,isHead,killerName,isNoscope=false){
     if(killerName===pl.n){
       pl.kills=(pl.kills||0)+1;
       cu.kills=(cu.kills||0)+1;
-      const wObj=Object.values(W).find(x=>x.n===wName);
-      const bonus=isNoscope?250:0;
-      pl.mn=Math.min(16000,pl.mn+(wObj?wObj.reward:300)+bonus);
-           if(isNoscope)showBanner('⊕ AWP NOSCOPE! +$250','#00f5ff',1600);
+         const wObj=Object.values(W).find(x=>x.n===wName);
+      pl.mn=Math.min(16000,pl.mn+(wObj?wObj.reward:300));
       updHUD();
+
     }
     if(gm==='casual'){
       setTimeout(()=>{
