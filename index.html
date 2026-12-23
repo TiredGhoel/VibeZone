@@ -1065,7 +1065,51 @@ function getEnvTex(kind){
   const sz=512;
   const c=document.createElement('canvas');c.width=c.height=sz;
   const x=c.getContext('2d');
-  if(kind==='sand_wall'){
+  if(kind==='so2_limestone'){
+    // Марокканский светлый известняк из Standoff 2 с орнаментом
+    x.fillStyle='#efe3cc';x.fillRect(0,0,sz,sz);
+    for(let y=0;y<sz;y+=64){
+      x.fillStyle=y%128===0?'rgba(195,168,125,0.22)':'rgba(255,250,240,0.32)';
+      x.fillRect(0,y,sz,62);
+      x.fillStyle='rgba(140,110,75,0.28)';
+      x.fillRect(0,y+62,sz,2);
+      for(let xx=(y%128===0?0:64);xx<sz;xx+=128)x.fillRect(xx,y,2,64);
+    }
+    // Восточный геометрический бордюр сверху и снизу
+    x.fillStyle='#b86b35';x.fillRect(0,0,sz,14);x.fillRect(0,sz-14,sz,14);
+    x.fillStyle='#2563eb';
+    for(let xx=8;xx<sz;xx+=32){x.fillRect(xx,3,16,8);x.fillRect(xx,sz-11,16,8)}
+    for(let i=0;i<3500;i++){
+      x.fillStyle=Math.random()>0.5?'rgba(110,85,55,0.12)':'rgba(255,255,255,0.25)';
+      x.fillRect(Math.random()*sz,Math.random()*sz,3,3);
+    }
+  } else if(kind==='so2_tile'){
+    // Восточная терракотово-песчаная брусчатка Sandstone
+    x.fillStyle='#d9bc8c';x.fillRect(0,0,sz,sz);
+    for(let y=0;y<sz;y+=64){
+      for(let xx=0;xx<sz;xx+=64){
+        x.fillStyle=((xx+y)/64)%2===0?'rgba(180,135,85,0.22)':'rgba(245,225,185,0.22)';
+        x.fillRect(xx+2,y+2,60,60);
+        x.strokeStyle='rgba(110,80,45,0.3)';x.lineWidth=2;x.strokeRect(xx+1,y+1,62,62);
+      }
+    }
+    for(let i=0;i<4000;i++){
+      x.fillStyle='rgba(95,70,40,0.14)';
+      x.fillRect(Math.random()*sz,Math.random()*sz,3,3);
+    }
+  } else if(kind==='so2_carpet'){
+    // Персидский красный ковёр с золотым узором (для Апартаментов и Офиса)
+    x.fillStyle='#8b1e24';x.fillRect(0,0,sz,sz);
+    x.strokeStyle='#eab308';x.lineWidth=18;x.strokeRect(18,18,sz-36,sz-36);
+    x.strokeStyle='#1e3a8a';x.lineWidth=8;x.strokeRect(36,36,sz-72,sz-72);
+    x.fillStyle='rgba(234,179,8,0.35)';
+    for(let y=80;y<sz-80;y+=64){
+      for(let xx=80;xx<sz-80;xx+=64){
+        x.beginPath();x.moveTo(xx,y-18);x.lineTo(xx+18,y);x.lineTo(xx,y+18);x.lineTo(xx-18,y);x.closePath();x.fill();
+      }
+    }
+  } else if(kind==='sand_wall'){
+
     x.fillStyle='#d8ba88';x.fillRect(0,0,sz,sz);
     for(let y=0;y<sz;y+=64){
       x.fillStyle=y%128===0?'rgba(170,130,80,0.28)':'rgba(255,245,220,0.22)';
