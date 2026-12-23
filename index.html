@@ -2815,16 +2815,17 @@ function canMoveTo(nx,nz,curY,rad=0.36){
   const nextFloor=getFloorHeightAt(nx,nz,curY);
   const effY=Math.max(curY,nextFloor);
   for(const w of walls){
-    if(nx+rad>w.minX+0.02&&nx-rad<w.maxX-0.02&&nz+rad>w.minZ+0.02&&nz-rad<w.maxZ-0.02){
+    if(pointInWallXZ(nx,nz,w,rad-0.02)){
       if(w.isRoof){
         if(effY+1.65>w.minY&&effY<w.maxY)return false;
       } else {
-        // Увеличенный порог подъёма (0.58) полностью исключает застревание на стыке лестницы и 2-го этажа!
         if(effY+0.58<w.maxY&&effY+1.65>w.minY)return false;
       }
     }
   }
   return true;
+}
+
 }
 
 
