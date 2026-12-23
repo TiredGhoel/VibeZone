@@ -2881,9 +2881,16 @@ function init(){
     });
     addEventListener('keydown',e=>{
       if(!act)return;
+          if(chatOpen){
+        if(e.code==='Enter'){e.preventDefault();closeChat(true)}
+        else if(e.code==='Escape'){e.preventDefault();closeChat(false)}
+        return;
+      }
+      if(e.code==='KeyY'||e.code==='Enter'){e.preventDefault();openChat();return}
       if(e.code==='Tab'){e.preventDefault();if(!tabOpen)openTab();return}
       if(e.code==='Escape'){e.preventDefault();if(escOpen)closeEsc();else openEsc();return}
       if(tabOpen||escOpen)return;
+
       keys[e.code]=1;
       if(e.code==='KeyE'){eHeld=1;$('ub').classList.add('a')}
       if(e.code==='KeyR'&&pl&&!pl.d)reload();
