@@ -1526,8 +1526,9 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
       targetGrp.add(m);
     }
 
-    const ptL=new T.PointLight(0xffffff,1.5,2.5);
-    ptL.position.set(0,0.4,-0.2);
+       const ptL=new T.PointLight(0xffffff,0.45,2.5);
+    ptL.position.set(-0.2,0.5,-0.3);
+
     targetGrp.add(ptL);
     wg.add(targetGrp);
   };
