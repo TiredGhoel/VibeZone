@@ -2412,8 +2412,11 @@ function rebuildMapWorld(){
     }
 
   }
-  if(window.customGlbUrl){
-    const loader=new GLTFLoader();
+   if(window.customGlbUrl){
+    getGLTFLoader().then(Loader=>{
+      if(!Loader){showBanner('❌ НЕ УДАЛОСЬ ЗАГРУЗИТЬ GLTF-ЗАГРУЗЧИК','#f36',2200);return}
+      const loader=new Loader();
+
     loader.load(window.customGlbUrl,gltf=>{
       const root=gltf.scene;
       const box=new T.Box3().setFromObject(root);
