@@ -4094,11 +4094,15 @@ function makePeerInstance(id){
 
 $('playOnline').onclick=()=>{
   cleanNet();
+  const mapOpts=MAPS.map(m=>`<option value="${m.id}">🗺️ ${m.name}</option>`).join('');
   $('onlineContent').innerHTML=`
-    <div style="margin-bottom:8px;color:#aab;font-size:12px">Выбери режим и создай комнату, или введи код друга:</div>
+    <div style="margin-bottom:8px;color:#aab;font-size:12px">Выбери режим и карту, создай комнату или введи код друга:</div>
     <select id="onlineModeSel" style="margin-bottom:6px">
-      <option value="duel">🎯 1 на 1 · AWP LEGO (AWP + Deagle + Нож)</option>
-      <option value="rank">💣 Соревновательный (Dust 2 / Mirage)</option>
+      <option value="duel">🎯 1 на 1 (Дуэль с другом)</option>
+      <option value="rank">💣 Соревновательный (Закладка бомбы)</option>
+    </select>
+    <select id="onlineMapSel" style="margin-bottom:6px">
+      ${mapOpts}
     </select>
     <button id="hostBtn">➕ СОЗДАТЬ КОМНАТУ</button>
     <div id="hostInfo" style="margin:8px 0;color:#0f8;font-weight:bold;font-size:12px"></div>
@@ -4110,10 +4114,14 @@ $('playOnline').onclick=()=>{
   `;
   sS('onlineScreen');
   setTimeout(()=>{
+    $('onlineModeSel').onchange=()=>{
+      if($('onlineModeSel').value==='duel')$('onlineMapSel').value='awp_lego';
+    };
     $('hostBtn').onclick=()=>{
       if(typeof Peer==='undefined'){$('hostInfo').innerHTML='<span style="color:#f36">Скрипт сети ещё грузится, нажми через 2 сек</span>';return}
       cleanNet();
       const chosenMode=$('onlineModeSel').value;
+      const chosenMap=$('onlineMapSel').value;
       roomCode='VZ'+Math.floor(1000+Math.random()*9000);
       $('hostInfo').innerHTML='⏳ Подключение к серверу комнат...';
       try{peer=makePeerInstance(roomCode)}catch(e){$('hostInfo').textContent='Ошибка: '+e.message;return}
@@ -4127,9 +4135,9 @@ $('playOnline').onclick=()=>{
         isHost=1;myId=1;
         $('hostInfo').innerHTML=`✅ Комната создана! Код: <span style="font-size:18px;color:#fd0;user-select:all">${id}</span><div id="lobbyPeers" style="font-size:11px;color:#aab;margin:4px 0">Ожидание друга... (можно начать сразу)</div><button id="startHostMatch" style="margin-top:6px">▶ НАЧАТЬ МАТЧ</button>`;
         $('startHostMatch').onclick=()=>{
-          if(chosenMode==='duel')selMap='awp_lego';
+          selMap=chosenMap;
           sendNet({t:'init_room',mode:chosenMode,map:selMap});
-          startGame(chosenMode);
+          startGame(chosenMode,true);
         };
       });
 
@@ -4143,11 +4151,12 @@ $('playOnline').onclick=()=>{
         c.on('open',()=>{
           const lp=$('lobbyPeers');
           if(lp)lp.innerHTML=`<span style="color:#0f8">🟢 Друг подключился! (${conns.length})</span>`;
-          c.send(JSON.stringify({t:'init_room',mode:chosenMode,map:chosenMode==='duel'?'awp_lego':selMap}));
+          c.send(JSON.stringify({t:'init_room',mode:chosenMode,map:chosenMap}));
         });
         c.on('data',d=>{try{handleNetMsg(JSON.parse(d))}catch(e){}});
       });
     };
+
 
     $('joinBtn').onclick=()=>{
       const code=$('joinCodeInput').value.trim().toUpperCase();
