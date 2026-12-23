@@ -1530,7 +1530,7 @@ function buildWeaponModel(w){
   const def=W[w];
   if(!def){buildKnifeModel();return}
   wgGun=new T.Group();wgKnife=null;
-  attachCachedGlb(w,wgGun,w==='awp'?1.15:(w==='ak'?0.88:0.36),false);
+
 
   const sk=(cu.skins&&cu.skins[w])||'default';
   const mainMat=getSkinMat(sk,'main');
