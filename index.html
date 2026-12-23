@@ -2546,11 +2546,33 @@ function rebuildMapWorld(){
         post.position.set(0,0.52,pz);rg.add(post);
       }
       Sc.add(rg);
-    } else if(type==='win_grille'){
-      // Восточная деревянная решётка в оконном проёме
+       } else if(type==='win_grille'){
       const wgMesh=new T.Mesh(new T.BoxGeometry(0.12,2.2,3.6),new T.MeshStandardMaterial({color:0x4a2c14,roughness:.7,wireframe:true}));
       wgMesh.position.set(x,by+1.6,z);Sc.add(wgMesh);
+    } else if(type==='lantern'){
+      const lg=new T.Group();lg.position.set(x,by+3.6,z);
+      const arm=new T.Mesh(new T.BoxGeometry(0.12,0.12,0.7),new T.MeshStandardMaterial({color:0x1f2937,metalness:.8}));
+      lg.add(arm);
+      const bulb=new T.Mesh(new T.CylinderGeometry(0.16,0.12,0.38,8),new T.MeshStandardMaterial({color:0xfef08a,emissive:0xf59e0b,emissiveIntensity:1.4}));
+      bulb.position.set(0,-0.25,0);lg.add(bulb);
+      Sc.add(lg);
+    } else if(type==='banner_wall'){
+      const bm=new T.Mesh(new T.BoxGeometry(0.14,2.8,1.8),new T.MeshStandardMaterial({map:getEnvTex('so2_carpet'),roughness:.85}));
+      bm.position.set(x,by+3.4,z);Sc.add(bm);
+    } else if(typeof type==='string'&&type.startsWith('lbl:')){
+      const txt=type.slice(4);
+      const cv=document.createElement('canvas');cv.width=256;cv.height=64;
+      const cx=cv.getContext('2d');
+      cx.fillStyle='rgba(20,15,10,0.82)';cx.fillRect(0,0,256,64);
+      cx.strokeStyle='#d98a42';cx.lineWidth=4;cx.strokeRect(2,2,252,60);
+      cx.fillStyle='#fef3c7';cx.font='bold 30px sans-serif';cx.textAlign='center';cx.textBaseline='middle';
+      cx.fillText(txt,128,33);
+      const sp=new T.Mesh(new T.PlaneGeometry(2.8,0.7),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),side:T.DoubleSide}));
+      sp.position.set(x,by+3.2,z);
+      if(yOff)sp.rotation.y=yOff;
+      Sc.add(sp);
     }
+
 
 
   }
