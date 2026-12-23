@@ -986,11 +986,16 @@ function applyTouchLayout(){
   Object.entries(touchLayout).forEach(([id,pos])=>{
     const el=$(id);
     if(el&&pos){
-      el.style.left=pos.left;el.style.top=pos.top;
-      el.style.right='auto';el.style.bottom='auto';
+      if(pos.left){el.style.left=pos.left;el.style.right='auto'}
+      if(pos.top){el.style.top=pos.top;el.style.bottom='auto'}
+      if(pos.scale){
+        if(id==='minimap'){radarScale=pos.scale;$('minimap').style.transform=`scale(${pos.scale})`}
+        else el.style.transform=`scale(${pos.scale})`;
+      }
     }
   });
 }
+
 
 $('navSettings').onclick=()=>{
   $('infoTitle').textContent='⚙️ НАСТРОЙКИ';
