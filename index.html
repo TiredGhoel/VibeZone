@@ -1505,14 +1505,14 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
       } else {
         m.rotation.y=(sz.x>sz.z?-Math.PI/2:Math.PI);
       }
-            const handMode=isKnife?'knife':((key==='glock'||key==='deag')?'pistol':'rifle');
+               const handMode=isKnife?'knife':((key==='glock'||key==='deag')?'pistol':'rifle');
       const hands=buildGloveHands(handMode);
       targetGrp.add(hands);
 
-              if(key==='karambit'){
+      if(isKnife){
+        if(key==='karambit'){
           m.rotation.set(0.22,-Math.PI*0.25,0.52);
         } else {
-
           m.rotation.set(-0.18,-0.32,0.38);
         }
         const rBox=new T.Box3().setFromObject(m);
@@ -1523,6 +1523,7 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
         const wristR=hands.getObjectByName('wristR');
         (wristR||targetGrp).add(bg);
       } else {
+
         const rBox=new T.Box3().setFromObject(m);
         const rc=rBox.getCenter(new T.Vector3());
         if(key==='glock'||key==='deag'){
