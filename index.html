@@ -1742,352 +1742,350 @@ function buildKnifeModel(){
 // ===== КАРТЫ (DUST 2, MIRAGE, SANDSTONE ИЗ STANDOFF 2, AWP LEGO) =====
 
 const MAPS=[
-   {id:'sandstone',name:'SANDSTONE (STANDOFF 2 HD)',desc:'Детализированный Sandstone из Standoff 2 · 3D-грузовик · арки · персидские ковры · перила · фонтан',
-   sites:[{n:'A',x:-48,z:48,y:1.0},{n:'B',x:48,z:-44,y:1.2}],
+  {id:'sandstone',name:'SANDSTONE (STANDOFF 2 HD)',desc:'Многоуровневый рельеф земли · диагональные улицы · 3D-грузовик · арки · ковры · фонари',
+   sites:[{n:'A',x:-48,z:48,y:1.6},{n:'B',x:48,z:-46,y:0.4}],
    spT:[[-10,-70],[-3,-70],[3,-70],[10,-70],[0,-66]],
    spCT:[[8,68],[2,68],[-4,68],[-10,68],[0,64]],
    waypoints:[
-     [-40,-52],[-58,-18],[-58,20],[-48,48],      // 1. T-Spawn -> Длина A (Фонтан) -> Плент A (слева)
-     [-37,-36],[-37,4],[-42,26],[-48,48],        // 2. Апартаменты (2F с коврами) -> Балкон A -> Плент A
-     [0,-42],[0,-8],[-16,16],[-26,38],[-48,48],  // 3. Mid -> Коннектор -> Кот -> Плент A
-     [26,-48],[56,-26],[56,-44],[48,-44],        // 4. Улица / Кишка -> Арка B -> Плент B (справа)
-     [10,-10],[26,-28],[36,-54],[48,-44],        // 5. Mid -> Тёмка (Dark B) -> Девятка -> Плент B
-     [18,52],[48,18],[48,-4],[48,-36]            // 6. CT-Spawn -> Офис (Окно B / Дверь B) -> Плент B
+     [-40,-52],[-58,-18],[-58,20],[-48,48],      // 1. T-Spawn -> Терраса Лонга A (y=1.6) -> Плент A
+     [-37,-36],[-37,4],[-42,26],[-48,48],        // 2. Апартаменты (2F) -> Балкон A -> Плент A
+     [0,-42],[0,-8],[-16,16],[-26,38],[-48,48],  // 3. Терраса Mid (y=0.8) -> Коннектор -> Кот -> Плент A
+     [26,-48],[56,-26],[56,-44],[48,-46],        // 4. Улица B (y=0.8) -> Арка B -> Низина Плента B (y=0.4)
+     [10,-10],[26,-28],[36,-54],[48,-46],        // 5. Mid -> Тёмка B -> Девятка -> Плент B
+     [18,52],[48,18],[48,-4],[48,-36]            // 6. CT-Spawn -> Офис -> Плент B
    ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
      // Внешний периметр 168x168 (-84..+84)
-     addW(0,-84,172,4,12);
-     addW(0,84,172,4,12);
-     addW(-84,0,4,172,12);
-     addW(84,0,4,172,12);
+     addW(0,-84,172,4,13);addW(0,84,172,4,13);addW(-84,0,4,172,13);addW(84,0,4,172,13);
 
      // =========================================================================
-     // 1. T-SPAWN (СНИЗУ ПО ЦЕНТРУ) И РЕЗНЫЕ ВОСТОЧНЫЕ АРКИ ВЫХОДА
+     // 1. T-SPAWN (НИЖНЯЯ ТЕРРАСА y=0.0) И ДИАГОНАЛЬНЫЕ ФАСАДЫ РАЗВИЛКИ
      // =========================================================================
-     addPlat(0,-70,34,14,0.5);
-     addRamp(0,-60,24,6,0,0.5,'z-');
+     addPlat(0,-70,34,14,0.4);
+     addRamp(0,-60,24,6,0,0.4,'z-');
      addW(-22,-56,12,16,8.5);
      addW(22,-56,12,16,8.5);
+     // Диагональные угловые фасады на выходе с T-Spawn (под углом 35°!)
+     addW(-27,-50,7,3,8.5,0.62);
+     addW(27,-50,7,3,8.5,-0.62);
      addDeco('dome',-22,-56,8.5);addDeco('dome',22,-56,8.5);
-     addDeco('arch_z',-36,-56,16);       // Резная арка выхода на Длину A
-     addDeco('arch_z',0,-52,16);         // Резная арка выхода на Mid
-     addDeco('arch_z',36,-56,16);        // Резная арка выхода на Улицу B
-     addDeco('crate',-9,-48,0);addDeco('crate',9,-48,0);
+     addDeco('arch_z',-36,-56,16);addDeco('arch_z',0,-52,16);addDeco('arch_z',36,-56,16);
+     addDeco('lantern',-16,-50,0.4);addDeco('lantern',16,-50,0.4);
+     addDeco('lbl:LONG A / APTS',-22,-47.5,0);
+     addDeco('lbl:B MAIN / STREET',22,-47.5,0);
 
      // =========================================================================
-     // 2. ПЛЕНТ A (СЛЕВА): ДЛИНА С ФОНТАНОМ, АПАРТАМЕНТЫ С КОВРАМИ, БАЛКОН С ПЕРИЛАМИ
+     // 2. ВЫСОКАЯ ТЕРРАСА ДЛИНЫ A И ПЛЕНТА A (УРОВЕНЬ ЗЕМЛИ y = 1.6!)
      // =========================================================================
-     addW(-46,-32,4,36,8.5);
-     addW(-75,-16,14,70,8.5);
-     addDeco('fountain',-58,-24,0);       // Фонтан с голубой водой на Длине A
-     addW(-58,10,5.5,3.5,2.3);            // Клумба перед плентом A
-     addDeco('palm',-58,10,2.3);
-     addDeco('crate',-62,-44,0);addDeco('crate',-52,-6,0);
+     // Пологий подъём с развилки T на высокую террасу Длины A (y: 0 -> 1.6)
+     addRamp(-58,-44,24,14,0,1.6,'z+');
+     addPlat(-58,-10,24,54,1.6);          // Вся Длина A на высоте y = 1.6!
+     addW(-46,-32,4,36,8.5,0,1.6);
+     addW(-75,-16,14,70,8.5,0,1.6);
+     // Диагональный скос стены у Фонтана
+     addW(-66,-34,8,3,8.5,-0.55,1.6);
+     addDeco('fountain',-58,-22,1.6);     // Фонтан на высокой террасе Длины A
+     addW(-58,10,5.5,3.5,2.2,0,1.6);
+     addDeco('palm',-58,10,3.8);
+     addDeco('lantern',-48,-18,1.6);addDeco('lantern',-48,6,1.6);
+     addDeco('crate',-62,-32,1.6);addDeco('crate',-52,-4,1.6);
 
-     // 2-этажные Апартаменты с персидскими коврами, оконными решётками и балконом
-     addPlat(-37,4,16,44,2.8);
-     addRamp(-37,-24,14,14,0,2.8,'z+');
+     // 2-этажные Апартаменты (y = 3.2) с коврами, решётками и балконом
+     addPlat(-37,4,16,44,3.2);
+     addRamp(-37,-24,14,14,0,3.2,'z+');
      addW(-28.5,4,3,46,8.5);
-     addW(-45.5,-3,2,28,4.0);
-     addRoof(-37,4,18,48,7.0);
-     addDeco('dome',-37,16,7.4);
-     addDeco('carpet',-37,-8,2.8);        // Персидский ковёр №1 в Апартаментах
-     addDeco('carpet',-37,12,2.8);        // Персидский ковёр №2 перед выходом на Балкон
-     addDeco('win_grille',-45.5,-10,3.9); // Деревянная решётка окна Апартаментов
-     addDeco('win_grille',-45.5,4,3.9);
-     addDeco('railing_z',-45.5,19,12);    // Резные перила на Балконе A
+     addW(-45.5,-3,2,28,4.4);
+     addRoof(-37,4,18,48,7.4);
+     addDeco('dome',-37,16,7.8);
+     addDeco('carpet',-37,-8,3.2);addDeco('carpet',-37,12,3.2);
+     addDeco('win_grille',-45.5,-10,4.3);addDeco('win_grille',-45.5,4,4.3);
+     addDeco('railing_z',-45.5,19,12);
 
-     // Двор Плента A (слева)
-     addPlat(-48,47,34,34,1.0);
-     addRamp(-58,26,14,10,0,1.0,'z+');
-     addDeco('arch_z',-58,26,16);         // Арка входа с Длины на Плент A
-     addW(-74,47,16,38,8.5);
-     addW(-48,46,4.5,4.5,3.8);            // «Тройка» ящиков на A
-     addW(-35,58,4,4,3.4);                // «Карман / Дыра»
-     addPlat(-25,56,10,12,2.5);           // «Козырёк КТ»
-     addRamp(-16,56,8,10,0,2.5,'x-');
+     // Плент A на верхней террасе y = 1.6
+     addPlat(-48,47,36,36,1.6);
+     addW(-74,47,16,38,8.5,0,1.6);
+     addW(-48,46,4.5,4.5,3.8,0.25,1.6);   // Диагональная «Тройка» на A
+     addW(-35,58,4,4,3.4,0,1.6);
+     addPlat(-25,56,10,12,2.8);           // Козырёк КТ
+     addRamp(-16,56,8,10,0.6,2.8,'x-');
      addW(-27,36,6,12,8.5);
-     addDeco('crate',-44,48,1.0);addDeco('crate',-39,38,1.0);addDeco('crate',-56,46,1.0);
-     addDeco('door',-65,46,1.0);
+     addDeco('crate',-44,48,1.6);addDeco('crate',-39,38,1.6);addDeco('crate',-56,46,1.6);
+     addDeco('door',-65,46,1.6);addDeco('banner_wall',-65,36,1.6);
+     addDeco('lbl:A SITE',-48,65,1.6);
 
      // =========================================================================
-     // 3. ЦЕНТР (MID), ОКНО (WINDOW), КОННЕКТОР И КОТ (CATWALK)
+     // 3. СРЕДНЯЯ ТЕРРАСА MID (УРОВЕНЬ ЗЕМЛИ y = 0.8), ОКНО И КОННЕКТОР
      // =========================================================================
-     addW(14,-12,10,32,8.5);
-     addW(-16,-16,10,34,8.5);
-     addW(2,-18,4.2,4.2,2.4);
-     addW(-5,-4,3.8,3.8,2.2);
+     addRamp(0,-42,26,10,0,0.8,'z+');     // Подъём на центральную террасу Mid (y: 0 -> 0.8)
+     addPlat(0,-14,26,46,0.8);            // Вся центральная улица Mid на высоте y = 0.8!
+     addW(14,-12,10,32,8.5,0,0.8);
+     addW(-16,-16,10,34,8.5,0,0.8);
+     addW(2,-18,4.2,4.2,2.4,0.35,0.8);    // Диагональный ящик на Mid
+     addW(-5,-4,3.8,3.8,2.2,-0.3,0.8);
+     addDeco('lantern',-10,-22,0.8);addDeco('lantern',8,-6,0.8);
 
-     // Снайперское Окно (Window) на стороне CT
-     addPlat(0,26,18,14,2.4);
-     addRamp(0,38,12,10,0,2.4,'z-');
-     addW(0,18,18,2.2,3.6);
-     addRoof(0,26,18,16,6.4);
-     addDeco('dome',0,26,6.8);
-     addDeco('carpet',0,26,2.4);          // Ковёр в комнате Window
+     // Снайперское Окно (Window: y = 2.8)
+     addPlat(0,26,18,14,2.8);
+     addRamp(0,38,12,10,0.6,2.8,'z-');
+     addW(0,18,18,2.2,4.0);
+     addRoof(0,26,18,16,6.8);
+     addDeco('dome',0,26,7.2);addDeco('carpet',0,26,2.8);
 
-     // Коннектор и Кот (Catwalk)
-     addPlat(-16,15,12,14,0.8);
-     addRoof(-16,15,12,14,5.4);
-     addPlat(-26,25,8,10,1.6);
-     addRamp(-20,23,6,8,0.8,1.6,'x-');
-     addRamp(-31,27,6,8,1.6,1.0,'x-');
-     addRoof(-26,25,10,10,5.8);
-     addDeco('arch_x',-9,15,12);          // Арка входа в Коннектор с Mid
+     // Коннектор и Кот (ступенчатый подъём с Mid y=0.8 на Плент A y=1.6)
+     addPlat(-16,15,12,14,1.2);
+     addRoof(-16,15,12,14,5.8);
+     addPlat(-26,25,8,10,2.0);
+     addRamp(-20,23,6,8,1.2,2.0,'x-');
+     addRamp(-31,27,6,8,2.0,1.6,'x-');
+     addRoof(-26,25,10,10,6.2);
+     addDeco('arch_x',-9,15,12);
 
      // =========================================================================
-     // 4. ПЛЕНТ B (СПРАВА): УЛИЦА, АРКА B, ТЁМКА, 3D-ГРУЗОВИК, ДЕВЯТКА И ОФИС
+     // 4. ПЛЕНТ B (НИЗИНА y = 0.4) СО СПУСКОМ С УЛИЦЫ B (y = 0.8) + 3D-ГРУЗОВИК
      // =========================================================================
+     addRamp(56,-12,18,10,0,0.8,'z-');    // Подъём на Улицу B
+     addPlat(56,-24,18,14,0.8);           // Улица B перед аркой
      addW(42,-34,10,22,8.5);
      addW(74,-22,16,52,8.5);
-     addRoof(56.5,-24,19,24,5.8);
-     addDeco('arch_z',56.5,-12,18);       // Резная Арка B на выходе с Улицы на плент
-     addDeco('crate',56,-48,0);addDeco('crate',51,-16,0);
+     addRoof(56.5,-24,19,24,6.2);
+     addDeco('arch_z',56.5,-12,18);
+     addDeco('lantern',48,-20,0.8);
 
-     // Тёмка B (Dark B)
+     // Тёмка B (спуск с Mid y=0.8 в низину B y=0.4)
      addW(28,-25,18,6,8.5);
-     addRoof(28,-38,18,20,5.4);
+     addRoof(28,-38,18,20,5.6);
      addDeco('arch_x',19,-38,14);
 
-     // Плент B (справа)
-     addPlat(50,-47,32,28,1.2);
-     addRamp(56,-28,14,10,0,1.2,'z-');
+     // Низина Плента B (y = 0.4)
+     addPlat(50,-47,32,28,0.4);
+     addRamp(56,-31,14,8,0.8,0.4,'z-');   // Плавный спуск из-под Арки на плент B!
      addW(74,-54,16,28,8.5);
-     addDeco('truck',59,-56,1.2);         // Настоящий 3D-грузовик с кабиной, кузовом и колёсами!
-     addPlat(36,-56,10,8,2.6);            // «Девятка / Балкон B»
-     addRamp(26,-56,10,8,0,2.6,'x+');
-     addDeco('railing_z',41,-56,8);       // Перила на Девятке B
-     addW(48,-44,4.2,4.2,4.4);            // Центральная «Колонна»
-     addW(60,-36,3.8,3.8,3.2);
-     addDeco('crate',50,-48,1.2);addDeco('crate',44,-38,1.2);addDeco('crate',56,-50,1.2);
+     addW(65,-34,7,3,8.5,0.58);           // Диагональный скос стены у Арки B
+     addDeco('truck',59,-56,0.4);         // 3D-грузовик на B
+     addPlat(36,-56,10,8,2.2);            // Девятка / Балкон B
+     addRamp(26,-56,10,8,0.4,2.2,'x+');
+     addDeco('railing_z',41,-56,8);
+     addW(48,-44,4.2,4.2,4.2,0.4,0.4);    // Повёрнутая центральная Колонна B
+     addW(60,-36,3.8,3.8,3.0,0,0.4);
+     addDeco('crate',50,-48,0.4);addDeco('crate',44,-38,0.4);addDeco('crate',56,-50,0.4);
 
-     // Шорт B и Офис / Кухня (Office) с ковром, синей дверью и окном B
+     // Офис / Кухня (Office: y = 0.6)
+     addPlat(54,15,24,28,0.6);
      addW(24,8,12,24,8.5);
      addW(68,15,12,28,8.5);
      addW(41,16,3,18,8.5);
-     addW(47,16,4,8,4.2);
-     addW(56,1,12,2.5,3.5);
+     addW(47,16,4,8,4.2,0,0.6);
+     addW(56,1,12,2.5,3.8);
      addW(41,1,4,2.5,8.5);
-     addRoof(52,15,22,28,5.8);
-     addDeco('door',46,1,0);addDeco('dome',56,16,6.2);
-     addDeco('carpet',55,14,0);           // Ковёр в Офисе
+     addRoof(52,15,22,28,6.2);
+     addDeco('door',46,1,0.6);addDeco('dome',56,16,6.6);addDeco('carpet',55,14,0.6);
+     addDeco('lbl:B SITE',50,-62,0.4);
 
      // =========================================================================
-     // 5. CT-SPAWN (СВЕРХУ ПО ЦЕНТРУ)
+     // 5. CT-SPAWN (ТЕРРАСА y = 0.6)
      // =========================================================================
+     addPlat(0,62,44,18,0.6);
+     addRamp(0,50,32,6,0,0.6,'z+');
      addW(26,56,22,20,8.5);
      addW(-22,68,16,14,8.5);
-     addDeco('arch_z',0,52,18);           // Арка выхода с CT-Spawn
-     addDeco('palm',14,48,0);addDeco('palm',-14,48,0);
-     addDeco('crate',8,54,0);addDeco('crate',-10,56,0);
+     addDeco('arch_z',0,52,18);
+     addDeco('palm',14,48,0.6);addDeco('palm',-14,48,0.6);
+     addDeco('crate',8,56,0.6);addDeco('crate',-10,56,0.6);
      addDeco('sign',-48,66,'A');addDeco('sign',50,-64,'B');
    }
   },
 
-
-
-
-
-
-
-  {id:'dust2',name:'DUST 2',desc:'Полная карта CS2 · Long Doors · Pit · Goose · Catwalk/Short · B Tunnels · Window',
-   sites:[{n:'A',x:44,z:-42,y:2.4},{n:'B',x:-44,z:-42,y:1.2}],
+  {id:'dust2',name:'DUST 2 HD',desc:'Многоуровневый Dust 2 · подъём Top Mid · яма Pit · диагональный Long · Catwalk · B Tunnels',
+   sites:[{n:'A',x:44,z:-42,y:2.6},{n:'B',x:-44,z:-42,y:1.4}],
    spT:[[-14,56],[-6,56],[2,56],[10,56],[-2,52]],
    spCT:[[-4,-48],[4,-48],[12,-48],[-10,-44],[8,-42]],
    waypoints:[
-     [0,46],[28,44],[44,24],[46,-10],[44,-40], // Маршрут Long A
-     [0,24],[4,-6],[16,-16],[18,-36],[36,-42], // Маршрут Short A / Catwalk
-     [-26,42],[-44,18],[-44,-14],[-44,-40],    // Маршрут Upper B -> B Site
-     [-18,-6],[-22,-26],[-40,-38]              // Маршрут Lower B -> B Doors
+     [0,46],[28,44],[44,24],[46,-10],[44,-40],
+     [0,24],[4,-6],[16,-16],[18,-36],[36,-42],
+     [-26,42],[-44,18],[-44,-14],[-44,-40],
+     [-18,-6],[-22,-26],[-40,-38]
    ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
-     // Периметр карты 132x132
      addW(0,-64,132,3,10);addW(0,64,132,3,10);addW(-64,0,3,132,10);addW(64,0,3,132,10);
 
-     // 1. T-SPAWN, SUICIDE И ПРОХОД К OUTSIDE LONG / TOP MID
-     addPlat(-4,56,28,12,0.8);addRamp(-4,47,16,6,0,0.8,'z+'); // Возвышенность T-Spawn
-     addW(-26,46,16,10,6.5); // Стена между T-Spawn и Outside Tunnels
-     addW(13,40,12,20,6.5);  // Разделитель Suicide / Top Mid и Outside Long
-     addW(36,48,14,8,6.5);   // Угол Outside Long
-     addDeco('crate',-16,46,0);addDeco('crate',4,45,0);addDeco('crate',24,48,0);
+     // 1. Многоуровневый рельеф T-Spawn (y=1.0) -> Top Mid (y=0.7) -> Mid (y=0.2)
+     addPlat(-4,56,30,14,1.0);
+     addRamp(-4,46,20,8,0.7,1.0,'z+');
+     addPlat(0,30,22,26,0.7);
+     addRamp(0,13,18,10,0.2,0.7,'z+');
+     addPlat(0,-4,22,24,0.2);
 
-     // 2. ЗАКРЫТЫЙ ШЛЮЗ LONG DOORS (BOX / BLUE) -> LONG A -> ЯМА (PIT) -> CAR
-     addW(24,26,4,26,6.5);   // Левая стена Long Doors
-     addW(36,30,10,3,6.5);   // Первая перегородка шлюза Long Doors
-     addW(46,20,10,3,6.5);   // Вторая выходная перегородка Long Doors
-     addW(56,28,6,28,6.5);   // Правая внешняя стена Long Doors
-     addRoof(40,25,30,16,5.2); // Полная крыша над комнатой Long Doors!
-     // Глубокая яма (Pit) и укрытие на Long A
-     addPlat(48,8,12,14,0.45); // Пол Pit (чуть ниже основной дороги)
-     addW(41,12,3,8,2.2);      // Бортик ямы Pit
-     addW(24,-10,4,28,6.5);    // Стена между Long A и Short/Mid
-     addW(54,-16,8,5,2.6);     // Машина (Car) на Long A у подъёма на A
-     addDeco('crate',32,10,0);addDeco('crate',52,2,0);addDeco('crate',36,-14,0);
+     addW(-26,46,16,10,6.5);
+     addW(13,40,12,20,6.5);
+     addW(36,48,14,8,6.5);
+     addW(22,46,8,3,6.5,-0.55);           // Диагональный скос стены на Outside Long
+     addDeco('crate',-16,46,0);addDeco('crate',4,45,0.7);addDeco('crate',24,48,0);
 
-     // 3. A SITE (ПЛЕНТ A), A RAMP, GOOSE, NINJA, DEFAULT И SHORT A
-     addPlat(44,-43,28,24,2.4);          // Основной плент A (A Plat)
-     addRamp(49,-25,14,12,0,2.4,'z-');   // Пологий подъём A Ramp с Long A
-     addW(54,-56,12,6,6.5);              // Угол Goose (Гусь)
-     addW(38,-38,3.6,3.6,4.2);           // Двойные ящики на A (Default / Triple)
-     addW(52,-36,3.2,3.2,3.8);           // Укрытие Ninja / Firebox
-     addW(22,-32,12,4,6.5);              // Стена между A Plat и CT Spawn
-     addDeco('crate',42,-41,2.4);addDeco('crate',48,-48,2.4);addDeco('crate',34,-46,2.4);
+     // 2. Long Doors -> Long A с ямой Pit (y=0.0) и дорогой (y=0.6)
+     addW(24,26,4,26,6.5);
+     addW(36,30,10,3,6.5,0.25);
+     addW(46,20,10,3,6.5,-0.25);
+     addW(56,28,6,28,6.5);
+     addRoof(40,25,30,16,5.2);
+     addPlat(34,2,18,34,0.6);             // Дорога Long A (y=0.6)
+     addRamp(44,6,8,14,0,0.6,'x-');       // Плавный спуск с дороги Long A в яму Pit (y=0.0)!
+     addW(41,12,3,8,2.2);
+     addW(24,-10,4,28,6.5);
+     addW(54,-16,8,5,2.6,-0.2);           // Машина Car под углом
+     addDeco('crate',32,10,0.6);addDeco('crate',52,2,0);addDeco('crate',36,-14,0.6);
 
-     // 4. MID, XBOX, CATWALK И SHORT A (С ПОДЪЁМОМ НА ПЛЕНТ A)
-     addW(-11,14,5,38,6.5);              // Левая стена Mid (от Top Mid до Lower B)
-     addPlat(4,-6,3.2,3.2,1.65);         // Знаменитый ящик Xbox на миду (можно запрыгнуть на Short!)
-     addPlat(14,-16,9,16,1.2);           // Catwalk (зигзаг)
-     addRamp(14,-4,9,8,0,1.2,'z-');      // Подъём на Catwalk
-     addPlat(19,-41,11,18,2.4);          // Мост Short A (над CT Spawn!)
-     addRamp(16,-28,9,8,1.2,2.4,'z-');   // Ступени с Catwalk на Short A
-     addW(12,-28,3,6,3.6);               // Укрытие на углу Short A
-     addDeco('crate',-3,22,0);addDeco('crate',6,12,0);addDeco('crate',-4,-10,0);
+     // 3. Высокая терраса A Site (y=2.6) + A Ramp
+     addPlat(44,-43,28,24,2.6);
+     addRamp(49,-24,14,14,0.6,2.6,'z-');
+     addW(54,-56,12,6,6.5);
+     addW(38,-38,3.6,3.6,4.2,0.3);
+     addW(52,-36,3.2,3.2,3.8,-0.25);
+     addW(22,-32,12,4,6.5);
+     addDeco('crate',42,-41,2.6);addDeco('crate',48,-48,2.6);addDeco('crate',34,-46,2.6);
 
-     // 5. CT SPAWN (ПОД МОСТОМ SHORT A) И MID DOORS
+     // 4. Mid, Xbox, Catwalk и Short A
+     addW(-11,14,5,38,6.5);
+     addPlat(4,-6,3.2,3.2,1.75);
+     addPlat(14,-16,9,16,1.3);
+     addRamp(14,-4,9,8,0.2,1.3,'z-');
+     addPlat(19,-41,11,18,2.6);
+     addRamp(16,-28,9,8,1.3,2.6,'z-');
+     addW(12,-28,3,6,3.8);
+     addDeco('crate',-3,22,0.7);addDeco('crate',6,12,0.7);addDeco('crate',-4,-10,0.2);
+
+     // 5. CT Spawn (y=0.3) и Mid Doors
+     addPlat(0,-38,28,24,0.3);
      addW(-6,-22,8,3,6.5);addW(7,-22,8,3,6.5);
-     addRoof(0.5,-22,20,6,5.2);          // Арка над Mid Doors
-     addDeco('door',0.5,-22,0);
-     addDeco('crate',-6,-38,0);addDeco('crate',6,-46,0);
+     addRoof(0.5,-22,20,6,5.2);
+     addDeco('door',0.5,-22,0.3);addDeco('crate',-6,-38,0.3);addDeco('crate',6,-46,0.3);
 
-     // 6. ЗАКРЫТЫЕ ТУННЕЛИ UPPER B И LOWER B (С КРЫШЕЙ, КОМНАТОЙ И СТУПЕНЯМИ)
-     addW(-40,28,22,10,6.5);             // Вход в Upper B со стороны T
-     addW(-56,-4,6,38,6.5);              // Левая внешняя стена туннелей B
-     addW(-24,-4,10,26,6.5);             // Правая стена туннелей B
-     addW(-38,-14,10,4,6.5);             // Перегородка перед выходом на B Site
-     addW(-45,6,10,4,6.5);               // Внутренний зигзаг-столб в Upper B Tunnels
-     addRoof(-40,6,30,42,5.0);           // ПОТОЛОК над всем Upper B Tunnels!
-     addRoof(-17,-6,16,14,4.4);          // ПОТОЛОК над Lower B Tunnels!
-     addDeco('crate',-35,14,0);addDeco('crate',-48,-6,0);
+     // 6. Туннели B (y=0.4) -> Плент B (y=1.4)
+     addPlat(-40,6,26,38,0.4);
+     addW(-40,28,22,10,6.5);
+     addW(-56,-4,6,38,6.5);
+     addW(-24,-4,10,26,6.5);
+     addW(-38,-14,10,4,6.5,0.2);
+     addW(-45,6,10,4,6.5,-0.2);
+     addRoof(-40,6,30,42,5.0);
+     addRoof(-17,-6,16,14,4.4);
+     addDeco('crate',-35,14,0.4);addDeco('crate',-48,-6,0.4);
 
-     // 7. B SITE (ПЛЕНТ B), B WINDOW, B DOORS, CAR, BIG BOX И DOUBLE STACK
-     addPlat(-45,-43,24,24,1.2);         // Основной плент B (B Plat)
-     addRamp(-44,-28,12,6,0,1.2,'z-');   // Выход из B Tunnels на плент B
-     addW(-28,-30,8,3,6.5);              // Стена у B Doors
-     addW(-19,-30,7,3,3.5);              // Низкая стена окна B Window (можно перепрыгнуть!)
-     addRoof(-23.5,-30,16,6,5.2);        // Арка над B Doors и B Window
-     addW(-39,-38,3.6,3.6,3.4);          // Double Stack (двойные ящики на B)
-     addW(-51,-32,4.5,5.5,3.4);          // Big Box у выхода из туннеля
-     addW(-53,-52,11,9,6.5);             // Углубление Back Plat
-     addW(-22,-18,6,3.5,2.5);            // Машина (Car) перед B Doors
-     addDeco('crate',-43,-41,1.2);addDeco('crate',-34,-48,1.2);addDeco('crate',-50,-44,1.2);
-     addDeco('barrel',54,-52,2.4);addDeco('barrel',-54,-24,0);
-     addDeco('door',-24,-30,0);
+     addPlat(-45,-43,24,24,1.4);
+     addRamp(-44,-28,12,6,0.4,1.4,'z-');
+     addW(-28,-30,8,3,6.5);
+     addW(-19,-30,7,3,3.5);
+     addRoof(-23.5,-30,16,6,5.2);
+     addW(-39,-38,3.6,3.6,3.5,0.25);
+     addW(-51,-32,4.5,5.5,3.5);
+     addW(-53,-52,11,9,6.5);
+     addW(-22,-18,6,3.5,2.5,0.35);
+     addDeco('crate',-43,-41,1.4);addDeco('crate',-34,-48,1.4);addDeco('crate',-50,-44,1.4);
+     addDeco('barrel',54,-52,2.6);addDeco('barrel',-54,-24,0.4);
+     addDeco('door',-24,-30,0.3);
      addDeco('sign',44,-56,'A');addDeco('sign',-44,-56,'B');
    }
   },
 
-     {id:'mirage',name:'MIRAGE FULL CS2',desc:'Полноценный плотный Mirage CS2 · Palace, Window, Jungle, Stairs, Connector, Underpass, B Apps, Market',
-   sites:[{n:'A',x:26,z:48,y:1.0},{n:'B',x:-52,z:-44,y:1.2}],
+  {id:'mirage',name:'MIRAGE FULL CS2 HD',desc:'Многоуровневый Mirage CS2 · террасы рельефа · диагональные укрытия · Palace · Window · Underpass',
+   sites:[{n:'A',x:26,z:48,y:1.2},{n:'B',x:-52,z:-44,y:1.4}],
    spT:[[66,-14],[66,-6],[66,2],[66,10],[60,-4]],
    spCT:[[-36,48],[-28,56],[-20,48],[-32,40],[-22,42]],
    waypoints:[
-     [52,22],[38,34],[26,48],                  // A Ramp -> A Site
-     [58,38],[44,62],[28,58],                  // Palace (2F) -> A Site
-     [42,-6],[16,-6],[-4,18],[12,44],           // Top Mid -> Mid -> Connector -> Stairs -> A Site
-     [-12,20],[-12,2],[-10,-6],                // Jungle -> Window (Sniper's Nest)
-     [32,-46],[-16,-58],[-46,-58],[-52,-44],   // T Apps -> B Apartments -> Balcony -> B Site
-     [-22,-16],[-48,-18],[-52,-38]             // Underpass -> Market -> B Site
+     [52,22],[38,34],[26,48],
+     [58,38],[44,62],[28,58],
+     [42,-6],[16,-6],[-4,18],[12,44],
+     [-12,20],[-12,2],[-10,-6],
+     [32,-46],[-16,-58],[-46,-58],[-52,-44],
+     [-22,-16],[-48,-18],[-52,-38]
    ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
-     // Внешний периметр 156x156
      addW(0,-78,156,4,12);addW(0,78,156,4,12);addW(-78,0,4,156,12);addW(78,0,4,156,12);
 
-     // =========================================================================
-     // 1. T-SPAWN, T-RAMP, TOP MID (CART) И ВХОДЫ В PALACE / A-RAMP / T-APPS
-     // =========================================================================
-     addPlat(66,-4,16,32,0.7);addRamp(56,-4,6,26,0,0.7,'x+'); // Возвышенность T-Spawn
-     addW(46,-36,18,28,8.0);   // Здание между T-Spawn и входом в T-Apartments (B)
-     addW(46,24,18,24,8.0);    // Здание между Top Mid и входом в A-Ramp / Palace
-     addW(54,2,5,12,4.6);      // Зигзаг-стена на выходе с T-Spawn на Top Mid
-     addW(36,-10,5,5,2.2);     // Телега / ящики (Cart / Top Mid Boxes)
-     addDeco('crate',40,-20,0);addDeco('crate',58,-22,0);addDeco('crate',52,14,0);
+     // 1. Терраса T-Spawn (y=0.9) -> Top Mid (y=0.5) -> Mid (y=0.2)
+     addPlat(66,-4,16,32,0.9);
+     addRamp(55,-4,6,26,0.5,0.9,'x+');
+     addPlat(36,-6,32,28,0.5);
+     addRamp(18,-6,6,24,0.2,0.5,'x+');
+     addPlat(6,-2,20,28,0.2);
 
-     // =========================================================================
-     // 2. A-SITE: 2-ЭТАЖНЫЙ PALACE, A-RAMP, TETRIS, SANDWICH, TRIPLE, FIREBOX, TICKET
-     // =========================================================================
-     // Закрытый 2-этажный Palace (Дворец)
-     addPlat(46,62,42,18,3.0);             // Пол 2-го этажа Palace
-     addRamp(70,42,12,22,0,3.0,'z+');      // Широкий подъём в Palace со стороны T
-     addW(46,52,32,3,4.6);                 // Стена балкона Palace (выход на A справа)
-     addW(36,62,3,10,6.5);                 // Колонна №1 внутри Palace
-     addW(56,62,3,10,6.5);                 // Колонна №2 внутри Palace
-     addRoof(46,62,46,20,7.0);             // Полная крыша над Palace
+     addW(46,-36,18,28,8.0);
+     addW(46,24,18,24,8.0);
+     addW(54,2,5,12,4.6,0.25);
+     addW(36,-10,5,5,2.4,-0.35);
+     addDeco('crate',40,-20,0.5);addDeco('crate',58,-22,0);addDeco('crate',52,14,0);
 
-     // Закрытый проход A-Ramp -> A-Site
-     addPlat(22,50,34,34,1.0);             // Платформа плента A-Site
-     addRamp(42,36,14,14,0,1.0,'x-');      // Выход из A-Ramp на плент A
-     addRoof(52,36,20,16,5.8);             // Крыша над коридором A-Ramp
+     // 2. Palace (2F: y=3.2) и Плент A (y=1.2)
+     addPlat(46,62,42,18,3.2);
+     addRamp(70,42,12,22,0,3.2,'z+');
+     addW(46,52,32,3,4.8);
+     addW(36,62,3,10,6.5);
+     addW(56,62,3,10,6.5);
+     addRoof(46,62,46,20,7.2);
 
-     // Все оригинальные укрытия на A-Site:
-     addPlat(32,30,5.5,5.5,2.3);           // Tetris (можно запрыгнуть!)
-     addW(25,29,3,4.5,2.3);                // Sandwich (Сэндвич между Tetris и Stairs)
-     addW(16,48,4.5,4.5,3.8);              // Triple Box (Тройка ящиков)
-     addW(28,66,4.2,4.2,3.4);              // Firebox (Ниндзя в дальнем углу)
-     addW(10,58,3.5,3.5,2.1);              // Default (Стандарт на пленте)
-     addW(-10,62,9,9,5.0);                 // Будка Ticket Booth на выходе из CT-Spawn
-     addW(-24,68,18,12,8.0);               // Здание CT-Spawn (плотная застройка угла)
-     addDeco('crate',22,50,1.0);addDeco('crate',12,40,1.0);addDeco('crate',30,54,1.0);
+     addPlat(22,50,34,34,1.2);
+     addRamp(42,36,14,14,0,1.2,'x-');
+     addRoof(52,36,20,16,5.8);
 
-     // =========================================================================
-     // 3. JUNGLE, STAIRS, CONNECTOR И SNIPER'S NEST (WINDOW / ОКНО)
-     // =========================================================================
-     addW(8,18,6,22,8.0);                  // Правая стена Connector (отделяет от A-Ramp)
-     addW(-18,26,10,22,8.0);               // Левая стена Jungle (отделяет от Short B / Arches)
-     addW(-7,22,4,4,6.2);                  // Колонна в Jungle (Джунгли)
-     addPlat(-2,34,12,8,1.0);              // Stairs (Ступени с видом на A и Palace)
-     addRamp(-2,26,12,8,0,1.0,'z+');       // Подъём из Jungle на Stairs
+     addPlat(32,30,5.5,5.5,2.4);
+     addW(25,29,3,4.5,2.5,0.2);
+     addW(16,48,4.5,4.5,4.0,-0.25);
+     addW(28,66,4.2,4.2,3.6,0.35);
+     addW(10,58,3.5,3.5,2.3);
+     addW(-10,62,9,9,5.0);
+     addW(-24,68,18,12,8.0);
+     addDeco('crate',22,50,1.2);addDeco('crate',12,40,1.2);addDeco('crate',30,54,1.2);
 
-     // Снайперское окно Window (Sniper's Nest) — закрытая комната с обзором всего Mid!
-     addPlat(-12,-2,14,16,2.5);            // Пол комнаты Window
-     addRamp(-20,10,8,12,0,2.5,'z-');      // Подъём из Jungle в Window
-     addW(-12,7,14,2.5,3.7);               // Широкий подоконник Window (обзор на Mid и Top Mid)
-     addRoof(-12,-2,16,18,6.4);            // Полная крыша над Window
+     // 3. Jungle, Stairs, Connector и Window (y=2.6)
+     addW(8,18,6,22,8.0);
+     addW(-18,26,10,22,8.0);
+     addW(-7,22,4,4,6.2,0.4);
+     addPlat(-2,34,12,8,1.2);
+     addRamp(-2,26,12,8,0.2,1.2,'z+');
 
-     // Комната Ladder Room (лаз) и спуск в Underpass
+     addPlat(-12,-2,14,16,2.6);
+     addRamp(-20,10,8,12,0.2,2.6,'z-');
+     addW(-12,7,14,2.5,3.8);
+     addRoof(-12,-2,16,18,6.5);
+
      addPlat(-24,-4,8,10,1.5);
-     addRamp(-24,-12,8,8,0.7,1.5,'z+');
+     addRamp(-24,-12,8,8,0.6,1.5,'z+');
      addRoof(-24,-6,10,14,5.2);
 
-     // =========================================================================
-     // 4. MID, CHAIR, CATWALK (КОВЁР), SHORT B И ПОДЗЕМНЫЙ UNDERPASS
-     // =========================================================================
-     addW(14,-18,24,10,8.0);               // Центральное здание между Top Mid и Catwalk
-     addW(11,-6,3.8,3.8,2.4);              // Chair (Стул на миду)
-     addPlat(-24,-16,12,16,0.7);           // Подземный туннель Underpass
-     addRoof(-24,-16,14,18,4.8);           // Полная крыша над Underpass
-     addDeco('crate',26,-6,0);addDeco('crate',2,-12,0);addDeco('crate',-24,28,0);
+     // 4. Mid и Underpass
+     addW(14,-18,24,10,8.0);
+     addW(11,-6,3.8,3.8,2.4,0.3);
+     addPlat(-24,-16,12,16,0.6);
+     addRoof(-24,-16,14,18,4.8);
+     addDeco('crate',26,-6,0.5);addDeco('crate',2,-12,0.2);addDeco('crate',-24,28,0);
 
-     // =========================================================================
-     // 5. B-SITE: ДЛИННЫЕ ЗАКРЫТЫЕ B-APARTMENTS, BALCONY, VAN, BENCH, ARCHES, MARKET
-     // =========================================================================
-     addPlat(-30,-58,56,16,2.7);           // Длинный 2-й этаж B-Apartments (ковры)
-     addRamp(6,-58,16,14,0,2.7,'x-');      // Подъём из T-Apartments в B-Apps
-     addW(-30,-49,44,3,4.0);               // Стена B-Apps с окнами на Mid (выход на Balcony открыт)
-     addRoof(-28,-58,60,18,6.4);           // Полная крыша над B-Apartments!
-     addW(-18,-60,4,8,5.0);                // Перегородка комнат №1 в B-Apps
-     addW(-38,-60,4,7,5.0);                // Перегородка комнат №2 перед выходом на Balcony
+     // 5. B-Apartments (y=2.8), B-Site (y=1.4) и Market
+     addPlat(-30,-58,56,16,2.8);
+     addRamp(6,-58,16,14,0,2.8,'x-');
+     addW(-30,-49,44,3,4.2);
+     addRoof(-28,-58,60,18,6.5);
+     addW(-18,-60,4,8,5.0);
+     addW(-38,-60,4,7,5.0);
 
-     // Плент B-Site со всеми позициями:
-     addPlat(-54,-40,28,28,1.2);           // Платформа плента B-Site
-     addPlat(-64,-24,7,5,2.4);             // Фургон Van (подсадка на Balcony!)
-     addW(-70,-52,8,5,3.2);                // Позиция Bench (Лавка в дальнем углу B)
-     addW(-48,-40,4,4,4.2);                // Центральная колонна на пленте B (Pillar)
-     addW(-26,-28,20,11,8.0);              // Здание Arches / Short B (отделяет Mid от B)
-     addW(-46,-26,4,4,3.2);                // Укрытие E-Box / Edward у выхода на B
+     addPlat(-54,-40,28,28,1.4);
+     addPlat(-64,-24,7,5,2.5,0.2);
+     addW(-70,-52,8,5,3.4);
+     addW(-48,-40,4,4,4.4,0.35);
+     addW(-26,-28,20,11,8.0);
+     addW(-46,-26,4,4,3.4);
 
-     // Здание Market (Магазин / Кухня) с прилавком, окном B-Window и дверью на CT
-     addW(-64,14,20,26,8.0);               // Основной корпус Market
-     addW(-44,16,4,9,4.2);                 // Прилавок внутри Market
-     addW(-52,0,10,3,3.5);                 // Подоконник B-Window (окно из Market на плент B)
-     addRoof(-64,14,22,28,5.8);            // Полная крыша над Market
-     addW(-56,54,28,24,8.0);               // Здание между CT-Spawn и Market (убирает пустоту!)
-     addDeco('crate',-54,-40,1.2);addDeco('crate',-46,-30,1.2);addDeco('crate',-62,-48,1.2);
-     addDeco('barrel',34,-10,0);addDeco('door',-52,28,0);
+     addW(-64,14,20,26,8.0);
+     addW(-44,16,4,9,4.2);
+     addW(-52,0,10,3,3.5);
+     addRoof(-64,14,22,28,5.8);
+     addW(-56,54,28,24,8.0);
+     addDeco('crate',-54,-40,1.4);addDeco('crate',-46,-30,1.4);addDeco('crate',-62,-48,1.4);
+     addDeco('barrel',34,-10,0.5);addDeco('door',-52,28,0);
      addDeco('sign',26,68,'A');addDeco('sign',-54,-66,'B');
    }
   },
-  {id:'mirage_xmas',name:'MIRAGE FULL CS2 🎄',desc:'Новогодний плотный Mirage CS2 · снег, ёлки и все позиции 1 в 1',
-   sites:[{n:'A',x:26,z:48,y:1.0},{n:'B',x:-52,z:-44,y:1.2}],
+
+  {id:'mirage_xmas',name:'MIRAGE FULL CS2 🎄',desc:'Новогодний многоуровневый Mirage CS2 · снег, ёлки и рельеф 1 в 1',
+   sites:[{n:'A',x:26,z:48,y:1.2},{n:'B',x:-52,z:-44,y:1.4}],
    spT:[[66,-14],[66,-6],[66,2],[66,10],[60,-4]],
    spCT:[[-36,48],[-28,56],[-20,48],[-32,40],[-22,42]],
    waypoints:[
@@ -2100,14 +2098,12 @@ const MAPS=[
    ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
      MAPS.find(m=>m.id==='mirage').build(addW,addPlat,addRamp,addDeco,addRoof);
-     addDeco('tree',34,0,0);addDeco('tree',-34,30,0);addDeco('tree',26,50,1.0);addDeco('tree',-54,-40,1.2);
+     addDeco('tree',34,0,0.5);addDeco('tree',-34,30,0);addDeco('tree',26,50,1.2);addDeco('tree',-54,-40,1.4);
    }
-
   },
 
-
-  {id:'awp_lego',name:'AWP LEGO 1v1',desc:'Дуэльная арена из блоков Lego · зигзаги, мосты, туннель и укрытия',
-   sites:[{n:'MID',x:0,z:0,y:1.6}],
+  {id:'awp_lego',name:'AWP LEGO 1v1',desc:'Многоуровневая дуэльная арена Lego · диагональные стены, мосты и башня',
+   sites:[{n:'MID',x:0,z:0,y:1.8}],
    spT:[[0,34],[6,34],[-6,34],[0,32],[4,32]],
    spCT:[[0,-34],[-6,-34],[6,-34],[0,-32],[-4,-32]],
    waypoints:[
@@ -2116,126 +2112,29 @@ const MAPS=[
      [-10,14],[0,10],[10,-14],[0,-10]
    ],
    build:(addW,addPlat,addRamp,addDeco,addRoof)=>{
-
      addW(0,-42,64,3,8);addW(0,42,64,3,8);addW(-32,0,3,84,8);addW(32,0,3,84,8);
-     addPlat(0,0,10,10,1.6);
-     addRamp(0,8,6,6,0,1.6,'z-');addRamp(0,-8,6,6,0,1.6,'z+');
-     addW(0,0,3.2,3.2,4.2);
-     addRoof(0,0,12,12,5.2); // Крыша центральной башни Lego
+     // Подиумы спавнов (y=0.6)
+     addPlat(0,33,26,12,0.6);addRamp(0,25,16,4,0,0.6,'z+');
+     addPlat(0,-33,26,12,0.6);addRamp(0,-25,16,4,0,0.6,'z-');
+     // Центральная башня Lego (y=1.8)
+     addPlat(0,0,10,10,1.8);
+     addRamp(0,8,6,6,0,1.8,'z-');addRamp(0,-8,6,6,0,1.8,'z+');
+     addW(0,0,3.2,3.2,4.4);
+     addRoof(0,0,12,12,5.4);
+     // Боковые платформы и диагональные укрытия под углом 35°
      addPlat(-16,18,8,8,2.2);addRamp(-16,25,6,6,0,2.2,'z-');
      addPlat(16,-18,8,8,2.2);addRamp(16,-25,6,6,0,2.2,'z+');
-     addW(-10,24,4,3,3.2);addW(10,24,4,3,3.2);
-     addW(-10,-24,4,3,3.2);addW(10,-24,4,3,3.2);
+     addW(-10,23,4.5,2.5,3.2,0.55);addW(10,23,4.5,2.5,3.2,-0.55);
+     addW(-10,-23,4.5,2.5,3.2,-0.55);addW(10,-23,4.5,2.5,3.2,0.55);
      addW(-18,0,4,14,3.8);addW(18,0,4,14,3.8);
-     // Зигзаг-коридоры по флангам
-     addW(-24,10,6,3,3.6);addW(-24,-10,6,3,3.6);
-     addW(24,10,6,3,3.6);addW(24,-10,6,3,3.6);
+     addW(-24,10,6,3,3.6,0.3);addW(-24,-10,6,3,3.6,-0.3);
+     addW(24,10,6,3,3.6,-0.3);addW(24,-10,6,3,3.6,0.3);
      addDeco('lego_block',-7,12,0);addDeco('lego_block',7,-12,0);
      addDeco('lego_block',-14,-14,0);addDeco('lego_block',14,14,0);
    }
   }
 ];
-let selMap='dust2';
 
-$('playRanked').onclick=()=>{
-  const rankMaps=MAPS.filter(m=>m.id!=='awp_lego');
-  $('mapBody').innerHTML=rankMaps.map(m=>`<div class="inv-item" data-m="${m.id}"><div class="inv-icon">🗺️</div><div style="flex:1"><div style="font-weight:bold;font-size:13px">${m.name}</div><div style="font-size:10px;color:#889">${m.desc}</div></div></div>`).join('');
-  sS('mapScreen');
-  setTimeout(()=>{document.querySelectorAll('#mapBody .inv-item').forEach(el=>{el.onclick=()=>{selMap=el.dataset.m;if(window.startGame)startGame('rank')}})},10);
-};
-
-$('playDuel').onclick=()=>{
-  selMap='awp_lego';
-  if(window.startGame)startGame('duel');
-};
-
-// ===== ОРУЖИЯ =====
-const W={
-  glock:{n:'Glock-18',d:26,m:20,rl:1.5,rt:.15,a:0,p:200,rg:55,slot:2,reward:300},
-  deag:{n:'Deagle',d:55,m:7,rl:2.2,rt:.35,a:0,p:700,rg:85,slot:2,reward:300},
-  ak:{n:'AK-47',d:34,m:30,rl:2,rt:.1,a:1,p:2700,rg:80,slot:1,reward:300},
-  awp:{n:'AWP',d:115,m:5,rl:2.5,rt:1.2,a:0,p:4750,rg:150,slot:1,reward:100}
-};
-
-// ===== ЗОНЫ КАРТ =====
-function getZoneName(x,z,map){
-   if(map==='sandstone'){
-    if(window.customGlbUrl)return'3D КАРТА (.GLB)';
-    if(z<-54&&Math.abs(x)<24)return'T SPAWN';
-    if(z>52&&Math.abs(x)<24)return'CT SPAWN';
-    if(x<-30&&z<-14)return'ДЛИНА A / ФОНТАН';
-    if(x<-30&&z>=-14&&z<=26)return'АПАРТАМЕНТЫ (2F) / БАЛКОН A';
-    if(x>=-32&&x<=-16&&z>=46)return'КОЗЫРЁК КТ / ДЫРА';
-    if(x<-24&&z>26)return'ПЛЕНТ A / КЛУМБА / ТРОЙКА';
-    if(x>=-26&&x<-8&&z>6&&z<=36)return'КОННЕКТОР / КОТ';
-    if(Math.abs(x)<=10&&z>=16&&z<=38)return'ОКНО МИДА (WINDOW)';
-    if(x>=18&&x<=38&&z>=-46&&z<=-26)return'ТЁМКА B (DARK B)';
-    if(x>36&&z<-26)return'ПЛЕНТ B / МАШИНА / ДЕВЯТКА';
-    if(x>38&&z>=-26&&z<=0)return'КИШКА / УЛИЦА B';
-    if(x>34&&z>0)return'ОФИС / ОКНО B / ДВЕРЬ B';
-    if(x>14&&z>=-24&&z<=24)return'ШОРТ B';
-    return'ЦЕНТР (MID)';
-  }
-
-
-  if(map==='awp_lego'){
-
-    if(Math.abs(x)<7&&Math.abs(z)<7)return'LEGO TOWER MID';
-    if(z>22)return'T SPAWN LEGO';
-    if(z<-22)return'CT SPAWN LEGO';
-    return x<0?'LEFT ZIGZAG LEGO':'RIGHT ZIGZAG LEGO';
-  }
-  if(map==='dust2'){
-    if(z>38)return'T SPAWN';
-    if(z<-34&&Math.abs(x)<15)return'CT SPAWN';
-    if(x>26&&z<-24)return'A SITE / PLAT';
-    if(x>26&&z>14)return'LONG DOORS / PIT';
-    if(x>26)return'LONG A / CAR';
-    if(x>10&&z<-18)return'SHORT A';
-    if(x>8&&z>=-18&&z<4)return'CATWALK';
-    if(x<-26&&z<-22)return'B SITE / PLAT';
-    if(x<-22&&z<14)return'UPPER / LOWER B TUNNELS';
-    if(x<-22)return'OUTSIDE TUNNELS';
-    if(z<-16)return'CT MID / MID DOORS';
-    if(z>18)return'TOP MID / SUICIDE';
-    return'MID / XBOX';
-  }
-  if(map==='mirage'||map==='mirage_xmas'){
-    const sfx=map==='mirage_xmas'?' ❄':'';
-    if(x>50&&Math.abs(z)<22)return'T SPAWN / T-RAMP'+sfx;
-    if(x<-16&&z>34)return'CT SPAWN / TICKET BOOTH'+sfx;
-    if(x>26&&z>50)return'A PALACE (2F)'+sfx;
-    if(x>4&&z>30)return'A SITE / TETRIS / SANDWICH / TRIPLE'+sfx;
-    if(x>-18&&x<=10&&z>10&&z<=32)return'JUNGLE / STAIRS / CONNECTOR'+sfx;
-    if(x>=-20&&x<=-4&&z>=-10&&z<=10)return'WINDOW (SNIPER NEST)'+sfx;
-    if(x>=-30&&x<-18&&z>=-24&&z<=4)return'UNDERPASS / LADDER ROOM'+sfx;
-    if(x<-40&&z<-24)return'B SITE / VAN / BENCH / PILLAR'+sfx;
-    if(x>=-58&&x<=10&&z<-48)return'B APARTMENTS (2F)'+sfx;
-        if(x<-42&&z>=-24)return'MARKET / KITCHEN / B WINDOW'+sfx;
-    return'MID / CHAIR / CATWALK'+sfx;
-  }
-  return'КАРТА';
-}
-
-
-
-// ===== GAME STATE =====
-let R,Sc,Cm,clk=new T.Clock(),act=0,gm='rank',held=0,keys={},lock=0,eHeld=0,crouch=0,crouchKey=0;
-let pl=null,bots=[],walls=[],ramps=[],tracers=[],wg=null,wgGun=null,wgKnife=null,buyOp=0;
-let round=0,blueW=0,redW=0,playerSide='T',roundAct=0,bombState={st:'none'},bombMesh=null,roundTimer=120;
-let isHost=0,isClient=0,peer=null,conns=[],roomCode='',myId=0,remoteP={},remoteMeshes={},netAcc=0;
-let playerY=0,playerVY=0,scoped=0;
-let killfeed=[];
-let tabOpen=0,escOpen=0,buyTimer=0;
-let builtMapId='';
-let animState={inspT:0,inspDur:0,drawT:0,drawDur:0.35,bobT:0,bobAmt:0,smoothRX:0,smoothRY:0,smoothRZ:0};
-
-function getCurMap(){return MAPS.find(m=>m.id===selMap)||MAPS[0]}
-
-function reqLock(){
-  if(ISM||!R||!R.domElement)return;
-  try{const p=R.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}
-}
 
 // ===== СКАЙБОКС =====
 function mkSky(){
