@@ -1538,17 +1538,23 @@ function buildKnifeModel(){
       if(sz.x>sz.z)m.rotation.y=Math.PI/2;
       const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
       wgKnife.add(bg);
-    },undefined,()=>{});
-  });
+      const url=new URL(kId+'.glb',location.href).href;
+    loader.load(url,gltf=>{
+      if(W[pl.w]||!wgKnife)return;
+      while(wgKnife.children.length)wgKnife.remove(wgKnife.children[0]);
+      const m=gltf.scene,box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3()),maxAxis=Math.max(sz.x,sz.y,sz.z)||1;
+      m.scale.setScalar(0.38/maxAxis);
+      box.setFromObject(m);const c=box.getCenter(new T.Vector3());
+      m.position.set(-c.x+0.02,-c.y-0.02,-c.z-0.26);
+      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
+      const kl=new T.PointLight(0xffffff,1.5,2.5);kl.position.set(0,0.4,-0.2);wgKnife.add(kl);
+      const bg=new T.Group();bg.name='knifeBladeGrp';bg.add(m);
+      wgKnife.add(bg);
+      showBanner('✅ 3D-НОЖ '+kId.toUpperCase()+'.GLB ЗАГРУЖЕН','#0f8',1400);
+    },undefined,err=>{
+      showBanner('⚠️ НЕ НАЙДЕН ФАЙЛ: '+kId+'.glb (404 на GitHub)','#fd0',2200);
+    });
 
-  const sk=(cu.skins&&cu.skins.knife)||'fade';
-  const bladeMat=getSkinMat(sk,'main');
-  const accentMat=getSkinMat(sk,'dark');
-  const handleMat=new T.MeshStandardMaterial({color:0x171920,roughness:0.42,metalness:0.35});
-  const metalRingMat=new T.MeshStandardMaterial({color:0xb8c0cc,roughness:0.22,metalness:0.88,emissive:0x222630,emissiveIntensity:0.3});
-
-  const vmLight=new T.PointLight(0xffffff,1.25,1.8);
-  vmLight.position.set(-0.12,0.32,-0.25);
   wgKnife.add(vmLight);
 
   const hands=buildGloveHands('knife');
