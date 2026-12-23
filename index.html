@@ -1483,8 +1483,10 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
     const sBox=new T.Box3().setFromObject(m);
     const c=sBox.getCenter(new T.Vector3());
 
-    if(hasHands){
-      m.position.set(-c.x-0.23,-c.y+0.06,-c.z-0.28);
+      if(hasHands){
+      const zOff=isKnife?-0.22:(key==='awp'?-0.26:(key==='ak'?-0.24:-0.20));
+      const yOff=isKnife?0.08:0.05;
+      m.position.set(-c.x-0.23,-c.y+yOff,-c.z+zOff);
     } else {
       if(sz.x>sz.z)m.rotation.y=Math.PI/2;
       const rBox=new T.Box3().setFromObject(m);
@@ -1492,8 +1494,10 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
       if(isKnife){
         m.rotation.z=0.25;
         m.position.set(-rc.x-0.02,-rc.y+0.02,-rc.z-0.32);
+      } else if(key==='glock'||key==='deag'){
+        m.position.set(-rc.x,-rc.y+0.03,-rc.z-0.25);
       } else {
-        m.position.set(-rc.x,-rc.y+0.02,-rc.z-0.42);
+        m.position.set(-rc.x,-rc.y+0.015,-rc.z-0.44);
       }
       const handMode=isKnife?'knife':((key==='glock'||key==='deag')?'pistol':'rifle');
       targetGrp.add(buildGloveHands(handMode));
