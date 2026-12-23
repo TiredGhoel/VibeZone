@@ -1075,10 +1075,12 @@ $('navSettings').onclick=()=>{
 
 $('touchSaveBtn').onclick=()=>{
   window.touchEditing=false;
+  $('minimap').style.pointerEvents='none';
   $('touchEditBar').classList.remove('show');
   try{LS.setItem('vz_tlayout',JSON.stringify(touchLayout))}catch(e){}
-  if(!window.act){$('tc').classList.remove('a');enterMenu()}
+  if(!window.act){$('tc').classList.remove('a');$('h').classList.add('H');enterMenu()}
 };
+
 $('touchResetBtn').onclick=()=>{
   touchLayout={};
   try{LS.setItem('vz_tlayout','{}')}catch(e){}
