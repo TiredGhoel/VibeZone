@@ -2425,7 +2425,7 @@ function rebuildMapWorld(){
 
 
   }
-    const activeGlbUrl=window.customGlbUrl||mapDef.glbUrl||'';
+      const activeGlbUrl=window.customGlbUrl||mapDef.glbUrl||'';
   if(activeGlbUrl){
     gnd.visible=false;
     getGLTFLoader().then(Loader=>{
@@ -2433,16 +2433,17 @@ function rebuildMapWorld(){
       const loader=new Loader();
       if(DRACOLoader){
         const draco=new DRACOLoader();
-        draco.setDecoderPath('https://www.gstatic.'+'com/draco/versioned/decoders/1.5.6/');
+        draco.setDecoderPath('https://unpkg.'+'com/three@0.160.0/examples/jsm/libs/draco/gltf/');
         loader.setDRACOLoader(draco);
       }
-      showBanner('⏳ ЗАГРУЗКА 3D-КАРТЫ 1:1...','#fd0',3000);
+      showBanner('⏳ ЗАГРУЗКА 3D-КАРТЫ...','#fd0',2500);
       loader.load(activeGlbUrl,gltf=>{
         const root=gltf.scene;
         const box=new T.Box3().setFromObject(root);
         const size=box.getSize(new T.Vector3());
         const maxDim=Math.max(size.x,size.z)||1;
-        const scale=185/maxDim;
+        const targetSpan=selMap==='dust2'?118:146;
+        const scale=targetSpan/maxDim;
         root.scale.setScalar(scale);
         box.setFromObject(root);
         const center=box.getCenter(new T.Vector3());
@@ -2453,11 +2454,10 @@ function rebuildMapWorld(){
         const glbMeshes=[];
         root.traverse(ch=>{
           if(!ch.isMesh||!ch.geometry)return;
-                   if(ch.material){
+          if(ch.material){
             const mats=Array.isArray(ch.material)?ch.material:[ch.material];
             mats.forEach(m=>{m.side=T.DoubleSide;if(m.map){m.alphaTest=0.35;m.transparent=false}});
           }
-
           glbMeshes.push(ch);
         });
         window.glbMeshes=null;
@@ -2492,8 +2492,8 @@ function rebuildMapWorld(){
 
         const bAfter=new T.Box3().setFromObject(root);
         const validPts=[];
-        for(let gx=-56;gx<=56;gx+=3.5){
-          for(let gz=-56;gz<=56;gz+=3.5){
+        for(let gx=-56;gx<=56;gx+=3.2){
+          for(let gz=-56;gz<=56;gz+=3.2){
             rc.set(new T.Vector3(gx,bAfter.max.y+5,gz),down);
             const hits=rc.intersectObjects(glbMeshes,false);
             let placed=false;
@@ -2504,7 +2504,7 @@ function rebuildMapWorld(){
               if(wn.y>0.7){
                 const prevY=hi>0?hits[hi-1].point.y:bAfter.max.y+20;
                 if(prevY-h.point.y>=2.0&&h.point.y>=-2.5&&h.point.y<=10){
-                  walls.push({minX:gx-1.85,maxX:gx+1.85,minY:h.point.y-0.6,maxY:h.point.y,minZ:gz-1.85,maxZ:gz+1.85,isPlat:true});
+                  walls.push({minX:gx-1.7,maxX:gx+1.7,minY:h.point.y-0.6,maxY:h.point.y,minZ:gz-1.7,maxZ:gz+1.7,isPlat:true});
                   if(Math.abs(gx)<=44&&Math.abs(gz)<=44)validPts.push({x:gx,y:h.point.y,z:gz});
                   placed=true;
                   break;
@@ -2512,27 +2512,29 @@ function rebuildMapWorld(){
               }
             }
             if(!placed){
-              walls.push({minX:gx-1.7,maxX:gx+1.7,minY:-5,maxY:bAfter.max.y+5,minZ:gz-1.7,maxZ:gz+1.7,isPlat:false});
+              walls.push({minX:gx-1.55,maxX:gx+1.55,minY:-5,maxY:bAfter.max.y+5,minZ:gz-1.55,maxZ:gz+1.55,isPlat:false});
             }
           }
         }
 
         if(validPts.length>=10){
           validPts.forEach(p=>{
-            p.open=validPts.filter(q=>Math.hypot(q.x-p.x,q.z-p.z)<=8).length;
+            p.open=validPts.filter(q=>Math.hypot(q.x-p.x,q.z-p.z)<=7.5).length;
           });
-          const openPts=validPts.filter(p=>p.open>=6);
-          const pool=openPts.length>=8?openPts:validPts;
+          const widePts=validPts.filter(p=>p.open>=9);
+          const pool=widePts.length>=8?widePts:(validPts.filter(p=>p.open>=6).length>=8?validPts.filter(p=>p.open>=6):validPts);
 
           const xs=pool.map(p=>p.x),zs=pool.map(p=>p.z);
           const spanX=Math.max(...xs)-Math.min(...xs),spanZ=Math.max(...zs)-Math.min(...zs);
           const byMain=[...pool].sort((a,b)=>spanZ>=spanX?(a.z-b.z):(a.x-b.x));
-          const tBase=byMain[Math.floor(byMain.length*0.08)];
-          const ctBase=byMain[Math.floor(byMain.length*0.92)];
+          const tZone=byMain.slice(0,Math.max(4,Math.floor(byMain.length*0.18))).sort((a,b)=>b.open-a.open);
+          const ctZone=byMain.slice(-Math.max(4,Math.floor(byMain.length*0.18))).sort((a,b)=>b.open-a.open);
+          const tBase=tZone[0],ctBase=ctZone[0];
+
           mapDef.spT=[[tBase.x,tBase.z],[tBase.x+1.3,tBase.z],[tBase.x-1.3,tBase.z],[tBase.x,tBase.z+1.3],[tBase.x,tBase.z-1.3]];
           mapDef.spCT=[[ctBase.x,ctBase.z],[ctBase.x+1.3,ctBase.z],[ctBase.x-1.3,ctBase.z],[ctBase.x,ctBase.z+1.3],[ctBase.x,ctBase.z-1.3]];
 
-          const midPool=pool.filter(p=>Math.hypot(p.x-tBase.x,p.z-tBase.z)>18&&Math.hypot(p.x-ctBase.x,p.z-ctBase.z)>18);
+          const midPool=pool.filter(p=>Math.hypot(p.x-tBase.x,p.z-tBase.z)>16&&Math.hypot(p.x-ctBase.x,p.z-ctBase.z)>16);
           const sidePool=midPool.length>=2?midPool:pool;
           const byCross=[...sidePool].sort((a,b)=>spanZ>=spanX?(a.x-b.x):(a.z-b.z));
           const leftHalf=byCross.slice(0,Math.ceil(byCross.length/2)).sort((a,b)=>b.open-a.open);
@@ -2561,13 +2563,13 @@ function rebuildMapWorld(){
           pl.px=sp[0];pl.pz=sp[1];
           playerY=getFloorHeightAt(pl.px,pl.pz,15);
           playerVY=0;
+          pl.y=Math.atan2(-pl.px,-pl.pz);
         }
         bots.forEach((b,idx)=>{
           const sp=(b.team==='ct'?mapDef.spCT:mapDef.spT)[idx%5];
           const by=getFloorHeightAt(sp[0],sp[1],15);
           b.g.position.set(sp[0],by,sp[1]);
         });
-        showBanner('✅ 3D-КАРТА ГОТОВА! Пленты A и B на местах','#0f8',2200);
       },undefined,()=>{
         gnd.visible=true;
         window.glbMeshes=null;
