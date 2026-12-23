@@ -1487,8 +1487,12 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
       const zOff=isKnife?-0.22:(key==='awp'?-0.26:(key==='ak'?-0.24:-0.20));
       const yOff=isKnife?0.08:0.05;
       m.position.set(-c.x-0.23,-c.y+yOff,-c.z+zOff);
-    } else {
-      if(sz.x>sz.z)m.rotation.y=Math.PI/2;
+       } else {
+      if(isKnife){
+        if(sz.x>sz.z)m.rotation.y=Math.PI/2;
+      } else {
+        m.rotation.y=(sz.x>sz.z?-Math.PI/2:Math.PI);
+      }
       const rBox=new T.Box3().setFromObject(m);
       const rc=rBox.getCenter(new T.Vector3());
       if(isKnife){
