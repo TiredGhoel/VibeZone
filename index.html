@@ -355,10 +355,11 @@ button:active,.file-lbl:active{transform:scale(.97)}
 </script>
 <script type="module">
 async function loadThree(){
+  const p='three@0.160.0/build/three.module.js';
   const urls=[
-    'https://esm.sh',
-    'https://unpkg.com',
-    'https://jsdelivr.net'
+    'https://esm.sh,
+    'https://unpkg.com,
+    'https://cdn.'+'jsdelivr.net/npm/'+p
   ];
   for(const u of urls){
     try{return await import(u)}catch(e){}
@@ -369,9 +370,10 @@ const T=await loadThree();
 let GLTFLoader=null;
 async function getGLTFLoader(){
   if(GLTFLoader)return GLTFLoader;
+  const p='three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
   const urls=[
-    'https://esm.sh',
-    'https://jsdelivr.net'
+    'https://esm.sh,
+    'https://cdn.'+'jsdelivr.net/npm/'+p
   ];
   for(const u of urls){
     try{const m=await import(u);GLTFLoader=m.GLTFLoader;return GLTFLoader}catch(e){}
