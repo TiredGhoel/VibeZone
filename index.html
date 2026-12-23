@@ -978,6 +978,23 @@ $('navSettings').onclick=()=>{
     <div style="margin-bottom:8px">Масштаб радара (до x3): <b id="rv">${radarScale.toFixed(1)}x</b></div>
     <input type="range" id="rsl" min="1" max="3" step="0.2" value="${radarScale}" style="margin-bottom:8px">
     <button id="editTouchBtn" class="g" style="margin-bottom:6px">🎮 ИЗМЕНИТЬ УПРАВЛЕНИЕ (МОБАЙЛ)</button>
+    <div style="background:rgba(0,0,0,.45);padding:8px;border-radius:8px;border:1px solid #0f8;margin-bottom:8px">
+      <div style="font-size:11px;color:#0f8;font-weight:bold;margin-bottom:6px">🗡️ РЕДАКТОР ПОЛОЖЕНИЯ КЕРАМБИТА (3D):</div>
+      <div style="font-size:10px">Поворот X (наклон): <b id="krxV">${karaCfg.rx.toFixed(2)}</b></div>
+      <input type="range" id="krx" min="-3.14" max="3.14" step="0.05" value="${karaCfg.rx}">
+      <div style="font-size:10px">Поворот Y (влево/вправо): <b id="kryV">${karaCfg.ry.toFixed(2)}</b></div>
+      <input type="range" id="kry" min="-3.14" max="3.14" step="0.05" value="${karaCfg.ry}">
+      <div style="font-size:10px">Поворот Z (крен): <b id="krzV">${karaCfg.rz.toFixed(2)}</b></div>
+      <input type="range" id="krz" min="-3.14" max="3.14" step="0.05" value="${karaCfg.rz}">
+      <div style="font-size:10px">Сдвиг X (влево/вправо): <b id="kpxV">${karaCfg.px.toFixed(2)}</b></div>
+      <input type="range" id="kpx" min="-0.3" max="0.3" step="0.01" value="${karaCfg.px}">
+      <div style="font-size:10px">Сдвиг Y (вверх/вниз): <b id="kpyV">${karaCfg.py.toFixed(2)}</b></div>
+      <input type="range" id="kpy" min="-0.3" max="0.3" step="0.01" value="${karaCfg.py}">
+      <div style="font-size:10px">Сдвиг Z (ближе/дальше): <b id="kpzV">${karaCfg.pz.toFixed(2)}</b></div>
+      <input type="range" id="kpz" min="-0.4" max="0.2" step="0.01" value="${karaCfg.pz}">
+      <button id="karaResetBtn" class="g" style="font-size:10px;padding:5px;margin-top:4px">↺ СБРОСИТЬ КЕРАМБИТ</button>
+    </div>
+
        <label class="file-lbl g">🗺️ ФОН РАДАРА (ФОТО / GIF / ВИДЕО)<input type="file" id="radarImgUpload" accept="image/*,video/*" style="display:none"></label>
     ${customRadarImg?`<button id="radarImgReset" class="g" style="font-size:10px;padding:6px">✖ СБРОСИТЬ РАДАР</button>`:''}
     <div style="margin-top:8px;padding-top:8px;border-top:1px solid #223">
