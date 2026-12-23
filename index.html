@@ -367,16 +367,19 @@ async function loadThree(){
   throw new Error('Не удалось загрузить 3D-движок Three.js');
 }
 const T=await loadThree();
-let GLTFLoader=null;
+let GLTFLoader=null,DRACOLoader=null;
 async function getGLTFLoader(){
   if(GLTFLoader)return GLTFLoader;
-  const p='three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-  const urls=[
-    'https://esm.'+'sh/'+p,
-    'https://cdn.'+'jsdelivr.net/npm/'+p
-  ];
-  for(const u of urls){
-    try{const m=await import(u);GLTFLoader=m.GLTFLoader;return GLTFLoader}catch(e){}
+  const pG='three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+  const pD='three@0.160.0/examples/jsm/loaders/DRACOLoader.js';
+  const cdns=['https://esm.'+'sh/','https://cdn.'+'jsdelivr.net/npm/'];
+  for(const base of cdns){
+    try{
+      const mG=await import(base+pG);
+      GLTFLoader=mG.GLTFLoader;
+      try{const mD=await import(base+pD);DRACOLoader=mD.DRACOLoader}catch(e){}
+      return GLTFLoader;
+    }catch(e){}
   }
   return null;
 }
