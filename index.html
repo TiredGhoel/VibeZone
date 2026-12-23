@@ -3646,7 +3646,8 @@ function startRound(){
   bots.forEach((b,idx)=>{
     const bSp=b.team==='ct'?mapDef.spCT:mapDef.spT;
     const p=bSp[idx%bSp.length];
-       const by=getFloorHeightAt(p[0],p[1],window.glbMeshes?40:2);
+       const by=getFloorHeightAt(p[0],p[1],15);
+
 
     b.g.position.set(p[0],by,p[1]);
     b.h=100;b.d=0;b.g.visible=true;b.fc=0.8+Math.random()*1.2;b.crouch=0;
