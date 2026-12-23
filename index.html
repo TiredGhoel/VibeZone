@@ -2384,23 +2384,36 @@ function rebuildMapWorld(){
 
   const mapDef=getCurMap();
 
-  function addW(x,z,w,d,h){
+   function addW(x,z,w,d,h,rotY=0,y0=0){
     const m=new T.Mesh(new T.BoxGeometry(w,h,d),h>3.5?am:wm);
-    m.position.set(x,h/2,z);Sc.add(m);
-    walls.push({minX:x-w/2,maxX:x+w/2,minY:0,maxY:h,minZ:z-d/2,maxZ:z+d/2,isPlat:false});
+    m.position.set(x,y0+h/2,z);
+    if(rotY)m.rotation.y=rotY;
+    Sc.add(m);
+    // Карниз крыши для высоких зданий
+    if(h>=6.5&&!isLego){
+      const trim=new T.Mesh(new T.BoxGeometry(w+0.35,0.28,d+0.35),roofMat);
+      trim.position.set(x,y0+h+0.14,z);
+      if(rotY)trim.rotation.y=rotY;
+      Sc.add(trim);
+    }
+    walls.push({minX:x-w/2,maxX:x+w/2,minY:y0,maxY:y0+h,minZ:z-d/2,maxZ:z+d/2,isPlat:false,cx:x,cz:z,hw:w/2,hd:d/2,rotY});
   }
-  function addPlat(x,z,w,d,h){
-    // Микро-зазор по высоте (+0.01) исключает наложение текстур с соседними блоками
+  function addPlat(x,z,w,d,h,rotY=0,y0=0){
     const hh=h+0.01;
     const m=new T.Mesh(new T.BoxGeometry(w,hh,d),platMat);
-    m.position.set(x,hh/2,z);Sc.add(m);
-    walls.push({minX:x-w/2,maxX:x+w/2,minY:0,maxY:h,minZ:z-d/2,maxZ:z+d/2,isPlat:true});
+    m.position.set(x,y0+hh/2,z);
+    if(rotY)m.rotation.y=rotY;
+    Sc.add(m);
+    walls.push({minX:x-w/2,maxX:x+w/2,minY:y0,maxY:y0+h,minZ:z-d/2,maxZ:z+d/2,isPlat:true,cx:x,cz:z,hw:w/2,hd:d/2,rotY});
   }
-  function addRoof(x,z,w,d,h){
+  function addRoof(x,z,w,d,h,rotY=0){
     const m=new T.Mesh(new T.BoxGeometry(w,0.42,d),roofMat);
-    m.position.set(x,h+0.21,z);Sc.add(m);
-    walls.push({minX:x-w/2,maxX:x+w/2,minY:h,maxY:h+0.42,minZ:z-d/2,maxZ:z+d/2,isRoof:true});
+    m.position.set(x,h+0.21,z);
+    if(rotY)m.rotation.y=rotY;
+    Sc.add(m);
+    walls.push({minX:x-w/2,maxX:x+w/2,minY:h,maxY:h+0.42,minZ:z-d/2,maxZ:z+d/2,isRoof:true,cx:x,cz:z,hw:w/2,hd:d/2,rotY});
   }
+
 
   function addRamp(x,z,w,d,h0,h1,dir){
     const steps=12;
