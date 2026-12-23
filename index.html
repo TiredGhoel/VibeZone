@@ -962,8 +962,11 @@ $('navSettings').onclick=()=>{
         <label class="file-lbl g" style="font-size:10px;padding:6px">🎯 AWP<input type="file" class="sndUp" data-s="awp" accept="audio/*" style="display:none"></label>
         <label class="file-lbl g" style="font-size:10px;padding:6px">🔫 AK-47<input type="file" class="sndUp" data-s="ak" accept="audio/*" style="display:none"></label>
         <label class="file-lbl g" style="font-size:10px;padding:6px">💥 Deagle<input type="file" class="sndUp" data-s="deag" accept="audio/*" style="display:none"></label>
-        <label class="file-lbl g" style="font-size:10px;padding:6px">💀 Хедшот<input type="file" class="sndUp" data-s="headshot" accept="audio/*" style="display:none"></label>
+           <label class="file-lbl g" style="font-size:10px;padding:6px">💀 Хедшот<input type="file" class="sndUp" data-s="headshot" accept="audio/*" style="display:none"></label>
       </div>
+      <div style="font-size:11px;color:#0f8;font-weight:bold;margin:8px 0 4px">🗺️ СВОЯ 3D-МОДЕЛЬ КАРТЫ (.GLB / .GLTF):</div>
+      <label class="file-lbl g" style="font-size:10px;padding:6px">📦 ЗАГРУЗИТЬ 3D-КАРТУ (.GLB)<input type="file" id="glbMapUp" accept=".glb,.gltf" style="display:none"></label>
+      ${window.customGlbUrl?`<button id="glbMapReset" class="g" style="font-size:10px;padding:6px">✖ УБРАТЬ 3D-КАРТУ</button>`:''}
     </div>
 
   `;
