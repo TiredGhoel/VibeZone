@@ -2453,10 +2453,11 @@ function rebuildMapWorld(){
         const glbMeshes=[];
         root.traverse(ch=>{
           if(!ch.isMesh||!ch.geometry)return;
-          if(ch.material){
+                   if(ch.material){
             const mats=Array.isArray(ch.material)?ch.material:[ch.material];
-            mats.forEach(m=>{m.side=T.DoubleSide});
+            mats.forEach(m=>{m.side=T.DoubleSide;if(m.map){m.alphaTest=0.35;m.transparent=false}});
           }
+
           glbMeshes.push(ch);
         });
         window.glbMeshes=null;
