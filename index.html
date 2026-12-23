@@ -353,17 +353,31 @@ button:active,.file-lbl:active{transform:scale(.97)}
   document.head.appendChild(s);
 })();
 </script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://jsdelivr.net",
-    "three/addons/": "https://jsdelivr.net"
-  }
-}
-</script>
 <script type="module">
-import * as T from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+async function loadThree(){
+  const urls=[
+    'https://esm.sh',
+    'https://unpkg.com',
+    'https://jsdelivr.net'
+  ];
+  for(const u of urls){
+    try{return await import(u)}catch(e){}
+  }
+  throw new Error('Не удалось загрузить 3D-движок Three.js');
+}
+const T=await loadThree();
+let GLTFLoader=null;
+async function getGLTFLoader(){
+  if(GLTFLoader)return GLTFLoader;
+  const urls=[
+    'https://esm.sh',
+    'https://unpkg.com'
+  ];
+  for(const u of urls){
+    try{const m=await import(u);GLTFLoader=m.GLTFLoader;return GLTFLoader}catch(e){}
+  }
+  return null;
+}
 
 
 const $=id=>document.getElementById(id);
