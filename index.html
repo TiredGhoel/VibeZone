@@ -3538,20 +3538,9 @@ function isInsidePlantZone(x,z,map){
     const s=curM.sites.find(st=>Math.hypot(x-st.x,z-st.z)<6.5);
     if(s)return s.n;
   }
-
-  if(map==='dust2'){
-
-    if(x>=25&&x<=51&&z>=-49&&z<=-25)return'A';
-    if(x>=-51&&x<=-27&&z>=-49&&z<=-25)return'B';
-  } else if(map==='mirage'){
-    if(x>=4&&x<=36&&z>=26&&z<=58)return'A';
-    if(x>=-60&&x<=-32&&z>=-48&&z<=-20)return'B';
-  } else if(map==='sandstone'){
-    if(x>=-55&&x<=-21&&z>=21&&z<=55)return'A';
-    if(x>=21&&x<=55&&z>=-53&&z<=-23)return'B';
-  }
   return null;
 }
+
 
 
 function updateBomb(dt){
