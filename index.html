@@ -411,20 +411,10 @@ const AC=new (window.AudioContext||window.webkitAudioContext)();
 const noiseCache={},sampleBufs={};
 let masterComp=null,reverbNode=null,reverbGain=null,distCurve=null;
 
-const CS_CDN='https://cdn.'+'jsdelivr.net/gh/';
 const CS_SAMPLE_MIRRORS={
-  awp:[CS_CDN+'n0xgg/cs-sounds@main/awp1.wav',CS_CDN+'nicholas-ochoa/csgo-sounds@master/weapons/awp/awp1.wav'],
-  ak:[CS_CDN+'n0xgg/cs-sounds@main/ak47-1.wav',CS_CDN+'nicholas-ochoa/csgo-sounds@master/weapons/ak47/ak47-1.wav'],
-  deag:[CS_CDN+'n0xgg/cs-sounds@main/deagle-1.wav',CS_CDN+'nicholas-ochoa/csgo-sounds@master/weapons/deagle/deagle-1.wav'],
-  glock:[CS_CDN+'n0xgg/cs-sounds@main/glock18-1.wav',CS_CDN+'nicholas-ochoa/csgo-sounds@master/weapons/glock18/glock18-1.wav'],
-  knife_draw:[CS_CDN+'n0xgg/cs-sounds@main/knife_deploy1.wav',CS_CDN+'nicholas-ochoa/csgo-sounds@master/weapons/knife/knife_deploy1.wav'],
-  knife_slash:[CS_CDN+'n0xgg/cs-sounds@main/knife_slash1.wav',CS_CDN+'nicholas-ochoa/csgo-sounds@master/weapons/knife/knife_slash1.wav'],
-  knife_hit:[CS_CDN+'n0xgg/cs-sounds@main/knife_hit1.wav',CS_CDN+'nicholas-ochoa/csgo-sounds@master/weapons/knife/knife_hit1.wav'],
-  headshot:[CS_CDN+'n0xgg/cs-sounds@main/headshot1.wav',CS_CDN+'nicholas-ochoa/csgo-sounds@master/player/headshot1.wav'],
-  hit:[CS_CDN+'n0xgg/cs-sounds@main/kevlar1.wav',CS_CDN+'nicholas-ochoa/csgo-sounds@master/player/kevlar1.wav'],
-  reload:[CS_CDN+'n0xgg/cs-sounds@main/ak47_clipout.wav'],
-  reload_done:[CS_CDN+'n0xgg/cs-sounds@main/ak47_boltpull.wav'],
-  scope:[CS_CDN+'n0xgg/cs-sounds@main/zoom.wav']
+  awp:[],ak:[],deag:[],glock:[],
+  knife_draw:[],knife_slash:[],knife_hit:[],
+  headshot:[],hit:[],reload:[],reload_done:[],scope:[]
 };
 
 async function tryLoadSampleMirrors(key,urls){
