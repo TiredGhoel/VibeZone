@@ -2583,7 +2583,8 @@ function rebuildMapWorld(){
 
         // 2. Плотные пуленепробиваемые коллизии полов, стен и укрытий (шаг 1.4м, порог шага 0.52м)
         const bAfter=new T.Box3().setFromObject(root);
-        const validPts=[],step=1.4,half=0.72;
+             const validPts=[],step=0.95,half=0.48;
+
         const dirs=[new T.Vector3(1,0,0),new T.Vector3(-1,0,0),new T.Vector3(0,0,1),new T.Vector3(0,0,-1)];
         for(let gx=-56;gx<=56;gx+=step){
           for(let gz=-56;gz<=56;gz+=step){
