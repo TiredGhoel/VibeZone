@@ -356,6 +356,8 @@ button:active,.file-lbl:active{transform:scale(.97)}
 <script type="module">
 const CDN='https://cdn.'+'jsdelivr.net/npm/';
 const T=await import(CDN+'three@0.160.0/build/three.module.js');
+const {GLTFLoader}=await import(CDN+'three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+
 const $=id=>document.getElementById(id);
 if($('tgLink'))$('tgLink').href='https://t.'+'me/VaebZone';
 const H=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return'h'+h.toString(36)};
