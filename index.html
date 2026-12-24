@@ -1091,12 +1091,13 @@ $('touchResetBtn').onclick=()=>{
 
 // ===== BACK BUTTONS =====
 $('infoBack').onclick=()=>{
-  if(window.act){
+  if(act){
     sS(null);
     if(escOpen)$('escMenu').classList.add('open');
     else reqLock();
   } else enterMenu();
 };
+
 
 $('invBack').onclick=()=>enterMenu();
 $('topBack').onclick=()=>enterMenu();
