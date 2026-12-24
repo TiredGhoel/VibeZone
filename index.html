@@ -3146,12 +3146,13 @@ function canMoveTo(nx,nz,curY,rad=0.40){
       if(w.isRoof){
         if(effY+1.55>w.minY&&effY<w.maxY)return false;
       } else if(w.isPlat){
-        if(effY+0.68<w.maxY&&effY+1.55>w.minY)return false;
+        if(effY+0.42<w.maxY&&effY+1.55>w.minY)return false;
       } else {
         if(effY<w.maxY-0.05&&effY+1.55>w.minY)return false;
       }
     }
   }
+
   return true;
 }
 
