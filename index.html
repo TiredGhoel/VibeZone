@@ -1093,10 +1093,12 @@ $('touchResetBtn').onclick=()=>{
 $('infoBack').onclick=()=>{
   if(act){
     sS(null);
-    if(escOpen)$('escMenu').classList.add('open');
-    else reqLock();
+    escOpen=0;
+    $('escMenu').classList.remove('open');
+    reqLock();
   } else enterMenu();
 };
+
 
 
 $('invBack').onclick=()=>enterMenu();
