@@ -4495,18 +4495,71 @@ function setupTouch(){
 
 }
 
-// ===== ОНЛАЙН С ДРУЗЬЯМИ (5v5 И 1v1 AWP LEGO) =====
+// ===== ОНЛАЙН С ДРУЗЬЯМИ ЧЕРЕЗ ОБЛАКО FIREBASE =====
+let fbNetTimer=null,lastSeenEvt=0;
+
 function cleanNet(){
-  isHost=0;isClient=0;conns=[];remoteP={};
+  if(fbNetTimer){clearInterval(fbNetTimer);fbNetTimer=null}
+  if(roomCode&&myId&&CLOUD_DB_URL){
+    fetch(`${CLOUD_DB_URL.replace(/\/$/,'')}/rooms/${roomCode}/players/${myId}.json`,{method:'DELETE'}).catch(()=>{});
+  }
+  isHost=0;isClient=0;conns=[];remoteP={};roomCode='';
   Object.values(remoteMeshes).forEach(m=>Sc&&Sc.remove(m));
   remoteMeshes={};
-  if(peer){try{peer.destroy()}catch(e){}peer=null}
 }
 window.cleanNet=cleanNet;
 
 function sendNet(msg){
-  const data=JSON.stringify(msg);
-  conns.forEach(c=>{if(c.open)try{c.send(data)}catch(e){}});
+  if(!roomCode||!CLOUD_DB_URL)return;
+  const base=`${CLOUD_DB_URL.replace(/\/$/,'')}/rooms/${roomCode}`;
+  if(msg.t==='state'){
+    fetch(`${base}/players/${myId}.json`,{
+      method:'PUT',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...msg,ts:Date.now()})
+    }).catch(()=>{});
+  } else {
+    fetch(`${base}/events.json`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...msg,fromId:myId,ts:Date.now()})
+    }).catch(()=>{});
+  }
+}
+
+function startFirebaseRoomLoop(){
+  if(fbNetTimer)clearInterval(fbNetTimer);
+  lastSeenEvt=Date.now();
+  fbNetTimer=setInterval(async()=>{
+    if(!roomCode||!CLOUD_DB_URL)return;
+    try{
+      const res=await fetch(`${CLOUD_DB_URL.replace(/\/$/,'')}/rooms/${roomCode}.json`);
+      if(!res.ok)return;
+      const room=await res.json();
+      if(!room)return;
+
+      const pls=room.players||{};
+      const count=Object.keys(pls).length;
+      const lp=$('lobbyPeers');
+      if(lp)lp.innerHTML=count>1?`<span style="color:#0f8">🟢 Игроков в комнате: ${count}</span>`:'Ожидание друга... (можно начать сразу)';
+
+      if(isClient&&!act&&room.started){
+        selMap=room.map||'awp_lego';
+        startGame(room.mode||'duel',true);
+      }
+
+      Object.values(pls).forEach(p=>{
+        if(!p||p.id===myId||Date.now()-(p.ts||0)>10000)return;
+        handleNetMsg(p);
+      });
+
+      if(room.events){
+        Object.values(room.events).forEach(ev=>{
+          if(!ev||ev.fromId===myId||(ev.ts||0)<=lastSeenEvt)return;
+          lastSeenEvt=Math.max(lastSeenEvt,ev.ts||0);
+          handleNetMsg(ev);
+        });
+      }
+    }catch(e){}
+  },140);
 }
 
 function handleNetMsg(msg){
@@ -4525,31 +4578,73 @@ function handleNetMsg(msg){
     }
   } else if(msg.t==='dmg'&&msg.to===myId){
     damagePlayer(msg.d,msg.from,msg.w,!!msg.hs,!!msg.ns);
-   } else if(msg.t==='bomb_plant'){
+  } else if(msg.t==='bomb_plant'){
     bombState={st:'planted',x:msg.x,y:msg.y,z:msg.z,t:40,site:msg.site};
     showBanner('💣 БОМБА ЗАЛОЖЕНА НА '+msg.site,'#f36',2500);
   } else if(msg.t==='chat'){
     addChatMsg(msg.n||'Игрок',msg.txt,msg.team||'ct');
   }
-
 }
 
-function makePeerInstance(id){
-  const cfg={
-    host:'0.peerjs.com',
-    port:443,
-    secure:true,
-    debug:0,
-    config:{
-      iceServers:[
-        {urls:'stun:'+'google.com'},
-        {urls:'stun:'+'google.com'}
-      ]
+$('playOnline').onclick=()=>{
+  cleanNet();
+  const mapOpts=MAPS.map(m=>`<option value="${m.id}">🗺️ ${m.name}</option>`).join('');
+  $('onlineContent').innerHTML=`
+    <div style="margin-bottom:8px;color:#aab;font-size:12px">Выбери режим и карту, создай комнату или введи код друга:</div>
+    <select id="onlineModeSel" style="margin-bottom:6px">
+      <option value="duel">🎯 1 на 1 (Дуэль с другом)</option>
+      <option value="rank">💣 Соревновательный (Закладка бомбы)</option>
+    </select>
+    <select id="onlineMapSel" style="margin-bottom:6px">${mapOpts}</select>
+    <button id="hostBtn">➕ СОЗДАТЬ КОМНАТУ</button>
+    <div id="hostInfo" style="margin:8px 0;color:#0f8;font-weight:bold;font-size:12px"></div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <input id="joinCodeInput" type="text" placeholder="Код комнаты (например VZ1234)">
+      <button id="joinBtn" class="g" style="width:120px">ВОЙТИ</button>
+    </div>
+    <div id="joinStatus" style="margin-top:6px;font-size:11px;color:#fd0"></div>
+  `;
+  sS('onlineScreen');
+  setTimeout(()=>{
+    $('onlineModeSel').onchange=()=>{if($('onlineModeSel').value==='duel')$('onlineMapSel').value='awp_lego'};
+    $('hostBtn').onclick=async()=>{
+      cleanNet();
+      const chosenMode=$('onlineModeSel').value;
+      const chosenMap=$('onlineMapSel').value;
+      roomCode='VZ'+Math.floor(1000+Math.random()*9000);
+      isHost=1;myId=1;
+      $('hostInfo').innerHTML='⏳ Создание комнаты в облаке...';
+      await fetch(`${CLOUD_DB_URL.replace(/\/$/,'')}/rooms/${roomCode}.json`,{
+        method:'PUT',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({mode:chosenMode,map:chosenMap,started:false,players:{1:{id:1,n:cu.n,ts:Date.now()}}})
+      });
+      startFirebaseRoomLoop();
+      $('hostInfo').innerHTML=`✅ Комната создана! Код: <span style="font-size:18px;color:#fd0;user-select:all">${roomCode}</span><div id="lobbyPeers" style="font-size:11px;color:#aab;margin:4px 0">Ожидание друга...</div><button id="startHostMatch" style="margin-top:6px">▶ НАЧАТЬ МАТЧ</button>`;
+      $('startHostMatch').onclick=async()=>{
+        selMap=chosenMap;
+        await fetch(`${CLOUD_DB_URL.replace(/\/$/,'')}/rooms/${roomCode}/started.json`,{method:'PUT',body:'true'});
+        startGame(chosenMode,true);
+      };
+    };
 
-    }
-  };
-  return id?new Peer(id,cfg):new Peer(cfg);
-}
+    $('joinBtn').onclick=async()=>{
+      const code=$('joinCodeInput').value.trim().toUpperCase();
+      if(!code){$('joinStatus').textContent='Введи код комнаты друга';return}
+      cleanNet();
+      $('joinStatus').textContent='⏳ Поиск комнаты '+code+'...';
+      const res=await fetch(`${CLOUD_DB_URL.replace(/\/$/,'')}/rooms/${code}.json`);
+      const room=res.ok?await res.json():null;
+      if(!room){$('joinStatus').innerHTML='<span style="color:#f36">Комната '+code+' не найдена!</span>';return}
+      roomCode=code;isClient=1;myId=Math.floor(2+Math.random()*9000);
+      await fetch(`${CLOUD_DB_URL.replace(/\/$/,'')}/rooms/${roomCode}/players/${myId}.json`,{
+        method:'PUT',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({id:myId,n:cu.n,ts:Date.now()})
+      });
+      startFirebaseRoomLoop();
+      $('joinStatus').innerHTML='<span style="color:#0f8">🟢 Подключено! Ожидание старта от хоста...</span>';
+    };
+  },10);
+};
 
 
 $('playOnline').onclick=()=>{
