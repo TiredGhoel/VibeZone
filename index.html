@@ -2883,18 +2883,19 @@ function init(){
 
     wg=new T.Group();wg.position.set(.23,-.21,-.12);Cm.add(wg);
     addEventListener('resize',()=>{Cm.aspect=innerWidth/innerHeight;Cm.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);checkRot()});
-    addEventListener('mousemove',e=>{
-      if(!lock||!act||!pl||pl.d||tabOpen||escOpen)return;
+     addEventListener('mousemove',e=>{
+      if(!lock||!act||!pl||pl.d||escOpen)return;
       const s=.0022*sens*(scoped?.3:1);
       pl.y-=e.movementX*s;pl.p-=e.movementY*s;
       pl.p=Math.max(-1.5,Math.min(1.5,pl.p));
     });
     document.addEventListener('pointerlockchange',()=>{lock=document.pointerLockElement===R.domElement});
     addEventListener('mousedown',e=>{
-      if(!act||!lock||!pl||pl.d||tabOpen||escOpen)return;
+      if(!act||!lock||!pl||pl.d||escOpen)return;
       if(e.button===0){held=1;const w=W[pl.w];if(!w||!w.a)shoot()}
       if(e.button===2&&pl.w==='awp'){e.preventDefault();toggleScope()}
     });
+
     addEventListener('mouseup',e=>{if(e.button===0)held=0});
     addEventListener('contextmenu',e=>e.preventDefault());
     R.domElement.addEventListener('click',()=>{
