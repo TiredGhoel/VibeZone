@@ -1593,8 +1593,11 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
         const rc=rBox.getCenter(new T.Vector3());
              if(key==='deag'){
           m.position.set(-rc.x,-rc.y-0.012,-rc.z-0.27);
-             } else if(key==='glock'||key==='usp'){
+                   } else if(key==='usp'){
+          m.position.set(-rc.x,-rc.y-0.012,-rc.z-0.29);
+        } else if(key==='glock'){
           m.position.set(-rc.x,-rc.y-0.048,-rc.z-0.29);
+
 
         } else if(key==='ak'){
           m.position.set(-rc.x,-rc.y-0.045,-rc.z-0.44);
