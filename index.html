@@ -2522,8 +2522,18 @@ function rebuildMapWorld(){
       sm.position.set(sx,sh/2,sz);Sc.add(sm);
       walls.push({minX:sx-sw/2,maxX:sx+sw/2,minY:0,maxY:sh,minZ:sz-sd/2,maxZ:sz+sd/2,isPlat:true,isStep:true});
     }
+    // Боковые стены-ограждения по краям ступенек (чтобы нельзя было зайти сбоку под лестницу!)
+    const railH=Math.max(h0,h1)+0.45;
+    if(dir==='z-'||dir==='z+'){
+      addW(x-w/2-0.25,z,0.5,d,railH);
+      addW(x+w/2+0.25,z,0.5,d,railH);
+    } else {
+      addW(x,z-d/2-0.25,w,0.5,railH);
+      addW(x,z+d/2+0.25,w,0.5,railH);
+    }
     ramps.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,h0,h1,dir});
   }
+
 
   function addDeco(type,x,z,yOff){
     const by=yOff||0;
