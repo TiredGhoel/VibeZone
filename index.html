@@ -4641,114 +4641,12 @@ $('playOnline').onclick=()=>{
         method:'PUT',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({id:myId,n:cu.n,ts:Date.now()})
       });
-      startFirebaseRoomLoop();
+          startFirebaseRoomLoop();
       $('joinStatus').innerHTML='<span style="color:#0f8">🟢 Подключено! Ожидание старта от хоста...</span>';
     };
   },10);
 };
 
-
-$('playOnline').onclick=()=>{
-  cleanNet();
-  const mapOpts=MAPS.map(m=>`<option value="${m.id}">🗺️ ${m.name}</option>`).join('');
-  $('onlineContent').innerHTML=`
-    <div style="margin-bottom:8px;color:#aab;font-size:12px">Выбери режим и карту, создай комнату или введи код друга:</div>
-    <select id="onlineModeSel" style="margin-bottom:6px">
-      <option value="duel">🎯 1 на 1 (Дуэль с другом)</option>
-      <option value="rank">💣 Соревновательный (Закладка бомбы)</option>
-    </select>
-    <select id="onlineMapSel" style="margin-bottom:6px">
-      ${mapOpts}
-    </select>
-    <button id="hostBtn">➕ СОЗДАТЬ КОМНАТУ</button>
-    <div id="hostInfo" style="margin:8px 0;color:#0f8;font-weight:bold;font-size:12px"></div>
-    <div style="display:flex;gap:6px;margin-top:10px">
-      <input id="joinCodeInput" type="text" placeholder="Код комнаты (например VZ1234)">
-      <button id="joinBtn" class="g" style="width:120px">ВОЙТИ</button>
-    </div>
-    <div id="joinStatus" style="margin-top:6px;font-size:11px;color:#fd0"></div>
-  `;
-  sS('onlineScreen');
-  setTimeout(()=>{
-    $('onlineModeSel').onchange=()=>{
-      if($('onlineModeSel').value==='duel')$('onlineMapSel').value='awp_lego';
-    };
-    $('hostBtn').onclick=()=>{
-      if(typeof Peer==='undefined'){$('hostInfo').innerHTML='<span style="color:#f36">Скрипт сети ещё грузится, нажми через 2 сек</span>';return}
-      cleanNet();
-      const chosenMode=$('onlineModeSel').value;
-      const chosenMap=$('onlineMapSel').value;
-      roomCode='VZ'+Math.floor(1000+Math.random()*9000);
-      $('hostInfo').innerHTML='⏳ Подключение к серверу комнат...';
-      try{peer=makePeerInstance(roomCode)}catch(e){$('hostInfo').textContent='Ошибка: '+e.message;return}
-
-      const failTm=setTimeout(()=>{
-        if(!isHost)$('hostInfo').innerHTML='<span style="color:#f36">Сервер PeerJS не ответил (проверь интернет или VPN) и нажми «Создать комнату» ещё раз.</span>';
-      },7000);
-
-      peer.on('open',id=>{
-        clearTimeout(failTm);
-        isHost=1;myId=1;
-        $('hostInfo').innerHTML=`✅ Комната создана! Код: <span style="font-size:18px;color:#fd0;user-select:all">${id}</span><div id="lobbyPeers" style="font-size:11px;color:#aab;margin:4px 0">Ожидание друга... (можно начать сразу)</div><button id="startHostMatch" style="margin-top:6px">▶ НАЧАТЬ МАТЧ</button>`;
-        $('startHostMatch').onclick=()=>{
-          selMap=chosenMap;
-          sendNet({t:'init_room',mode:chosenMode,map:selMap});
-          startGame(chosenMode,true);
-        };
-      });
-
-      peer.on('error',err=>{
-        clearTimeout(failTm);
-        $('hostInfo').innerHTML=`<span style="color:#f36">Ошибка сети (${err.type}): попробуй нажать «Создать комнату» снова</span>`;
-      });
-
-      peer.on('connection',c=>{
-        conns.push(c);
-        c.on('open',()=>{
-          const lp=$('lobbyPeers');
-          if(lp)lp.innerHTML=`<span style="color:#0f8">🟢 Друг подключился! (${conns.length})</span>`;
-          c.send(JSON.stringify({t:'init_room',mode:chosenMode,map:chosenMap}));
-        });
-        c.on('data',d=>{try{handleNetMsg(JSON.parse(d))}catch(e){}});
-      });
-    };
-
-
-    $('joinBtn').onclick=()=>{
-      const code=$('joinCodeInput').value.trim().toUpperCase();
-      if(!code){$('joinStatus').textContent='Введи код комнаты друга';return}
-      if(typeof Peer==='undefined'){$('joinStatus').textContent='Скрипт сети загружается...';return}
-      cleanNet();
-      $('joinStatus').textContent='⏳ Подключение к '+code+'...';
-      try{peer=makePeerInstance()}catch(e){$('joinStatus').textContent='Ошибка: '+e.message;return}
-
-      peer.on('open',()=>{
-        const c=peer.connect(code,{reliable:true});
-        conns.push(c);
-        const cTm=setTimeout(()=>{
-          if(!isClient)$('joinStatus').innerHTML='<span style="color:#f36">Не удалось найти комнату '+code+'. Проверь код!</span>';
-        },7000);
-        c.on('open',()=>{
-          clearTimeout(cTm);
-          isClient=1;myId=2;
-          $('joinStatus').innerHTML='<span style="color:#0f8">🟢 Подключено! Ожидание старта от хоста...</span>';
-          c.on('data',d=>{
-            try{
-              const m=JSON.parse(d);
-                            if(m.t==='init_room'){selMap=m.map;startGame(m.mode,true)}
-
-              else handleNetMsg(m);
-            }catch(e){}
-          });
-        });
-      });
-
-      peer.on('error',err=>{
-        $('joinStatus').innerHTML=`<span style="color:#f36">Ошибка подключения: ${err.type}</span>`;
-      });
-    };
-  },10);
-};
 
 
 $('playCasual').onclick=()=>startGame('casual');
