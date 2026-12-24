@@ -1564,7 +1564,8 @@ function attachCachedGlb(key,targetGrp,targetLen,isKnife){
       } else {
         m.rotation.y=(sz.x>sz.z?-Math.PI/2:Math.PI);
       }
-      const handMode=isKnife?'knife':((key==='glock'||key==='deag')?'pistol':'rifle');
+           const handMode=isKnife?'knife':((key==='glock'||key==='deag'||key==='usp')?'pistol':'rifle');
+
       const hands=buildGloveHands(handMode);
       targetGrp.add(hands);
 
