@@ -687,6 +687,13 @@ function formatNick(name,clanId){
   const c=clanId&&clans[clanId];
   return c?`<span class="clan-tag">[${c.tag}]</span>${name}`:name;
 }
+function newUF(u){
+  const cleanClan=(u.clan&&!u.clan.toUpperCase().includes('VIBE')&&clans[u.clan])?u.clan:'';
+  return{k:u.k||0,knife:u.knife||'karambit',glove:u.glove||'pandora',clan:cleanClan,
+    skins:u.skins||{ak:'asiimov',awp:'hyper',deag:'fade',glock:'doppler',knife:'fade'},
+    bg:u.bg||'',avatar:u.avatar||'',kills:u.kills||0,deaths:u.deaths||0,
+    matches:u.matches||0,wins:u.wins||0,timeInGame:u.timeInGame||0,friends:u.friends||[]};
+}
 $('loginBtn').onclick=async()=>{
   const u=$('u').value.trim(),p=$('p').value;$('err').textContent='';
   if(!u){$('err').textContent='Введи ник';return}
@@ -711,22 +718,6 @@ $('regBtn').onclick=async()=>{
   cu={n:u,g:0,...newUF({})};enterMenu();
 };
 
-$('loginBtn').onclick=()=>{
-  const u=$('u').value.trim(),p=$('p').value;$('err').textContent='';
-  if(!u){$('err').textContent='Введи ник';return}
-  if(!users[u]){$('err').textContent='Не найден';return}
-  if(users[u].pass!==H(p)){$('err').textContent='Неверный пароль';return}
-  cu={n:u,g:0,...newUF(users[u])};enterMenu();
-};
-$('regBtn').onclick=()=>{
-  const u=$('u').value.trim(),p=$('p').value;$('err').textContent='';
-  if(u.length<3){$('err').textContent='Ник 3+';return}
-  if(p.length<4){$('err').textContent='Пароль 4+';return}
-  if(users[u]){$('err').textContent='Ник занят';return}
-  users[u]={pass:H(p),...newUF({})};
-  try{LS.setItem('vzu',JSON.stringify(users))}catch(e){}
-  cu={n:u,g:0,...newUF({})};enterMenu();
-};
 $('guestBtn').onclick=()=>{cu={n:'Гость'+Math.floor(100+Math.random()*900),g:1,...newUF({})};enterMenu()};
 
 function saveCu(){
