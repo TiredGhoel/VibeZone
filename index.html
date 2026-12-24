@@ -4103,7 +4103,8 @@ function finishMatch(){
   const enScore=redW;
 
   const won=myScore>=enScore;
-  const mmrDelta=gm==='duel'?(won?4000:-20):(gm==='rank'?(won?28:-20):0);
+  const mmrDelta=(gm==='rank'||gm==='duel')?(won?28:-20):0;
+
 
   cu.k=Math.max(0,(cu.k||0)+mmrDelta);
   cu.matches=(cu.matches||0)+1;
