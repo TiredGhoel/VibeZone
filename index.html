@@ -4240,7 +4240,8 @@ function closeEsc(){escOpen=0;$('escMenu').classList.remove('open');reqLock()}
 
 $('escResume').onclick=closeEsc;
 $('escBuy').onclick=()=>{closeEsc();toggleBuy()};
-$('escSettings').onclick=()=>{closeEsc();$('navSettings').click()};
+$('escSettings').onclick=()=>{$('escMenu').classList.remove('open');$('navSettings').click()};
+
 $('escQuit').onclick=()=>{closeEsc();act=0;resetScope();$('h').classList.add('H');$('tc').classList.remove('a');enterMenu()};
 
 // ===== TOUCH УПРАВЛЕНИЕ + ПЕРЕТАСКИВАНИЕ В РЕДАКТОРЕ =====
