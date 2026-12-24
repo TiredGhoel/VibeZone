@@ -589,6 +589,24 @@ let radarScale=parseFloat(LS.getItem('vz_radar')||'1');
 let customRadarImg=LS.getItem('vz_radar_img')||'';
 let touchLayout={};try{touchLayout=JSON.parse(LS.getItem('vz_tlayout')||'{}')}catch(e){}
 let karaCfg={rx:-1.64,ry:2.31,rz:2.41,px:0.20,py:0.08,pz:-0.27};
+let xhCfg={col:'#00ff88',size:4,thick:2,gap:2,dot:0,outline:1};
+try{Object.assign(xhCfg,JSON.parse(LS.getItem('vz_xh')||'{}'))}catch(e){}
+
+function renderCrosshair(targetEl=$('xh')){
+  if(!targetEl)return;
+  const s=xhCfg.size,t=xhCfg.thick,g=xhCfg.gap,c=xhCfg.col;
+  const sh=xhCfg.outline?'0 0 0 1px #000':'none';
+  const half=t/2;
+  targetEl.innerHTML=`
+    <div class="xh-l" style="left:${-half}px;top:${-g-s}px;width:${t}px;height:${s}px;background:${c};box-shadow:${sh}"></div>
+    <div class="xh-l" style="left:${-half}px;top:${g}px;width:${t}px;height:${s}px;background:${c};box-shadow:${sh}"></div>
+    <div class="xh-l" style="top:${-half}px;left:${-g-s}px;width:${s}px;height:${t}px;background:${c};box-shadow:${sh}"></div>
+    <div class="xh-l" style="top:${-half}px;left:${g}px;width:${s}px;height:${t}px;background:${c};box-shadow:${sh}"></div>
+    ${xhCfg.dot?`<div class="xh-dot" style="left:${-half}px;top:${-half}px;width:${t}px;height:${t}px;background:${c};box-shadow:${sh}"></div>`:''}
+  `;
+}
+setTimeout(()=>renderCrosshair(),50);
+
 
 try{Object.assign(karaCfg,JSON.parse(LS.getItem('vz_kara')||'{}'))}catch(e){}
 
