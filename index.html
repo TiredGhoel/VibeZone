@@ -1026,6 +1026,28 @@ $('navSettings').onclick=()=>{
     <div style="margin-bottom:8px">Масштаб радара (до x3): <b id="rv">${radarScale.toFixed(1)}x</b></div>
     <input type="range" id="rsl" min="1" max="3" step="0.2" value="${radarScale}" style="margin-bottom:8px">
     <button id="editTouchBtn" class="g" style="margin-bottom:6px">🎮 ИЗМЕНИТЬ УПРАВЛЕНИЕ (МОБАЙЛ)</button>
+    <div style="background:rgba(0,0,0,.45);padding:8px;border-radius:8px;border:1px solid #0f8;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:11px;color:#0f8;font-weight:bold">🎯 РЕДАКТОР ПРИЦЕЛА (ДЕФОЛТ: s1mple):</span>
+        <div style="position:relative;width:44px;height:44px;background:#1e293b;border:1px solid #475569;border-radius:6px">
+          <div id="xhPreview" style="position:absolute;left:50%;top:50%"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+        <span style="font-size:10px">Цвет:</span>
+        <input type="color" id="xhCol" value="${xhCfg.col}" style="width:42px;height:24px;border:none;background:none;cursor:pointer">
+        <label style="font-size:10px;display:flex;align-items:center;gap:3px;margin-left:auto"><input type="checkbox" id="xhDot" ${xhCfg.dot?'checked':''}> Точка</label>
+        <label style="font-size:10px;display:flex;align-items:center;gap:3px"><input type="checkbox" id="xhOut" ${xhCfg.outline?'checked':''}> Обводка</label>
+      </div>
+      <div style="font-size:10px">Длина линий: <b id="xhSizeV">${xhCfg.size}</b></div>
+      <input type="range" id="xhSize" min="1" max="16" step="1" value="${xhCfg.size}">
+      <div style="font-size:10px">Толщина: <b id="xhThickV">${xhCfg.thick}</b></div>
+      <input type="range" id="xhThick" min="1" max="6" step="0.5" value="${xhCfg.thick}">
+      <div style="font-size:10px">Зазор (Gap): <b id="xhGapV">${xhCfg.gap}</b></div>
+      <input type="range" id="xhGap" min="-3" max="12" step="1" value="${xhCfg.gap}">
+      <button id="xhS1mpleBtn" class="g" style="font-size:10px;padding:5px;margin-top:4px">↺ ПРИЦЕЛ S1MPLE (ПО УМОЛЧАНИЮ)</button>
+    </div>
+
   
 
        <label class="file-lbl g">🗺️ ФОН РАДАРА (ФОТО / GIF / ВИДЕО)<input type="file" id="radarImgUpload" accept="image/*,video/*" style="display:none"></label>
