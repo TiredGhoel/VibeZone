@@ -4554,8 +4554,9 @@ function startGame(mode,keepMap=false){
   pl={
     n:cu.n,team:playerSide.toLowerCase(),px:0,pz:0,vx:0,vz:0,y:0,p:0,h:100,d:0,
     mn:isAim?16000:800,
-    owned:isDuel?{awp:1,deag:1}:(isAim?{glock:1,deag:1,ak:1,awp:1}:{glock:1}),
-    w:isDuel?'awp':(isAim?'ak':'glock'),
+        owned:isDuel?{awp:1,deag:1}:(isAim?{usp:1,glock:1,deag:1,ak:1,awp:1}:(playerSide==='CT'?{usp:1}:{glock:1})),
+    w:isDuel?'awp':(isAim?'ak':(playerSide==='CT'?'usp':'glock')),
+
     am:{glock:20,deag:7,ak:30,awp:5},
     rl:0,rlt:0,rlDur:1.5,cd:0,kick:0,kills:0,deaths:0
   };
