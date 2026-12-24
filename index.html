@@ -4641,49 +4641,11 @@ function loop(){
       playerY+=playerVY*dt;
       if(playerY<=fh){playerY=fh;playerVY=0}
 
-      const eyeH=1.42-crouch*0.48;
-      Cm.position.set(pl.px,playerY+eyeH,pl.pz);
-      Cm.rotation.set(pl.p,pl.y,0);
-    }
-
-
-      crouch+=((crouchKey?1:0)-crouch)*(1-Math.exp(-14*dt));
-      const fwd=(keys['KeyW']?1:0)-(keys['KeyS']?1:0)-joyVec.y;
-      const str=(keys['KeyD']?1:0)-(keys['KeyA']?1:0)+joyVec.x;
-      const baseSpd=(W[pl.w]?6.8:7.9)*(crouch>0.5?0.55:1)*(scoped?0.5:1);
-
-      let mx=0,mz=0;
-      if(Math.abs(fwd)>0.01||Math.abs(str)>0.01){
-        const sinY=Math.sin(pl.y),cosY=Math.cos(pl.y);
-        mx=(-sinY*fwd+cosY*str);
-        mz=(-cosY*fwd-sinY*str);
-        const len=Math.hypot(mx,mz)||1;
-        mx=(mx/len)*baseSpd;mz=(mz/len)*baseSpd;
-      }
-      pl.vx=mx;pl.vz=mz;
-      const pos={x:pl.px,z:pl.pz};
-      moveWithSlide(pos,mx*dt,mz*dt,playerY,0.42);
-      pl.px=pos.x;pl.pz=pos.z;
-
-      const moveSpd=Math.hypot(mx,mz);
-      if(moveSpd>1.2&&crouch<0.4){
-        stepAcc+=dt*moveSpd;
-        if(stepAcc>2.6){
-          stepAcc=0;
-          playStep(selMap==='mirage_xmas'?'snow':(selMap==='awp_lego'?'lego':'sand'));
-        }
-      }
-
-      const fh=getFloorHeightAt(pl.px,pl.pz,playerY);
-      playerVY-=17.5*dt;
-      playerY+=playerVY*dt;
-      if(playerY<=fh){playerY=fh;playerVY=0}
-
            const eyeH=1.42-crouch*0.48;
-
       Cm.position.set(pl.px,playerY+eyeH,pl.pz);
       Cm.rotation.set(pl.p,pl.y,0);
     }
+
 
     updC(dt);
     updateBots(dt);
