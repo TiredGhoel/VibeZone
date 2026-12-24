@@ -1675,7 +1675,8 @@ function buildWeaponModel(w){
   }
    animState.drawT=0.36;
   wg.add(wgGun);
-  attachCachedGlb(w,wgGun,w==='awp'?1.15:(w==='ak'?0.88:0.36),false);
+   attachCachedGlb(w,wgGun,w==='awp'?1.15:(w==='ak'?0.88:(w==='usp'?0.48:0.36)),false);
+
 }
 
 // ===== ТОЧНЫЕ 3D-МОДЕЛИ КЕРАМБИТА И НОЖА-БАБОЧКИ КАК НА РЕФЕРЕНСАХ CS2/CS:GO =====
