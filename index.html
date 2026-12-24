@@ -915,18 +915,20 @@ $('navClans').onclick=()=>{
 $('clanBack').onclick=()=>enterMenu();
 
 // ===== МИРОВОЙ ТОП =====
-$('navTop').onclick=()=>{
-  syncGlobalLeaderboard();
+$('navTop').onclick=async()=>{
+  $('topContent').innerHTML='<div style="color:#0f8;text-align:center;padding:20px">⏳ Загрузка мирового топа...</div>';
+  sS('topScreen');
+  await cloudPullAllUsers();
   const all=Object.entries(users).map(([n,u])=>({n,k:u.k||0,clan:u.clan||'',kills:u.kills||0,deaths:u.deaths||0,avatar:u.avatar||''})).sort((a,b)=>b.k-a.k);
-  if(!all.length){$('topContent').innerHTML='<div style="color:#889;text-align:center;padding:20px">Пока нет игроков</div>';sS('topScreen');return}
+  if(!all.length){$('topContent').innerHTML='<div style="color:#889;text-align:center;padding:20px">Пока нет игроков</div>';return}
   $('topContent').innerHTML=all.slice(0,50).map((p,i)=>{
     const r=getR(p.k);const pos=i===0?'g':i===1?'s':i===2?'b':'';const isMe=p.n===cu.n;
     const av=p.avatar?`<img src="${p.avatar}" style="width:100%;height:100%;object-fit:cover">`:p.n[0].toUpperCase();
     return `<div class="top-row ${isMe?'me':''}" data-name="${p.n}"><div class="top-pos ${pos}">${i+1}</div><div class="top-av">${av}</div><div class="top-name">${formatNick(p.n,p.clan)}${isMe?' <span style="color:#0f8;font-size:10px">← ВЫ</span>':''}</div><div class="top-rank" style="color:${r.c}">${r.n}</div><div class="top-mmr">${p.k} MMR</div></div>`;
   }).join('');
-  sS('topScreen');
   setTimeout(()=>{document.querySelectorAll('#topContent .top-row').forEach(el=>{el.onclick=()=>{renderProfile(el.dataset.name);sS('profileScreen')}})},10);
 };
+
 
 // ===== ПРОФИЛЬ + СИНХРОНИЗАЦИЯ ПК И ТЕЛЕФОНА =====
 function exportSyncCode(){
