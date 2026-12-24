@@ -834,6 +834,37 @@ function loadImg(file,maxSize,cb,idbKey){
 
 $('fsRotBtn').onclick=toggleFs;
 $('fsMenuBtn').onclick=toggleFs;
+
+let deferredPrompt=null;
+(function initPWA(){
+  const iconSvg=`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0a0a1a"/><rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#00ff88" stroke-width="24"/><text x="256" y="310" font-family="sans-serif" font-size="220" font-weight="900" fill="#00ff88" text-anchor="middle">VZ</text></svg>')}`;
+  const manifest={
+    name:'VibeZone 1.3',short_name:'VibeZone',
+    start_url:location.href,display:'fullscreen',orientation:'landscape',
+    background_color:'#0a0a1a',theme_color:'#00ff88',
+    icons:[{src:iconSvg,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]
+  };
+  const mBlob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+  const link=document.createElement('link');
+  link.rel='manifest';link.href=URL.createObjectURL(mBlob);
+  document.head.appendChild(link);
+})();
+
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+});
+
+if($('installAppBtn'))$('installAppBtn').onclick=async()=>{
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt=null;
+  } else {
+    alert('Чтобы установить VibeZone на телефон или ПК:\n\n• Android (Chrome): меню ⋮ → «Добавить на гл. экран» / «Установить приложение»\n• iPhone (Safari): кнопка «Поделиться» ↑ → «На экран „Домой“»\n• ПК (Chrome / Edge / Яндекс): иконка установки ⊕ в правой части адресной строки');
+  }
+};
+
 $('logoutBtn').onclick=()=>{cu=null;$('menuScreen').style.backgroundImage='linear-gradient(135deg,#0a0a1a,#1a1a2e,#0a0a1a)';sS('loginScreen')};
 
 // ===== КЛАНЫ =====
