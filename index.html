@@ -85,10 +85,9 @@ button:active,.file-lbl:active{transform:scale(.97)}
 .av-badge.t{border-color:#f60;background:rgba(255,102,0,.3);color:#fd9}
 .av-badge.dead{opacity:.3}
 .av-badge.dead::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#f36;background:rgba(0,0,0,.7)}
-#xh{top:50%;left:50%;transform:translate(-50%,-50%);width:16px;height:16px;transition:transform .08s}
-#xh::before,#xh::after{content:'';position:absolute;background:#0f8}
-#xh::before{left:50%;top:0;bottom:0;width:2px}
-#xh::after{top:50%;left:0;right:0;height:2px}
+#xh{top:50%;left:50%;transform:translate(-50%,-50%);width:0;height:0;transition:transform .08s}
+.xh-l,.xh-dot{position:absolute;pointer-events:none}
+
 #awpScope{position:fixed;inset:0;z-index:4;pointer-events:none;display:none;background:radial-gradient(circle,transparent 32%,#000 33.5%)}
 #awpScope::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:#000;transform:translateX(-50%)}
 #awpScope::after{content:'';position:absolute;top:50%;left:0;right:0;height:2px;background:#000;transform:translateY(-50%)}
