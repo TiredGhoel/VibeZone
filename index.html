@@ -619,45 +619,51 @@ if(Object.keys(clans).length===0){
   try{LS.setItem('vzc',JSON.stringify(clans));LS.setItem('vzu',JSON.stringify(users))}catch(e){}
 }
 
-function syncGlobalLeaderboard(){
-  // Отключен автоматический запрос к заблокированному 0.peerjs.com, чтобы не было ошибок CORS в консоли
-  return;
-  if(typeof Peer==='undefined')return;
-  try{
-    const hubId='VIBEZONE-GLOBAL-HUB-V1';
-    const p=new Peer();
+const CLOUD_DB_URL='https://firebaseio.com';
 
-    p.on('open',()=>{
-      const c=p.connect(hubId);
-      const tm=setTimeout(()=>{try{p.destroy()}catch(e){}},3500);
-      c.on('open',()=>{
-        const slimUsers={};
-        Object.entries(users).forEach(([k,v])=>{
-          slimUsers[k]={pass:v.pass,k:v.k||0,clan:v.clan||'',kills:v.kills||0,deaths:v.deaths||0,matches:v.matches||0,wins:v.wins||0,knife:v.knife,glove:v.glove,skins:v.skins};
-        });
-        c.send(JSON.stringify({t:'sync_top',users:slimUsers,clans}));
-      });
-      c.on('data',raw=>{
-        clearTimeout(tm);
-        try{
-          const msg=JSON.parse(raw);
-          if(msg.t==='sync_top'&&msg.users){
-            Object.entries(msg.users).forEach(([un,ud])=>{
-              if(!users[un]||(ud.k||0)>(users[un].k||0)){
-                users[un]={...(users[un]||{}),...ud};
-              }
-            });
-            try{LS.setItem('vzu',JSON.stringify(users))}catch(e){}
-          }
-        }catch(e){}
-        try{p.destroy()}catch(e){}
-      });
-      c.on('error',()=>{clearTimeout(tm);try{p.destroy()}catch(e){}});
+async function cloudPushUser(name,data){
+  if(!CLOUD_DB_URL||!name)return;
+  try{
+    const safeKey=encodeURIComponent(name.toLowerCase());
+    const payload={
+      n:name,pass:data.pass,k:data.k||0,clan:data.clan||'',
+      kills:data.kills||0,deaths:data.deaths||0,matches:data.matches||0,wins:data.wins||0,
+      knife:data.knife||'karambit',glove:data.glove||'pandora',skins:data.skins||{},
+      updated:Date.now()
+    };
+    await fetch(`${CLOUD_DB_URL.replace(/\/$/,'')}/users/${safeKey}.json`,{
+      method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
     });
-    p.on('error',()=>{try{p.destroy()}catch(e){}});
   }catch(e){}
 }
-setTimeout(syncGlobalLeaderboard,1500);
+
+async function cloudPullAllUsers(){
+  if(!CLOUD_DB_URL)return;
+  try{
+    const res=await fetch(`${CLOUD_DB_URL.replace(/\/$/,'')}/users.json`);
+    if(!res.ok)return;
+    const cloudData=await res.json();
+    if(!cloudData||typeof cloudData!=='object')return;
+    let changed=false;
+    Object.values(cloudData).forEach(ud=>{
+      if(!ud||!ud.n)return;
+      const local=users[ud.n];
+      if(!local||(ud.updated||0)>=(local.updated||0)||(ud.k||0)>(local.k||0)){
+        users[ud.n]={...(local||{}),...ud};
+        changed=true;
+      }
+    });
+    if(changed){try{LS.setItem('vzu',JSON.stringify(users))}catch(e){}}
+  }catch(e){}
+}
+
+function syncGlobalLeaderboard(){
+  cloudPullAllUsers().then(()=>{
+    if(cu&&!cu.g&&users[cu.n])cloudPushUser(cu.n,users[cu.n]);
+  });
+}
+setTimeout(syncGlobalLeaderboard,600);
+
 
 const SS=['loginScreen','menuScreen','gameOver','infoScreen','onlineScreen','mapScreen','invScreen','clanScreen','topScreen','profileScreen','friendsScreen'];
 const sS=s=>{SS.forEach(x=>$(x).classList.add('H'));if(s)$(s).classList.remove('H')};
